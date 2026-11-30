@@ -11,7 +11,8 @@ import requests
 import random
 import shutil
 from collections import Counter, defaultdict
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse, urlunparse
+from xml.sax.saxutils import escape as xml_escape
 from bs4 import BeautifulSoup
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
@@ -691,7 +692,8 @@ def extract_full_content(url):
         if not full_text:
             return None, image_url, tanggal
 
-        cleaned_html = sanitize_html_content("\n".join(full_text))
+        resolved_html = resolve_relative_urls("\n".join(full_text), url)
+        cleaned_html = sanitize_html_content(resolved_html)
         return cleaned_html, image_url, tanggal
     except Exception:
         return None, None, None
@@ -734,7 +736,7 @@ def match_keyword(title, content_text, kw_bundle):
     return None
 
 
-def process_single_feed(feed_url, kw_bundle=None, shared_titles=None):
+def process_single_feed(feed_url, kw_bundle=None, shared_titles=None, shared_hashes=None):
     feed_url = feed_url.strip()
     if not feed_url or feed_url.startswith("#"):
         return 0, 0
@@ -749,7 +751,7 @@ def process_single_feed(feed_url, kw_bundle=None, shared_titles=None):
             raw_link = entry.get('link', '')
             link = strip_tracking_params(raw_link)
             raw_judul = normalize_article_title(entry.get('title', 'No Title'))
-            if not link:
+            if not link or not is_valid_http_url(link):
                 continue
 
             with DB_LOCK:
@@ -780,7 +782,11 @@ def process_single_feed(feed_url, kw_bundle=None, shared_titles=None):
             if matched_kw and matched_kw.lower() not in judul.lower():
                 judul = normalize_article_title(f"{matched_kw.title()}: {judul}")
 
+            content_hash = compute_content_hash(full_text_html)
             with DB_LOCK:
+                if shared_hashes is not None and is_duplicate_content_hash(content_hash, shared_hashes):
+                    duplikat += 1
+                    continue
                 if shared_titles is not None and is_duplicate_by_title_similarity(judul, shared_titles):
                     duplikat += 1
                     continue
@@ -821,6 +827,8 @@ def process_single_feed(feed_url, kw_bundle=None, shared_titles=None):
                     baru += 1
                     if shared_titles is not None:
                         shared_titles.append(judul)
+                    if shared_hashes is not None and content_hash:
+                        shared_hashes.add(content_hash)
                 except sqlite3.IntegrityError:
                     duplikat += 1
                 except Exception:
@@ -839,7 +847,8 @@ def generate_standalone_article_pages(rows, related_index=None):
     if related_index is None:
         related_index = build_related_index(rows)
 
-    for item in rows:
+    fresh_widget_html = generate_fresh_links_widget(rows, limit=12, is_inside_subdir=True)
+    for idx_row, item in enumerate(rows):
         artikel_id, judul, konten, gambar, tanggal_publish, tanggal_update, link = item
         slug_filename = create_slug(judul, artikel_id)
         file_path = os.path.join(artikel_path_dir, slug_filename)
@@ -862,6 +871,7 @@ def generate_standalone_article_pages(rows, related_index=None):
         related_box = get_related_articles_links(
             artikel_id, judul, rows, limit=4, is_inside_subdir=True, related_index=related_index
         )
+        prev_next_nav = build_prev_next_navigation_html(idx_row, rows, is_inside_subdir=True)
 
         try:
             tgl_pub = datetime.fromisoformat(tanggal_publish.replace('Z', '+00:00')).strftime('%d %b %Y') if tanggal_publish else '-'
@@ -1001,10 +1011,13 @@ def generate_standalone_article_pages(rows, related_index=None):
         <div class="meta-line">🌐 Source: <strong>{source_name}</strong> &bull; 📅 {tgl_pub} &bull; ⏱️ {read_mins} min read ({word_count} words, {depth_tier}, {difficulty_badge})</div>
         {tldr_box}
         {konten_with_toc}
+        {prev_next_nav}
         {related_box}
+        {fresh_widget_html}
     </div>
 </body>
 </html>"""
+        html_single = ensure_seo_index_meta_tags(html_single, abs_url)
 
         with open(file_path, "w", encoding="utf-8") as f:
             f.write(html_single)
@@ -1138,9 +1151,11 @@ def generate_sitemap_and_robots(total_baru, total_duplikat, total_pages, single_
     robots_content = (
         f"User-agent: *\n"
         f"Allow: /\n"
+        f"Sitemap: {BASE_URL}/sitemapindex.xml\n"
         f"Sitemap: {BASE_URL}/sitemap.xml\n"
+        f"Sitemap: {BASE_URL}/news-sitemap.xml\n"
+        f"Sitemap: {BASE_URL}/image-sitemap.xml\n"
         f"Sitemap: {BASE_URL}/feed.xml\n"
-        f"Crawl-delay: 1\n"
     )
     with open(robots_path, "w", encoding="utf-8") as f:
         f.write(robots_content)
@@ -1381,8 +1396,10 @@ def export_paginated_files():
             <div class="category-bar">
                 {cat_buttons_html}
             </div>
-            <div style="margin-top: 15px;">
+            <div style="margin-top: 15px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
                 <a href="{next_page_file}" style="color: var(--primary); text-decoration: none; font-weight: bold;">📄 Switch to {next_page_label} →</a>
+                <a href="sitemap.html" style="color: var(--primary); text-decoration: none; font-weight: bold;">🗺️ All Articles Sitemap</a>
+                <a href="archive.html" style="color: var(--primary); text-decoration: none; font-weight: bold;">🗂️ Monthly Archive</a>
             </div>
         </div>
 
@@ -2364,6 +2381,455 @@ def write_cname_if_configured(custom_domain=None):
     return cname_path
 
 
+
+def normalize_feed_url(url):
+    """1. Menormalkan URL RSS (memastikan skema http/https dan menghapus fragment #)."""
+    if not url:
+        return ""
+    raw = str(url).strip()
+    if raw.startswith("//"):
+        raw = "https:" + raw
+    parsed = urlparse(raw)
+    if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
+        return ""
+    return urlunparse((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path or "/", "", parsed.query, ""))
+
+
+def is_valid_http_url(url):
+    """2. Memeriksa apakah URL memiliki skema http/https serta host yang valid."""
+    if not url:
+        return False
+    parsed = urlparse(str(url).strip())
+    return parsed.scheme.lower() in ("http", "https") and bool(parsed.netloc)
+
+
+def resolve_relative_urls(html_content, base_url):
+    """3. Mengubah tautan/gambar relatif di dalam HTML artikel menjadi URL absolut."""
+    if not html_content or not base_url:
+        return html_content
+    try:
+        soup = BeautifulSoup(html_content, "html.parser")
+        for tag, attr in [("a", "href"), ("img", "src")]:
+            for el in soup.find_all(tag):
+                val = el.get(attr)
+                if val and not val.startswith(("#", "mailto:", "javascript:", "data:")):
+                    el[attr] = urljoin(base_url, val.strip())
+        return str(soup)
+    except Exception:
+        return html_content
+
+
+def extract_top_keywords_from_text(text, top_n=8):
+    """4. Mengambil kata kunci frekuensi tertinggi dari teks artikel di luar STOP_WORDS."""
+    words = re.findall(r"\b[a-zA-Z]{4,}\b", str(text or "").lower())
+    filtered = [w for w in words if w not in STOP_WORDS]
+    counts = Counter(filtered)
+    return [word for word, _ in counts.most_common(top_n)]
+
+
+def calculate_word_density(text, keyword):
+    """5. Menghitung persentase kepadatan keyword tertentu di dalam teks artikel."""
+    words = re.findall(r"\b\w+\b", str(text or "").lower())
+    if not words or not keyword:
+        return 0.0
+    kw_tokens = re.findall(r"\b\w+\b", str(keyword).lower())
+    if not kw_tokens:
+        return 0.0
+    if len(kw_tokens) == 1:
+        matches = sum(1 for w in words if w == kw_tokens[0])
+    else:
+        joined = " ".join(words)
+        target = " ".join(kw_tokens)
+        matches = len(re.findall(r"\b" + re.escape(target) + r"\b", joined))
+    return round((matches / len(words)) * 100, 2)
+
+
+def is_duplicate_content_hash(content_hash, seen_hashes):
+    """6. Mengecek apakah hash konten artikel sudah pernah ada pada kumpulan hash sebelumnya."""
+    if not content_hash or not seen_hashes:
+        return False
+    return content_hash in seen_hashes
+
+
+def purge_old_articles_from_db(db_path=DB_PATH, keep_latest=MAX_DB_ARTICLES):
+    """7. Menghapus artikel lama di SQLite sehingga jumlah baris tetap batas maksimum."""
+    if not os.path.exists(db_path):
+        return 0
+    try:
+        conn = sqlite3.connect(db_path, timeout=30)
+        cur = conn.cursor()
+        cur.execute("SELECT COUNT(*) FROM artikel")
+        before = cur.fetchone()[0]
+        cur.execute(
+            "DELETE FROM artikel WHERE id NOT IN (SELECT id FROM artikel ORDER BY id DESC LIMIT ?)",
+            (int(keep_latest),),
+        )
+        conn.commit()
+        cur.execute("SELECT COUNT(*) FROM artikel")
+        after = cur.fetchone()[0]
+        conn.close()
+        return max(0, before - after)
+    except Exception:
+        return 0
+
+
+def export_opml_subscriptions(rss_urls, output_path=None):
+    """8. Mengekspor daftar RSS aktif ke format OPML agar mudah diimpor ke RSS reader."""
+    target = output_path or os.path.join(OUTPUT_DIR, "feeds.opml")
+    folder = os.path.dirname(target)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    outlines = []
+    for url in rss_urls:
+        clean_url = normalize_feed_url(url)
+        if not clean_url:
+            continue
+        title = xml_escape(extract_source_domain(clean_url))
+        esc_url = xml_escape(clean_url)
+        outlines.append(f'    <outline type="rss" text="{title}" title="{title}" xmlUrl="{esc_url}"/>')
+    opml_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<opml version="2.0">\n'
+        "  <head><title>Portal Berita RSS Feeds</title></head>\n"
+        "  <body>\n"
+        + "\n".join(outlines)
+        + ("\n" if outlines else "")
+        + "  </body>\n</opml>\n"
+    )
+    with open(target, "w", encoding="utf-8") as f:
+        f.write(opml_xml)
+    return target
+
+
+def generate_sitemap_index(page_sitemaps, output_path=None):
+    """9. Membuat sitemapindex.xml jika situs memiliki banyak file sitemap terpisah."""
+    target = output_path or os.path.join(OUTPUT_DIR, "sitemapindex.xml")
+    folder = os.path.dirname(target)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    today = datetime.now().strftime("%Y-%m-%d")
+    entries = []
+    for sm in page_sitemaps:
+        loc = sm if str(sm).startswith("http") else f"{BASE_URL}/{str(sm).lstrip('/')}"
+        entries.append(f"  <sitemap><loc>{xml_escape(loc)}</loc><lastmod>{today}</lastmod></sitemap>")
+    xml_doc = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(entries)
+        + ("\n" if entries else "")
+        + "</sitemapindex>\n"
+    )
+    with open(target, "w", encoding="utf-8") as f:
+        f.write(xml_doc)
+    return target
+
+
+def append_build_history_log(metrics_dict, log_path=None):
+    """10. Mencatat riwayat metrik tiap proses build dalam format JSON Lines (.jsonl)."""
+    target = log_path or os.path.join(OUTPUT_DIR, "build_history.jsonl")
+    folder = os.path.dirname(target)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    record = {"timestamp": datetime.now().isoformat(), **(metrics_dict or {})}
+    with open(target, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    return target
+
+
+
+# --- 10 FAST-INDEXING & CRAWL ACCELERATION FUNCTIONS ---
+
+def generate_google_news_sitemap(rows, hours=48):
+    """1. Membuat news-sitemap.xml khusus artikel terbaru (48 jam) dengan skema Google News."""
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    cutoff = datetime.now() - timedelta(hours=hours)
+    recent_items = []
+    for row in rows:
+        artikel_id, judul, _, _, tanggal_publish, _, _ = row
+        pub_dt = None
+        if tanggal_publish:
+            try:
+                pub_dt = datetime.fromisoformat(str(tanggal_publish).replace("Z", "+00:00")).replace(tzinfo=None)
+            except Exception:
+                pub_dt = None
+        if pub_dt is None or pub_dt >= cutoff:
+            pub_iso = (pub_dt or datetime.now()).strftime("%Y-%m-%dT%H:%M:%SZ")
+            loc = xml_escape(get_article_abs_url(judul, artikel_id))
+            title_esc = xml_escape(str(judul)[:110])
+            recent_items.append(
+                f"  <url>\n"
+                f"    <loc>{loc}</loc>\n"
+                f"    <news:news>\n"
+                f"      <news:publication>\n"
+                f"        <news:name>Global News Desk</news:name>\n"
+                f"        <news:language>en</news:language>\n"
+                f"      </news:publication>\n"
+                f"      <news:publication_date>{pub_iso}</news:publication_date>\n"
+                f"      <news:title>{title_esc}</news:title>\n"
+                f"    </news:news>\n"
+                f"  </url>"
+            )
+        if len(recent_items) >= 1000:
+            break
+
+    xml_out = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+        + "\n".join(recent_items)
+        + ("\n" if recent_items else "")
+        + "</urlset>\n"
+    )
+    out_path = os.path.join(OUTPUT_DIR, "news-sitemap.xml")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(xml_out)
+    return out_path
+
+
+def generate_image_sitemap(rows, limit=2000):
+    """2. Membuat image-sitemap.xml agar gambar artikel cepat terindeks di Google Images."""
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    entries = []
+    for row in list(rows)[:limit]:
+        artikel_id, judul, _, gambar, _, _, _ = row
+        img_url = validate_image_url(gambar)
+        if not img_url or img_url == DEFAULT_PLACEHOLDER_IMG:
+            continue
+        loc = xml_escape(get_article_abs_url(judul, artikel_id))
+        img_loc = xml_escape(img_url)
+        title_esc = xml_escape(str(judul)[:110])
+        entries.append(
+            f"  <url>\n"
+            f"    <loc>{loc}</loc>\n"
+            f"    <image:image>\n"
+            f"      <image:loc>{img_loc}</image:loc>\n"
+            f"      <image:title>{title_esc}</image:title>\n"
+            f"    </image:image>\n"
+            f"  </url>"
+        )
+    xml_out = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        + "\n".join(entries)
+        + ("\n" if entries else "")
+        + "</urlset>\n"
+    )
+    out_path = os.path.join(OUTPUT_DIR, "image-sitemap.xml")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(xml_out)
+    return out_path
+
+
+def ping_websub_hub(feed_url=None, hub_url="https://pubsubhubbub.appspot.com/"):
+    """3. Mengirim sinyal push instan ke Google PubSubHubbub / WebSub saat feed diperbarui."""
+    target_feed = feed_url or f"{BASE_URL}/feed.xml"
+    try:
+        resp = requests.post(
+            hub_url,
+            data={"hub.mode": "publish", "hub.url": target_feed},
+            timeout=10,
+        )
+        return resp.status_code in (200, 202, 204)
+    except Exception:
+        return False
+
+
+def generate_html_sitemap_page(rows, limit=1500):
+    """4. Membuat sitemap.html datar agar crawler menjangkau semua artikel dalam 1 klik dari beranda."""
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    links_html = []
+    for row in list(rows)[:limit]:
+        aid, judul, _, _, tgl, _, _ = row
+        rel_url = get_article_rel_url(judul, aid)
+        date_str = (tgl or "")[:10]
+        links_html.append(
+            f'<li><span style="color:#64748b;font-size:12px;">[{escape_html_text(date_str)}]</span> '
+            f'<a href="{rel_url}">#{aid}. {escape_html_text(judul)}</a></li>'
+        )
+    html_doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Sitemap - All Articles | Portal Berita Interaktif</title>
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{BASE_URL}/sitemap.html">
+    <style>
+        body {{ font-family:'Segoe UI',sans-serif; background:#f8fafc; color:#1e293b; max-width:980px; margin:0 auto; padding:24px; line-height:1.7; }}
+        a {{ color:#2563eb; text-decoration:none; }}
+        a:hover {{ text-decoration:underline; }}
+        ul {{ columns: 2; column-gap: 28px; padding-left: 18px; }}
+        @media (max-width: 700px) {{ ul {{ columns: 1; }} }}
+    </style>
+</head>
+<body>
+    <p><a href="index.html">&larr; Home</a> &bull; <a href="archive.html">Monthly Archive</a> &bull; <a href="sitemap.xml">XML Sitemap</a></p>
+    <h1>🗺️ Complete Article Directory ({len(links_html)} Latest Links)</h1>
+    <ul>{''.join(links_html)}</ul>
+</body>
+</html>"""
+    out_path = os.path.join(OUTPUT_DIR, "sitemap.html")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(html_doc)
+    return out_path
+
+
+def build_prev_next_navigation_html(idx, rows, is_inside_subdir=True):
+    """5. Membuat navigasi berantai Previous / Next agar bot crawler merayapi seluruh artikel tanpa dead-end."""
+    prev_html = ""
+    next_html = ""
+    if idx > 0:
+        n_id, n_title = rows[idx - 1][0], rows[idx - 1][1]
+        n_href = create_slug(n_title, n_id) if is_inside_subdir else get_article_rel_url(n_title, n_id)
+        next_html = f'<a href="{n_href}" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #{n_id}. {escape_html_text(n_title[:55])}</a>'
+    if idx + 1 < len(rows):
+        p_id, p_title = rows[idx + 1][0], rows[idx + 1][1]
+        p_href = create_slug(p_title, p_id) if is_inside_subdir else get_article_rel_url(p_title, p_id)
+        prev_html = f'<a href="{p_href}" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #{p_id}. {escape_html_text(p_title[:55])} &rarr;</a>'
+    if not prev_html and not next_html:
+        return ""
+    return f"""
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div>{next_html}</div>
+        <div>{prev_html}</div>
+    </nav>
+    """
+
+
+def generate_fresh_links_widget(rows, limit=15, is_inside_subdir=True):
+    """6. Menghasilkan blok Freshly Published Posts untuk memberi internal link langsung ke artikel baru."""
+    latest = list(rows)[:limit]
+    if not latest:
+        return ""
+    items = []
+    for r in latest:
+        aid, judul = r[0], r[1]
+        href = create_slug(judul, aid) if is_inside_subdir else get_article_rel_url(judul, aid)
+        items.append(
+            f'<li style="margin-bottom:5px;"><a href="{href}" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #{aid}. {escape_html_text(judul)}</a></li>'
+        )
+    return f"""
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;">{''.join(items)}</ul>
+    </div>
+    """
+
+
+def generate_indexnow_key_file(indexnow_key=None):
+    """7. Membuat file verifikasi <INDEXNOW_KEY>.txt di root situs agar ping IndexNow Bing/Yandex otomatis tervalidasi."""
+    key = (indexnow_key or os.environ.get("INDEXNOW_KEY", "")).strip()
+    if not key:
+        return None
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    key_path = os.path.join(OUTPUT_DIR, f"{key}.txt")
+    with open(key_path, "w", encoding="utf-8") as f:
+        f.write(key)
+    return key_path
+
+
+def generate_llms_txt(rows, limit=200):
+    """8. Membuat llms.txt standar di root situs untuk pengindeksan cepat oleh AI Search (Perplexity/ChatGPT/AI Overviews)."""
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    lines = [
+        "# Portal Berita Interaktif",
+        f"> Curated daily technology, hardware, EV, gadgets, and business news directory ({BASE_URL}).",
+        "",
+        "## Core Endpoints",
+        f"- [Home Catalog]({BASE_URL}/index.html): Latest interactive news catalog",
+        f"- [HTML Sitemap]({BASE_URL}/sitemap.html): Full flat directory of articles",
+        f"- [XML Sitemap]({BASE_URL}/sitemapindex.xml): Master sitemap index",
+        f"- [News Sitemap]({BASE_URL}/news-sitemap.xml): Last 48 hours news feed",
+        f"- [RSS Feed]({BASE_URL}/feed.xml): Main RSS 2.0 syndication",
+        f"- [JSON Feed]({BASE_URL}/feed.json): JSON Feed 1.1 endpoint",
+        "",
+        "## Latest Articles",
+    ]
+    for row in list(rows)[:limit]:
+        aid, judul, _, _, tgl, _, _ = row
+        abs_url = get_article_abs_url(judul, aid)
+        date_part = f" ({tgl[:10]})" if tgl else ""
+        lines.append(f"- [{judul}]({abs_url}){date_part}")
+
+    out_path = os.path.join(OUTPUT_DIR, "llms.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return out_path
+
+
+def ensure_seo_index_meta_tags(html_content, canonical_url):
+    """9. Memastikan tag meta robots max-image-preview:large & canonical terpasang untuk mempercepat rich indexing."""
+    if not html_content:
+        return html_content
+    robots_tag = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'
+    if 'name="robots"' not in html_content and "</head>" in html_content:
+        html_content = html_content.replace("</head>", f"    {robots_tag}\n</head>", 1)
+    if 'rel="canonical"' not in html_content and canonical_url and "</head>" in html_content:
+        html_content = html_content.replace("</head>", f'    <link rel="canonical" href="{escape_html_text(canonical_url)}">\n</head>', 1)
+    return html_content
+
+
+def build_pillar_topic_hubs(rows, min_articles=5, max_hubs=25):
+    """10. Membuat halaman Topic Hub (/topic-<slug>.html) untuk klaster kata kunci populer agar cepat meraih topical authority."""
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    kw_to_rows = defaultdict(list)
+    for row in rows:
+        words = set(re.findall(r'\b[a-z]{4,}\b', str(row[1]).lower()))
+        for w in words:
+            if w not in STOP_WORDS:
+                kw_to_rows[w].append(row)
+
+    eligible = sorted(
+        [(kw, items) for kw, items in kw_to_rows.items() if len(items) >= min_articles],
+        key=lambda x: len(x[1]),
+        reverse=True,
+    )[:max_hubs]
+
+    hub_urls = []
+    for kw, items in eligible:
+        slug = re.sub(r'[^a-z0-9]+', '-', kw.lower()).strip('-')
+        filename = f"topic-{slug}.html"
+        filepath = os.path.join(OUTPUT_DIR, filename)
+        hub_url = f"{BASE_URL}/{filename}"
+        hub_urls.append(hub_url)
+
+        list_items = []
+        for r in items[:150]:
+            aid, judul, _, _, tgl, _, link = r
+            rel_url = get_article_rel_url(judul, aid)
+            src_name = extract_source_domain(link)
+            list_items.append(
+                f'<li style="margin-bottom:8px;"><a href="{rel_url}" style="color:#2563eb;text-decoration:none;font-weight:600;">#{aid}. {escape_html_text(judul)}</a> '
+                f'<span style="color:#64748b;font-size:12px;">({escape_html_text(src_name)} &bull; {escape_html_text((tgl or "")[:10])})</span></li>'
+            )
+
+        hub_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topic Hub: {escape_html_text(kw.title())} ({len(items)} Articles) | Portal Berita</title>
+    <meta name="description" content="Complete coverage and latest news updates about {escape_html_text(kw)}.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="{hub_url}">
+    <style>
+        body {{ font-family:'Segoe UI',sans-serif; background:#f8fafc; color:#1e293b; max-width:920px; margin:0 auto; padding:24px; line-height:1.65; }}
+    </style>
+</head>
+<body>
+    <p><a href="index.html" style="color:#2563eb;font-weight:700;text-decoration:none;">&larr; Home</a> &bull; <a href="sitemap.html" style="color:#2563eb;text-decoration:none;">All Topics &amp; Links</a></p>
+    <h1>🏷️ Topic Cluster: {escape_html_text(kw.title())}</h1>
+    <p style="color:#64748b;">Showing {len(list_items)} curated articles covering <strong>{escape_html_text(kw)}</strong>.</p>
+    <ul style="padding-left:20px;">{''.join(list_items)}</ul>
+</body>
+</html>"""
+        with open(filepath, "w", encoding="utf-8") as f:
+            f.write(hub_html)
+
+    return hub_urls
+
+
 def scrape_massive_rss(batch_size=DEFAULT_BATCH_SIZE):
     if not os.path.exists(RSS_FILE):
         print(f"[ERROR] File {RSS_FILE} tidak ditemukan!")
@@ -2382,11 +2848,16 @@ def scrape_massive_rss(batch_size=DEFAULT_BATCH_SIZE):
         print(f"[*] Keyword Filter         : Nonaktif ({KEYWORDS_FILE} tidak ada, memproses semua artikel)")
 
     all_rss_urls = []
+    seen_rss = set()
     with open(RSS_FILE, "r", encoding="utf-8") as f:
         for line in f:
-            u = line.strip()
-            if u and not u.startswith("#"):
-                all_rss_urls.append(u)
+            raw_u = line.strip()
+            if not raw_u or raw_u.startswith("#"):
+                continue
+            norm_u = normalize_feed_url(raw_u)
+            if norm_u and norm_u not in seen_rss:
+                seen_rss.add(norm_u)
+                all_rss_urls.append(norm_u)
 
     total_clean_rss = len(all_rss_urls)
     reset_checkpoint_if_completed(total_clean_rss)
@@ -2394,8 +2865,10 @@ def scrape_massive_rss(batch_size=DEFAULT_BATCH_SIZE):
 
     conn = sqlite3.connect(DB_PATH, timeout=30)
     cur = conn.cursor()
-    cur.execute("SELECT judul FROM artikel ORDER BY id DESC LIMIT 1000")
-    shared_titles = [r[0] for r in cur.fetchall()]
+    cur.execute("SELECT judul, konten FROM artikel ORDER BY id DESC LIMIT 1000")
+    recent_rows = cur.fetchall()
+    shared_titles = [r[0] for r in recent_rows]
+    shared_hashes = {compute_content_hash(r[1]) for r in recent_rows if r[1]}
     conn.close()
 
     print(f"[*] Target Domain Otomatis : {BASE_URL}")
@@ -2407,7 +2880,7 @@ def scrape_massive_rss(batch_size=DEFAULT_BATCH_SIZE):
 
     with ThreadPoolExecutor(max_workers=10) as executor:
         futures = {
-            executor.submit(process_single_feed, url, kw_bundle, shared_titles): url
+            executor.submit(process_single_feed, url, kw_bundle, shared_titles, shared_hashes): url
             for url in batch_urls
         }
         for future in as_completed(futures):
@@ -2448,11 +2921,32 @@ def scrape_massive_rss(batch_size=DEFAULT_BATCH_SIZE):
     print("\n[*] Generate sitemap.xml, robots.txt, JSON API, multi-channel feeds & reports...")
     generate_sitemap_and_robots(total_baru, total_duplikat, total_pages, single_article_urls, category_urls)
 
-    ping_indexnow(single_article_urls[:50])
+    purged_old = purge_old_articles_from_db(DB_PATH, keep_latest=MAX_DB_ARTICLES)
+    if purged_old:
+        print(f"🧹 Menghapus {purged_old} artikel lama melebihi batas {MAX_DB_ARTICLES}")
+
+    export_opml_subscriptions(all_rss_urls)
+    generate_google_news_sitemap(all_rows, hours=48)
+    generate_image_sitemap(all_rows)
+    generate_html_sitemap_page(all_rows)
+    hub_urls = build_pillar_topic_hubs(all_rows, min_articles=5, max_hubs=25)
+    generate_llms_txt(all_rows)
+    generate_indexnow_key_file()
+    generate_sitemap_index(["sitemap.xml", "news-sitemap.xml", "image-sitemap.xml"])
+    ping_websub_hub(f"{BASE_URL}/feed.xml")
+    ping_indexnow(single_article_urls[:100] + hub_urls[:25])
     prune_dead_feeds_log()
     top_feed_domains = summarize_feed_domains(all_rss_urls, top_n=5)
     health = verify_build_health()
     total_db = count_database_articles(DB_PATH)
+    append_build_history_log({
+        "batch_start": start_idx + 1,
+        "batch_end": end_idx,
+        "total_feeds": total_clean_rss,
+        "new_articles": total_baru,
+        "duplicates": total_duplikat,
+        "total_db_articles": total_db,
+    })
     print(f"🩺 Health Check Build: {health} | Total DB: {total_db} | Top Feeds: {top_feed_domains}")
 
     write_github_step_summary(
