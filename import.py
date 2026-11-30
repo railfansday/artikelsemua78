@@ -529,6 +529,7 @@ def generate_rss_feeds_per_category(rows):
     {''.join(items_xml)}
 </channel>
 </rss>"""
+    main_rss = inject_websub_hub_into_rss(main_rss)
     with open(os.path.join(OUTPUT_DIR, "feed.xml"), "w", encoding="utf-8") as f:
         f.write(main_rss)
 
@@ -894,6 +895,9 @@ def generate_standalone_article_pages(rows, related_index=None):
             "mainEntityOfPage": {"@type": "WebPage", "@id": abs_url}
         }
 
+        breadcrumb_schema_tag = generate_article_breadcrumb_jsonld(judul, category, abs_url)
+        faq_schema_tag = generate_faq_schema_jsonld(judul, konten)
+
         html_single = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -909,6 +913,8 @@ def generate_standalone_article_pages(rows, related_index=None):
     <meta property="og:url" content="{abs_url}">
     <meta property="og:type" content="article">
     <script type="application/ld+json">{json.dumps(article_schema, ensure_ascii=False)}</script>
+    {breadcrumb_schema_tag}
+    {faq_schema_tag}
     <style>
         :root {{
             --primary: #2563eb;
@@ -1018,6 +1024,7 @@ def generate_standalone_article_pages(rows, related_index=None):
 </body>
 </html>"""
         html_single = ensure_seo_index_meta_tags(html_single, abs_url)
+        html_single = apply_noindex_for_thin_pages(html_single, word_count, min_words=250)
 
         with open(file_path, "w", encoding="utf-8") as f:
             f.write(html_single)
@@ -2830,6 +2837,204 @@ def build_pillar_topic_hubs(rows, min_articles=5, max_hubs=25):
     return hub_urls
 
 
+# --- 10 FUNGSI TAMBAHAN UNTUK MEMPERCEPAT INDEXING GOOGLE ---
+
+def is_thin_content(html_content, min_words=250):
+    """1. Mendeteksi artikel terlalu pendek (<250 kata) agar tidak merusak reputasi domain."""
+    plain = BeautifulSoup(str(html_content or ""), "html.parser").get_text(" ", strip=True)
+    return len(plain.split()) < min_words
+
+
+def apply_noindex_for_thin_pages(html_content, word_count, min_words=250):
+    """2. Pasang 'noindex, follow' pada halaman tipis agar link tetap dirayapi tanpa menurunkan skor SEO."""
+    if word_count >= min_words:
+        return html_content
+    if 'name="robots"' in html_content:
+        return re.sub(
+            r'<meta\s+name="robots"\s+content="[^"]*"\s*/?>',
+            '<meta name="robots" content="noindex, follow">',
+            html_content,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+    return html_content.replace("</head>", '    <meta name="robots" content="noindex, follow">\n</head>', 1)
+
+
+def inject_websub_hub_into_rss(rss_xml, feed_url=None, hub_url="https://pubsubhubbub.appspot.com/"):
+    """3. Menyisipkan atom:link rel='hub' ke feed.xml agar ping WebSub Google valid secara spesifikasi."""
+    target_feed = feed_url or f"{BASE_URL}/feed.xml"
+    if 'xmlns:atom=' not in rss_xml:
+        rss_xml = rss_xml.replace('<rss version="2.0">', '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">', 1)
+    hub_tags = (
+        f'    <atom:link rel="hub" href="{xml_escape(hub_url)}"/>\n'
+        f'    <atom:link rel="self" type="application/rss+xml" href="{xml_escape(target_feed)}"/>\n'
+    )
+    if 'rel="hub"' not in rss_xml and "<channel>" in rss_xml:
+        rss_xml = rss_xml.replace("<channel>", f"<channel>\n{hub_tags}", 1)
+    return rss_xml
+
+
+def generate_article_breadcrumb_jsonld(title, category, abs_url):
+    """4. Menambahkan JSON-LD BreadcrumbList khusus di setiap halaman artikel tunggal."""
+    cat_url = f"{BASE_URL}/{get_category_filename(category)}"
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": category, "item": cat_url},
+            {"@type": "ListItem", "position": 3, "name": str(title)[:110], "item": abs_url},
+        ],
+    }
+    return f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>'
+
+
+def generate_faq_schema_jsonld(title, html_content):
+    """5. Membuat JSON-LD FAQPage dari 2-3 kalimat kunci artikel untuk memperkaya rich result."""
+    soup = BeautifulSoup(str(html_content or ""), "html.parser")
+    paras = [p.get_text(" ", strip=True) for p in soup.find_all("p") if len(p.get_text(strip=True)) > 60]
+    if len(paras) < 2:
+        return ""
+    faq_schema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": f"What is the main update regarding {str(title)[:80]}?",
+                "acceptedAnswer": {"@type": "Answer", "text": paras[0][:300]},
+            },
+            {
+                "@type": "Question",
+                "name": f"What are the key details about {str(title)[:80]}?",
+                "acceptedAnswer": {"@type": "Answer", "text": paras[1][:300]},
+            },
+        ],
+    }
+    return f'<script type="application/ld+json">{json.dumps(faq_schema, ensure_ascii=False)}</script>'
+
+
+def generate_eeat_trust_pages():
+    """6. Membuat about.html & editorial-policy.html sebagai sinyal kepercayaan (E-E-A-T) untuk Google."""
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    pages = {
+        "about.html": (
+            "About Global News Desk",
+            "Global News Desk curates and summarizes daily technology, hardware, EV, and business updates from reputable public sources."
+        ),
+        "editorial-policy.html": (
+            "Editorial Policy & Corrections",
+            "Every summary links back to the original publisher. Contact our editorial team for attribution updates or content corrections."
+        ),
+    }
+    created_urls = []
+    for fname, (heading, body_text) in pages.items():
+        url = f"{BASE_URL}/{fname}"
+        created_urls.append(url)
+        doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{heading} | Portal Berita Interaktif</title>
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{url}">
+</head>
+<body style="font-family:'Segoe UI',sans-serif;max-width:780px;margin:40px auto;padding:0 20px;line-height:1.7;">
+    <a href="index.html">&larr; Back to Home</a>
+    <h1>{heading}</h1>
+    <p>{body_text}</p>
+</body>
+</html>"""
+        with open(os.path.join(OUTPUT_DIR, fname), "w", encoding="utf-8") as f:
+            f.write(doc)
+    return created_urls
+
+
+def append_extra_urls_to_sitemap(extra_urls, sitemap_filename="sitemap.xml"):
+    """7. Memasukkan URL topic-*.html & halaman E-E-A-T ke sitemap.xml agar tidak terlewat."""
+    sitemap_path = os.path.join(OUTPUT_DIR, sitemap_filename)
+    if not extra_urls or not os.path.exists(sitemap_path):
+        return 0
+    with open(sitemap_path, "r", encoding="utf-8") as f:
+        xml_text = f.read()
+    today = datetime.now().strftime("%Y-%m-%d")
+    added = []
+    for u in extra_urls:
+        if u and u not in xml_text:
+            added.append(f'  <url><loc>{xml_escape(u)}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>')
+    if not added:
+        return 0
+    xml_text = xml_text.replace("</urlset>", "\n".join(added) + "\n</urlset>", 1)
+    with open(sitemap_path, "w", encoding="utf-8") as f:
+        f.write(xml_text)
+    return len(added)
+
+
+def generate_accurate_article_lastmod(tanggal_update, tanggal_publish):
+    """8. Mengambil tanggal asli artikel untuk <lastmod> sitemap (Google mengabaikan lastmod jika semua disamakan hari ini)."""
+    raw = str(tanggal_update or tanggal_publish or "")
+    if re.match(r"^\d{4}-\d{2}-\d{2}", raw):
+        return raw[:10]
+    return datetime.now().strftime("%Y-%m-%d")
+
+
+def generate_firebase_headers_config(output_path="firebase_seo_headers_snippet.json"):
+    """9. Membuat snippet header cache & X-Robots-Tag untuk Firebase Hosting agar crawling lebih cepat & hemat bandwidth."""
+    config = {
+        "hosting": {
+            "cleanUrls": True,
+            "trailingSlash": False,
+            "headers": [
+                {
+                    "source": "**/*.html",
+                    "headers": [
+                        {"key": "Cache-Control", "value": "public, max-age=3600, must-revalidate"},
+                        {"key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large"}
+                    ]
+                },
+                {
+                    "source": "**/{sitemap*.xml,feed.xml,robots.txt}",
+                    "headers": [{"key": "Cache-Control", "value": "public, max-age=900"}]
+                }
+            ]
+        }
+    }
+    out = os.path.join(OUTPUT_DIR, output_path)
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(config, f, indent=2)
+    return out
+
+
+def ping_google_indexing_api(urls, service_account_file=None):
+    """10. Mengirim URL terbaru ke Google Indexing API v3 (butuh GOOGLE_INDEXING_SA_JSON atau file service account)."""
+    sa_path = service_account_file or os.environ.get("GOOGLE_INDEXING_SA_JSON", "").strip()
+    if not sa_path or not os.path.exists(sa_path) or not urls:
+        return 0
+    try:
+        from google.oauth2 import service_account
+        from google.auth.transport.requests import Request as GoogleAuthRequest
+
+        creds = service_account.Credentials.from_service_account_file(
+            sa_path, scopes=["https://www.googleapis.com/auth/indexing"]
+        )
+        creds.refresh(GoogleAuthRequest())
+        headers = {"Authorization": f"Bearer {creds.token}", "Content-Type": "application/json"}
+        sent = 0
+        for u in list(urls)[:100]:
+            r = requests.post(
+                "https://indexing.googleapis.com/v3/urlNotifications:publish",
+                headers=headers,
+                json={"url": u, "type": "URL_UPDATED"},
+                timeout=8,
+            )
+            if r.status_code == 200:
+                sent += 1
+        return sent
+    except Exception:
+        return 0
+
+
 def scrape_massive_rss(batch_size=DEFAULT_BATCH_SIZE):
     if not os.path.exists(RSS_FILE):
         print(f"[ERROR] File {RSS_FILE} tidak ditemukan!")
@@ -2930,11 +3135,15 @@ def scrape_massive_rss(batch_size=DEFAULT_BATCH_SIZE):
     generate_image_sitemap(all_rows)
     generate_html_sitemap_page(all_rows)
     hub_urls = build_pillar_topic_hubs(all_rows, min_articles=5, max_hubs=25)
+    eeat_urls = generate_eeat_trust_pages()
+    append_extra_urls_to_sitemap(hub_urls + eeat_urls)
+    generate_firebase_headers_config()
     generate_llms_txt(all_rows)
     generate_indexnow_key_file()
     generate_sitemap_index(["sitemap.xml", "news-sitemap.xml", "image-sitemap.xml"])
     ping_websub_hub(f"{BASE_URL}/feed.xml")
     ping_indexnow(single_article_urls[:100] + hub_urls[:25])
+    ping_google_indexing_api(single_article_urls[:50])
     prune_dead_feeds_log()
     top_feed_domains = summarize_feed_domains(all_rss_urls, top_n=5)
     health = verify_build_health()
