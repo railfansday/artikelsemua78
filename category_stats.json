@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-11-30T17:20:17.951430",
-  "total_articles": 544,
+  "generated_at": "2026-11-30T17:37:55.062560",
+  "total_articles": 547,
   "by_category": {
-    "General": 424,
-    "AI & Tech": 52,
+    "AI & Tech": 53,
+    "General": 426,
     "Business & Policy": 52,
     "Gadgets": 2,
     "EV & Auto": 10,
     "Hardware & Chips": 4
   },
   "top_sources": {
-    "Insurancebusinessmag": 376,
+    "Insurancebusinessmag": 378,
     "Insurancejournal": 107,
     "Businessinsurance": 20,
     "Insuredmine": 12,
+    "Carriermanagement": 10,
     "Kffhealthnews": 10,
-    "Coverager": 10,
-    "Carriermanagement": 9
+    "Coverager": 10
   }
 }

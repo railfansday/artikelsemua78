@@ -10,6 +10,9 @@
 - [JSON Feed](https://railfansday.github.io/artikelsemua78/feed.json): JSON Feed 1.1 endpoint
 
 ## Latest Articles
+- [Industry News: Should you give your AI agent a name or the blame in your workplace?](https://railfansday.github.io/artikelsemua78/artikel/industry-news-should-you-give-your-ai-agent-a-name-or-the-blame-i-547.html) (2026-11-26)
+- [Industry News: 2026 U.S. Hurricane Season Produced More Pacific Storms, While Atlantic Got a Break](https://railfansday.github.io/artikelsemua78/artikel/industry-news-2026-us-hurricane-season-produced-more-pacific-stor-546.html) (2026-11-30)
+- [Industry News: Asset managers risk losing insurer mandates over data shortfalls](https://railfansday.github.io/artikelsemua78/artikel/industry-news-asset-managers-risk-losing-insurer-mandates-over-da-545.html) (2026-11-30)
 - [Industry Reacts to Senators’ Letter for Claims Data and Recent Reports](https://railfansday.github.io/artikelsemua78/artikel/industry-reacts-to-senators-letter-for-claims-data-and-recent-rep-544.html) (2026-10-19)
 - [Industry News: How Federal Ban on Intoxicating Hemp Products Will Reshape Risk, Coverage](https://railfansday.github.io/artikelsemua78/artikel/industry-news-how-federal-ban-on-intoxicating-hemp-products-will--543.html) (2026-10-19)
 - [Viewpoint: Beware These Commercial Auto Endorsements!](https://railfansday.github.io/artikelsemua78/artikel/viewpoint-beware-these-commercial-auto-endorsements-542.html) (2026-10-19)
@@ -207,6 +210,3 @@
 - [Public trust in business hits record low as insurance gap persists](https://railfansday.github.io/artikelsemua78/artikel/public-trust-in-business-hits-record-low-as-insurance-gap-persist-350.html) (2026-11-25)
 - [Retail ranks among least-insured sectors as ransomware attacks peak](https://railfansday.github.io/artikelsemua78/artikel/retail-ranks-among-least-insured-sectors-as-ransomware-attacks-pe-349.html) (2026-11-24)
 - [Grange Insurance cuts commercial quoting time in half for agents](https://railfansday.github.io/artikelsemua78/artikel/grange-insurance-cuts-commercial-quoting-time-in-half-for-agents-348.html) (2026-11-25)
-- [Investing in People, Tools and Relationships Makes a Difference](https://railfansday.github.io/artikelsemua78/artikel/investing-in-people-tools-and-relationships-makes-a-difference-347.html) (2026-11-09)
-- [Markets/Coverages: Aon Introduces Surety Program for US Digital Infrastructure](https://railfansday.github.io/artikelsemua78/artikel/marketscoverages-aon-introduces-surety-program-for-us-digital-inf-346.html) (2026-11-20)
-- [EU Executive Branch Suffered AI-Driven Cyberattack in October](https://railfansday.github.io/artikelsemua78/artikel/eu-executive-branch-suffered-ai-driven-cyberattack-in-october-345.html) (2026-11-19)
