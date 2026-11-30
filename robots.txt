@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Sitemap: https://railfansday.github.io/artikelsemua78/sitemapindex.xml
 Sitemap: https://railfansday.github.io/artikelsemua78/sitemap.xml
+Sitemap: https://railfansday.github.io/artikelsemua78/news-sitemap.xml
+Sitemap: https://railfansday.github.io/artikelsemua78/image-sitemap.xml
 Sitemap: https://railfansday.github.io/artikelsemua78/feed.xml
-Crawl-delay: 1

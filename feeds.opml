@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head><title>Portal Berita RSS Feeds</title></head>
+  <body>
+    <outline type="rss" text="Insurancejournal" title="Insurancejournal" xmlUrl="https://www.insurancejournal.com/feed/"/>
+    <outline type="rss" text="Insurancejournal" title="Insurancejournal" xmlUrl="https://www.insurancejournal.com/rss/news/"/>
+    <outline type="rss" text="Insurancejournal" title="Insurancejournal" xmlUrl="https://www.insurancejournal.com/news/national/feed/"/>
+    <outline type="rss" text="Insurancejournal" title="Insurancejournal" xmlUrl="https://www.insurancejournal.com/news/international/feed/"/>
+    <outline type="rss" text="Insurancejournal" title="Insurancejournal" xmlUrl="https://www.insurancejournal.com/magazines/mag-features/feed/"/>
+    <outline type="rss" text="Insurancejournal" title="Insurancejournal" xmlUrl="https://www.insurancejournal.com/magazines/mag-west/feed/"/>
+    <outline type="rss" text="Insurancejournal" title="Insurancejournal" xmlUrl="https://www.insurancejournal.com/magazines/mag-southcentral/feed/"/>
+    <outline type="rss" text="Insurancejournal" title="Insurancejournal" xmlUrl="https://www.insurancejournal.com/magazines/mag-southeast/feed/"/>
+    <outline type="rss" text="Insurancejournal" title="Insurancejournal" xmlUrl="https://www.insurancejournal.com/magazines/mag-east/feed/"/>
+    <outline type="rss" text="Insurancejournal" title="Insurancejournal" xmlUrl="https://www.insurancejournal.com/magazines/mag-midwest/feed/"/>
+    <outline type="rss" text="Iii" title="Iii" xmlUrl="https://www.iii.org/insuranceindustryblog/feed"/>
+    <outline type="rss" text="Businessinsurance" title="Businessinsurance" xmlUrl="https://www.businessinsurance.com/feed"/>
+    <outline type="rss" text="Businessinsurance" title="Businessinsurance" xmlUrl="https://www.businessinsurance.com/section/rss?feed=NEWS"/>
+    <outline type="rss" text="Insurancebusinessmag" title="Insurancebusinessmag" xmlUrl="https://www.insurancebusinessmag.com/us/rss"/>
+    <outline type="rss" text="Insurancebusinessmag" title="Insurancebusinessmag" xmlUrl="https://www.insurancebusinessmag.com/uk/rss"/>
+    <outline type="rss" text="Insurancebusinessmag" title="Insurancebusinessmag" xmlUrl="https://www.insurancebusinessmag.com/au/rss"/>
+    <outline type="rss" text="Insurancebusinessmag" title="Insurancebusinessmag" xmlUrl="https://www.insurancebusinessmag.com/ca/rss"/>
+    <outline type="rss" text="Insurancebusinessmag" title="Insurancebusinessmag" xmlUrl="https://www.insurancebusinessmag.com/nz/rss"/>
+    <outline type="rss" text="Insurancebusinessmag" title="Insurancebusinessmag" xmlUrl="https://www.insurancebusinessmag.com/asia/rss"/>
+    <outline type="rss" text="Carriermanagement" title="Carriermanagement" xmlUrl="https://www.carriermanagement.com/feed/"/>
+    <outline type="rss" text="Artemis" title="Artemis" xmlUrl="https://www.artemis.bm/feed/"/>
+    <outline type="rss" text="Insuredmine" title="Insuredmine" xmlUrl="https://insuredmine.com/blog/feed"/>
+    <outline type="rss" text="Embroker" title="Embroker" xmlUrl="https://embroker.com/blog/feed"/>
+    <outline type="rss" text="Insurereinsure" title="Insurereinsure" xmlUrl="https://insurereinsure.com/feed"/>
+    <outline type="rss" text="Propertycasualty360" title="Propertycasualty360" xmlUrl="https://www.propertycasualty360.com/feed/"/>
+    <outline type="rss" text="Healthpayerintelligence" title="Healthpayerintelligence" xmlUrl="https://healthpayerintelligence.com/feed/"/>
+    <outline type="rss" text="Khn" title="Khn" xmlUrl="https://khn.org/topics/insurance/feed"/>
+    <outline type="rss" text="Coverager" title="Coverager" xmlUrl="https://www.coverager.com/feed/"/>
+    <outline type="rss" text="Reinsurancene" title="Reinsurancene" xmlUrl="https://www.reinsurancene.ws/feed/"/>
+    <outline type="rss" text="Co" title="Co" xmlUrl="https://www.insurancetimes.co.uk/feed"/>
+  </body>
+</opml>
