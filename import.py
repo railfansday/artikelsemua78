@@ -767,9 +767,8 @@ def process_single_feed(feed_url, kw_bundle=None, shared_titles=None, shared_has
                 continue
 
             full_text_html, image_url, tanggal = extract_full_content(link)
-            if not full_text_html:
-                summary = entry.get('summary', entry.get('description', 'Content not available.'))
-                full_text_html = sanitize_html_content(f"<p>{summary}</p>")
+            if not full_text_html or is_thin_content(full_text_html, min_words=300):
+                continue
             image_url = validate_image_url(image_url)
 
             matched_kw = None
@@ -897,6 +896,11 @@ def generate_standalone_article_pages(rows, related_index=None):
 
         breadcrumb_schema_tag = generate_article_breadcrumb_jsonld(judul, category, abs_url)
         faq_schema_tag = generate_faq_schema_jsonld(judul, konten)
+        entity_meta_tags = generate_entity_and_topic_meta_tags(category, tanggal_publish, tanggal_update)
+        konten_with_toc = build_contextual_internal_anchors(
+            konten_with_toc, artikel_id, judul, rows, related_index=related_index, max_links=2
+        )
+        konten_with_toc = strip_excessive_ads_from_short_articles(konten_with_toc, word_count, min_words_for_two_ads=500)
 
         html_single = f"""<!DOCTYPE html>
 <html lang="en">
@@ -915,6 +919,7 @@ def generate_standalone_article_pages(rows, related_index=None):
     <script type="application/ld+json">{json.dumps(article_schema, ensure_ascii=False)}</script>
     {breadcrumb_schema_tag}
     {faq_schema_tag}
+    {entity_meta_tags}
     <style>
         :root {{
             --primary: #2563eb;
@@ -1025,6 +1030,7 @@ def generate_standalone_article_pages(rows, related_index=None):
 </html>"""
         html_single = ensure_seo_index_meta_tags(html_single, abs_url)
         html_single = apply_noindex_for_thin_pages(html_single, word_count, min_words=250)
+        html_single = add_image_dimensions_and_decoding(html_single)
 
         with open(file_path, "w", encoding="utf-8") as f:
             f.write(html_single)
@@ -1221,6 +1227,8 @@ def export_paginated_files():
         meta_desc = f"Interactive news catalog: {sample_titles}. Daily updates with reliable information."[:160]
 
         schema_script = generate_news_schema(chunk, page_url)
+        if page_num == 1:
+            schema_script += "\n    " + generate_website_searchaction_jsonld() + "\n    " + generate_organization_jsonld()
         ticker_html = generate_breaking_ticker(chunk, limit=6)
         trending_html = extract_trending_topics(chunk, top_n=10)
 
@@ -1932,8 +1940,12 @@ def export_paginated_files():
 </body>
 </html>""")
 
+        full_page_html = "\n".join(html_parts)
+        full_page_html = inject_prev_next_pagination_links(full_page_html, page_num, total_pages)
+        full_page_html = defer_non_critical_scripts(full_page_html)
+        full_page_html = add_image_dimensions_and_decoding(full_page_html)
         with open(output_file, "w", encoding="utf-8") as f:
-            f.write("\n".join(html_parts))
+            f.write(full_page_html)
 
         print(f"✅ Katalog Grid HTML: {output_file} ({len(chunk)} artikel) | Domain: {BASE_URL}")
 
@@ -3035,6 +3047,172 @@ def ping_google_indexing_api(urls, service_account_file=None):
         return 0
 
 
+# --- 10 FUNGSI TAMBAHAN CORE WEB VITALS, E-E-A-T & GOOGLE SEO ---
+
+def defer_non_critical_scripts(html_content):
+    """1. Menambahkan atribut defer pada script library eksternal berat agar tidak memblokir render awal (LCP)."""
+    if not html_content:
+        return html_content
+    return re.sub(
+        r'<script\s+src="(https://cdnjs\.cloudflare\.com/[^"]+)"(\s*)></script>',
+        r'<script src="\1" defer></script>',
+        html_content,
+    )
+
+
+def add_image_dimensions_and_decoding(html_content):
+    """2. Menambahkan decoding='async' pada tag <img> untuk mengurangi blocking decode & meningkatkan skor PageSpeed."""
+    if not html_content:
+        return html_content
+    return re.sub(
+        r'<img(?![^>]*\bdecoding=)([^>]*)>',
+        r'<img decoding="async"\1>',
+        html_content,
+    )
+
+
+def generate_website_searchaction_jsonld():
+    """3. Membuat JSON-LD WebSite + SearchAction di halaman utama agar Google memahami struktur pencarian situs."""
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Global News Desk - Portal Berita Interaktif",
+        "url": f"{BASE_URL}/",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": f"{BASE_URL}/index.html?q={{search_term_string}}",
+            "query-input": "required name=search_term_string",
+        },
+    }
+    return f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>'
+
+
+def generate_organization_jsonld():
+    """4. Membuat JSON-LD NewsMediaOrganization + publishingPrinciples untuk memperkuat sinyal E-E-A-T Google."""
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "NewsMediaOrganization",
+        "name": "Global News Desk",
+        "url": f"{BASE_URL}/",
+        "logo": f"{BASE_URL}/favicon.ico",
+        "publishingPrinciples": f"{BASE_URL}/editorial-policy.html",
+        "about": f"{BASE_URL}/about.html",
+    }
+    return f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>'
+
+
+def inject_prev_next_pagination_links(html_content, page_num, total_pages):
+    """5. Menambahkan canonical, rel=prev/next, dan noindex pada page2+ agar crawl budget fokus ke halaman artikel."""
+    if not html_content or "</head>" not in html_content:
+        return html_content
+    curr_file = "index.html" if page_num == 1 else f"page{page_num}.html"
+    tags = [f'<link rel="canonical" href="{BASE_URL}/{curr_file}">']
+    if page_num > 1:
+        prev_file = "index.html" if page_num == 2 else f"page{page_num - 1}.html"
+        tags.append(f'<link rel="prev" href="{BASE_URL}/{prev_file}">')
+        tags.append('<meta name="robots" content="noindex, follow">')
+    else:
+        tags.append('<meta name="robots" content="index, follow, max-image-preview:large">')
+    if page_num < total_pages:
+        tags.append(f'<link rel="next" href="{BASE_URL}/page{page_num + 1}.html">')
+    return html_content.replace("</head>", "    " + "\n    ".join(tags) + "\n</head>", 1)
+
+
+def strip_excessive_ads_from_short_articles(html_content, word_count, min_words_for_two_ads=500):
+    """6. Menghapus blok iklan kedua pada artikel di bawah 500 kata agar rasio iklan vs konten tetap sehat."""
+    if not html_content or word_count >= min_words_for_two_ads:
+        return html_content
+    marker = "upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js"
+    if html_content.count(marker) <= 1:
+        return html_content
+    parts = html_content.rsplit(ADSTERRA_CODE, 1)
+    return "".join(parts) if len(parts) == 2 else html_content
+
+
+def generate_entity_and_topic_meta_tags(category, tanggal_publish, tanggal_update):
+    """7. Menambahkan meta OpenGraph article:section & timestamp agar parser Google Discover lebih akurat."""
+    pub = escape_html_text(tanggal_publish or datetime.now().isoformat())
+    mod = escape_html_text(tanggal_update or tanggal_publish or datetime.now().isoformat())
+    cat = escape_html_text(category or "General")
+    return (
+        f'<meta property="article:section" content="{cat}">\n'
+        f'    <meta property="article:published_time" content="{pub}">\n'
+        f'    <meta property="article:modified_time" content="{mod}">'
+    )
+
+
+def build_contextual_internal_anchors(html_content, current_id, current_title, all_rows, related_index=None, max_links=2):
+    """8. Menyisipkan tautan internal kontekstual 'Read also' di dalam isi artikel untuk memperkuat relevansi topik."""
+    if not html_content or "Read also:" in html_content:
+        return html_content
+    if related_index is None:
+        related_index = build_related_index(all_rows)
+    row_titles, row_words, inverted = related_index
+    cur_words = row_words.get(current_id) or set()
+    overlap = Counter()
+    for w in cur_words:
+        for cid in inverted.get(w, ()):
+            if cid != current_id:
+                overlap[cid] += 1
+    top_ids = [cid for cid, _ in overlap.most_common(max_links)]
+    if not top_ids:
+        return html_content
+    links_li = "".join(
+        f'<li><a href="{create_slug(row_titles[cid], cid)}" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">'
+        f'{escape_html_text(row_titles[cid])}</a></li>'
+        for cid in top_ids if cid in row_titles
+    )
+    box = (
+        '<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;">'
+        f'<strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;">{links_li}</ul></div>'
+    )
+    target = '<p style="margin-top: 25px;">'
+    if target in html_content:
+        return html_content.replace(target, box + "\n" + target, 1)
+    return html_content + box
+
+
+def validate_sitemap_urls_limit(sitemap_filename="sitemap.xml", max_urls=45000):
+    """9. Memastikan jumlah URL di sitemap.xml tidak melewati batas standar Google (50.000 URL)."""
+    sitemap_path = os.path.join(OUTPUT_DIR, sitemap_filename)
+    if not os.path.exists(sitemap_path):
+        return 0
+    with open(sitemap_path, "r", encoding="utf-8") as f:
+        content = f.read()
+    urls = re.findall(r"<url>.*?</url>", content, flags=re.DOTALL)
+    if len(urls) <= max_urls:
+        return len(urls)
+    trimmed = "\n".join(urls[:max_urls])
+    new_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{trimmed}\n</urlset>\n"
+    )
+    with open(sitemap_path, "w", encoding="utf-8") as f:
+        f.write(new_xml)
+    return max_urls
+
+
+def generate_security_and_ads_txt_files():
+    """10. Membuat .well-known/security.txt dan ads.txt standar untuk kredibilitas teknis domain."""
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    well_known = os.path.join(OUTPUT_DIR, ".well-known")
+    os.makedirs(well_known, exist_ok=True)
+    expires = (datetime.now() + timedelta(days=365)).strftime("%Y-%m-%dT00:00:00Z")
+    sec_txt = (
+        f"Contact: mailto:admin@{urlparse(BASE_URL).netloc or 'example.com'}\n"
+        f"Expires: {expires}\n"
+        f"Canonical: {BASE_URL}/.well-known/security.txt\n"
+    )
+    with open(os.path.join(well_known, "security.txt"), "w", encoding="utf-8") as f:
+        f.write(sec_txt)
+    ads_path = os.path.join(OUTPUT_DIR, "ads.txt")
+    if not os.path.exists(ads_path):
+        with open(ads_path, "w", encoding="utf-8") as f:
+            f.write("# Authorized Digital Sellers\n")
+    return ads_path
+
+
 def scrape_massive_rss(batch_size=DEFAULT_BATCH_SIZE):
     if not os.path.exists(RSS_FILE):
         print(f"[ERROR] File {RSS_FILE} tidak ditemukan!")
@@ -3137,6 +3315,8 @@ def scrape_massive_rss(batch_size=DEFAULT_BATCH_SIZE):
     hub_urls = build_pillar_topic_hubs(all_rows, min_articles=5, max_hubs=25)
     eeat_urls = generate_eeat_trust_pages()
     append_extra_urls_to_sitemap(hub_urls + eeat_urls)
+    validate_sitemap_urls_limit()
+    generate_security_and_ads_txt_files()
     generate_firebase_headers_config()
     generate_llms_txt(all_rows)
     generate_indexnow_key_file()
