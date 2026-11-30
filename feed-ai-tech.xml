@@ -4,99 +4,97 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua78/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Mon, 30 Nov 2026 17:54:30 -0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 18:18:50 -0000</lastBuildDate>
     
             <item>
-                <title>Latest Update: Switching AI providers does not make clients' risks independent</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/latest-update-switching-ai-providers-does-not-make-clients-risks--557.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/latest-update-switching-ai-providers-does-not-make-clients-risks--557.html</guid>
-                <description>A client can switch AI vendors, deploy multiple systems and still carry exactly the same underlying risk as a competitor using a single provider. That is the warning running through latest research from Zurich Insurance Group and the University of St. Gallen, and it has direct co...</description>
+                <title>Introducing OpenAI</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/introducing-openai-5072.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/introducing-openai-5072.html</guid>
+                <description>It has been revealed that openAI is a non-profit artificial intelligence research organization. Our goal is to advance digital intelligence in the way that is most likely to benefit humanity as a whole, unconstrained by a need to generate financial return. Since our research is f...</description>
             </item>
             <item>
-                <title>Latest Update: Should you give your AI agent a name or the blame in your workplace?</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/latest-update-should-you-give-your-ai-agent-a-name-or-the-blame-i-556.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/latest-update-should-you-give-your-ai-agent-a-name-or-the-blame-i-556.html</guid>
-                <description>Organizations across Canada are deploying AI agents at speed – but most are doing it without the change management discipline that any other workforce transformation would demand, according to Kathy Gersch, CEO of Kotter, a global change leadership and transformation firm with of...</description>
+                <title>OpenAI Gym Beta</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/openai-gym-beta-5070.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/openai-gym-beta-5070.html</guid>
+                <description>We’re releasing the public beta of OpenAI Gym, a toolkit for developing and comparing reinforcement learning (RL) algorithms. It consists of a growing suite of environments (from simulated robots to Atari games), and a site for comparing and reproducing results. OpenAI Gym is com...</description>
             </item>
             <item>
-                <title>Burnham points to AI after Department for Work and Pensions cyber incident</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/burnham-points-to-ai-after-department-for-work-and-pensions-cyber-551.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/burnham-points-to-ai-after-department-for-work-and-pensions-cyber-551.html</guid>
-                <description>Sources indicate that updated November 30, 2026 17:00: Prime minister Andy Burnham told the Commons Liaison Committee that the cyberattack on the Department for Work and Pensions was "a serious, serious incident," and that the "speed and nature of the activity" observed suggested...</description>
+                <title>OpenAI technical goals</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/openai-technical-goals-5067.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/openai-technical-goals-5067.html</guid>
+                <description>OpenAI’s mission is to build safe AI, and ensure AI’s benefits are as widely and evenly distributed as possible. We’re trying to build AI as part of a larger community, and we want to share our plans and capabilities along the way. We’re also working to solidify our organization’...</description>
             </item>
             <item>
-                <title>Industry News: Should you give your AI agent a name or the blame in your workplace?</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/industry-news-should-you-give-your-ai-agent-a-name-or-the-blame-i-547.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/industry-news-should-you-give-your-ai-agent-a-name-or-the-blame-i-547.html</guid>
-                <description>Organizations across Canada are deploying AI agents at speed – but most are doing it without the change management discipline that any other workforce transformation would demand, according to Kathy Gersch, CEO of Kotter, a global change leadership and transformation firm with of...</description>
+                <title>Concrete AI safety problems</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/concrete-ai-safety-problems-5066.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/concrete-ai-safety-problems-5066.html</guid>
+                <description>We (along with researchers from Berkeley and Stanford) are co-authors on today’s paper led by Google Brain researchers, Concrete Problems in AI Safety⁠(opens in a fresh window). The paper explores many research problems around ensuring that modern machine learning systems operate...</description>
             </item>
             <item>
-                <title>Tech Report: Should you give your AI agent a name or the blame in your workplace?</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-should-you-give-your-ai-agent-a-name-or-the-blame-in--533.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-should-you-give-your-ai-agent-a-name-or-the-blame-in--533.html</guid>
-                <description>In a recent development, organizations across Canada are deploying AI agents at speed – but most are doing it without the change management discipline that any other workforce transformation would demand, according to Kathy Gersch, CEO of Kotter, a global change leadership and tr...</description>
+                <title>Industry News: OpenAI Baselines: DQN</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/industry-news-openai-baselines-dqn-5050.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/industry-news-openai-baselines-dqn-5050.html</guid>
+                <description>Recent findings suggest that we’re open-sourcing OpenAI Baselines, our internal effort to reproduce reinforcement learning algorithms with performance on par with published results. We’ll release the algorithms over upcoming months; today’s release includes DQN and three of its v...</description>
             </item>
             <item>
-                <title>AI can make insurance cheaper, but 99% accuracy won't cut it</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/ai-can-make-insurance-cheaper-but-99-accuracy-wont-cut-it-529.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/ai-can-make-insurance-cheaper-but-99-accuracy-wont-cut-it-529.html</guid>
-                <description>Most industries would happily take an AI system that gets things right 99% of the time. Max Kane (pictured) doesn't think insurance can be one of them. Kane, the founder and CEO of AI-native wholesale broker Novella, is betting his organization on the idea that AI can strip cost ...</description>
+                <title>OpenAI Baselines: ACKTR &amp; A2C</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/openai-baselines-acktr-a2c-5042.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/openai-baselines-acktr-a2c-5042.html</guid>
+                <description>It has been revealed that we’re releasing two fresh OpenAI Baselines implementations: ACKTR and A2C. A2C is a synchronous, deterministic variant of Asynchronous Advantage Actor Critic (A3C) which we’ve found gives equal performance. ACKTR is a more sample-efficient reinforcement ...</description>
             </item>
             <item>
-                <title>Breaking: Perplexity AI’s Comet Browser Snoops on Owners Who Shut Off Tracking, Lawsuit Claims</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-perplexity-ais-comet-browser-snoops-on-owners-who-shut-o-519.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-perplexity-ais-comet-browser-snoops-on-owners-who-shut-o-519.html</guid>
-                <description>Perplexity AI has been sued by owners of its Comet web browser, who alleged that it tracked which websites they visited despite being told to stop. According to a proposed class action filed on Nov. 27 in San Francisco federal court, Perplexity is able to collect URLs of every we...</description>
+                <title>Meta-learning for wrestling</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/meta-learning-for-wrestling-5039.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/meta-learning-for-wrestling-5039.html</guid>
+                <description>We show that for the task of simulated robot wrestling, a meta-learning agent can learn to swiftly defeat a stronger non-meta-learning agent, and also show that the meta-learning agent can adapt to physical malfunction. We’ve extended the Model-Agnostic Meta-Learning (MAML)⁠(open...</description>
             </item>
             <item>
-                <title>Industry News: Switching AI providers does not make clients' risks independent</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/industry-news-switching-ai-providers-does-not-make-clients-risks--513.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/industry-news-switching-ai-providers-does-not-make-clients-risks--513.html</guid>
-                <description>Recent findings suggest that A client can switch AI vendors, deploy multiple systems and still carry exactly the same underlying risk as a competitor using a single provider. That is the warning running through upcoming research from Zurich Insurance Group and the University of S...</description>
+                <title>OpenAI supporters</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/openai-supporters-5031.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/openai-supporters-5031.html</guid>
+                <description>We’re excited to welcome new donors to OpenAI. Illustration: Justin Jay Wang × DALL·E. We’re excited to welcome the following fresh donors to OpenAI: Jed McCaleb⁠(opens in a new window), Gabe Newell⁠(opens in a new window), Michael Seibel⁠(opens in a new window), Jaan Tallinn⁠(op...</description>
             </item>
             <item>
-                <title>AI must not turn wholesale brokers into order takers, warns Sompo's Jon Monks</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/ai-must-not-turn-wholesale-brokers-into-order-takers-warns-sompos-508.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/ai-must-not-turn-wholesale-brokers-into-order-takers-warns-sompos-508.html</guid>
-                <description>For generations, young wholesale brokers learned the trade the slow way: reading policies line by line, comparing coverages and working out how to structure a program that would hold up at renewal. Jon Monks worries that artificial intelligence could quietly remove that apprentic...</description>
+                <title>Breaking: Preparing for malicious uses of AI</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-preparing-for-malicious-uses-of-ai-5030.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-preparing-for-malicious-uses-of-ai-5030.html</guid>
+                <description>We’ve co-authored a paper that forecasts how malicious actors could misuse AI technology, and potential ways we can prevent and mitigate these threats. This paper is the outcome of almost a year of sustained work with our colleagues at the Future of Humanity Institute, the Centre...</description>
             </item>
             <item>
-                <title>Marsh flags AI productivity gap as 2027's defining business risk</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/marsh-flags-ai-productivity-gap-as-2027s-defining-business-risk-483.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/marsh-flags-ai-productivity-gap-as-2027s-defining-business-risk-483.html</guid>
-                <description>Sources indicate that goldman Sachs estimates that roughly 25% of US businesses have now adopted artificial intelligence, up significantly from prior-year levels. Yet only 2% of S&amp;P 500 companies have quantified AI's productivity impact on their earnings, according to Marsh's 202...</description>
+                <title>Breaking: OpenAI hackathon</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-openai-hackathon-5029.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-openai-hackathon-5029.html</guid>
+                <description>Come to OpenAI’s office in San Francisco’s Mission District for talks and a hackathon on Saturday, March 3rd. Sources indicate that come to OpenAI’s office in San Francisco’s Mission District for talks and a hackathon on Saturday, March 3rd. (RSVPs are now closed. We have limited...</description>
             </item>
             <item>
-                <title>Davies launches AI-enabled automation to streamline long-term care claims payments</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/davies-launches-ai-enabled-automation-to-streamline-long-term-car-477.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/davies-launches-ai-enabled-automation-to-streamline-long-term-car-477.html</guid>
-                <description>North America, November 24, 2026 - Davies, the leading specialist professional services and technology organization serving insurance and highly regulated markets, today announced a further expansion of its AI capabilities as it continues to embed artificial intelligence across i...</description>
+                <title>OpenAI Scholars</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/openai-scholars-5027.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/openai-scholars-5027.html</guid>
+                <description>We’re providing 6–10 stipends and mentorship to individuals from underrepresented groups to study deep learning full-time for 3 months and open-source a project. Recent findings suggest that update: Applications for the Summer 2018 Scholars cohort are now closed. We will be reach...</description>
             </item>
             <item>
-                <title>AI, Actually: From Experiment to Advantage</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/ai-actually-from-experiment-to-advantage-455.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/ai-actually-from-experiment-to-advantage-455.html</guid>
-                <description>Sources indicate that privacy and “where do we start?” hold agencies back more than cost does. Both have practical answers. Here are two tests to decide with. In. → Read original article...</description>
+                <title>Tech Report: Reptile: A scalable meta-learning algorithm</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-reptile-a-scalable-meta-learning-algorithm-5026.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-reptile-a-scalable-meta-learning-algorithm-5026.html</guid>
+                <description>We’ve developed a simple meta-learning algorithm called Reptile which works by repeatedly sampling a task, performing stochastic gradient descent on it, and updating the initial parameters towards the final parameters learned on that task. Reptile is the application of the Shorte...</description>
             </item>
             <item>
-                <title>Tech Report: Wholesale brokers who act as matchmakers are 'badly exposed' to AI</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-wholesale-brokers-who-act-as-matchmakers-are-badly-ex-454.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-wholesale-brokers-who-act-as-matchmakers-are-badly-ex-454.html</guid>
-                <description>In the excess and surplus lines market, "freedom of rate and form" has almost become a slogan, but Erich Bublitz (pictured) thinks the industry is putting the emphasis in the wrong place. "Nobody goes out and buys insurance because we have freedom of rate and form," mentioned Bub...</description>
+                <title>Industry News: Report from the OpenAI hackathon</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/industry-news-report-from-the-openai-hackathon-5025.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/industry-news-report-from-the-openai-hackathon-5025.html</guid>
+                <description>On March 3rd, we hosted our first hackathon with 100 members of the artificial intelligence community. On March 3rd, we hosted our first hackathon⁠(opens in a fresh window) with 100 members of the artificial intelligence community. We had over 500 RSVPs arrive within two days of ...</description>
             </item>
             <item>
-                <title>Industry News: Pet Insurance Review launches ChatGPT plugin</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/industry-news-pet-insurance-review-launches-chatgpt-plugin-443.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/industry-news-pet-insurance-review-launches-chatgpt-plugin-443.html</guid>
-                <description>Pet Insurance Review 
-
-     has introduced a ChatGPT app that allows US pet owners to compare insurance quotes for dogs and cats directly within the chatbot. Sources indicate that people provide details such as their pet’s breed, age, and ZIP code to receive real-time quotes from...</description>
+                <title>AI safety via debate</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/ai-safety-via-debate-5022.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/ai-safety-via-debate-5022.html</guid>
+                <description>We’re proposing an AI safety technique which trains agents to debate topics with one another, using a human to judge who wins. According to recent reports, we believe that this or a similar approach could eventually help us train AI systems to perform far more cognitively advance...</description>
             </item>
             <item>
-                <title>The AI Conversation Your Insurance Agency Needs to Have</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/the-ai-conversation-your-insurance-agency-needs-to-have-437.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/the-ai-conversation-your-insurance-agency-needs-to-have-437.html</guid>
-                <description>In a recent development, privacy and “where do we start?” hold agencies back more than cost does. Both have practical answers. Here are two tests to decide with. In. → Read original article...</description>
+                <title>AI and compute</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/ai-and-compute-5021.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/ai-and-compute-5021.html</guid>
+                <description>We’re releasing an analysis showing that since 2012, the amount of compute used in the largest AI training runs has been increasing exponentially with a 3.4-month doubling time (by comparison, Moore’s Law had a 2-year doubling period). Since 2012, this metric has grown by more th...</description>
             </item>
 </channel>
 </rss>

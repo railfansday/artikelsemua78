@@ -4,31 +4,97 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua78/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Mon, 30 Nov 2026 17:54:30 -0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 18:18:50 -0000</lastBuildDate>
     
             <item>
-                <title>Nvidia turmoil sharpens D&amp;O scrutiny, spotlights founder-led organization risks</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/nvidia-turmoil-sharpens-do-scrutiny-spotlights-founder-led-organi-448.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/nvidia-turmoil-sharpens-do-scrutiny-spotlights-founder-led-organi-448.html</guid>
-                <description>Nvidia’s reinstatement of Jensen Huang has left investigations into the chipmaker unresolved, keeping attention on a question that reaches across directors and officers (D&amp;O) insurance placements: how much authority does a board actually have over a powerful founder? Industry obs...</description>
+                <title>Block-sparse GPU kernels</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/block-sparse-gpu-kernels-5035.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/block-sparse-gpu-kernels-5035.html</guid>
+                <description>Sources indicate that we’re releasing highly-optimized GPU kernels for an underexplored class of neural network architectures: networks with block-sparse weights. Depending on the chosen sparsity, these kernels can run orders of magnitude faster than cuBLAS or cuSPARSE. We’ve use...</description>
             </item>
             <item>
-                <title>Industry News: Nvidia, Board Still Face Legal Risks After Huang’s Return</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/industry-news-nvidia-board-still-face-legal-risks-after-huangs-re-254.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/industry-news-nvidia-board-still-face-legal-risks-after-huangs-re-254.html</guid>
-                <description>Nvidia’s board reinstated Jensen Huang as CEO at the urging of US President Donald Trump, less than two weeks after the co-founder of the AI chip powerhouse resigned following revelations of extramarital affairs, including one with an alleged spy for China. The reported ties betw...</description>
+                <title>Introducing Triton: Open-source GPU programming for neural networks</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/introducing-triton-open-source-gpu-programming-for-neural-network-4960.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/introducing-triton-open-source-gpu-programming-for-neural-network-4960.html</guid>
+                <description>We’re releasing Triton 1.0, an open-source Python-like programming language which enables researchers with no CUDA experience to write highly efficient GPU code—most of the time on par with what an expert would be able to produce. In a recent development, triton makes it possible...</description>
             </item>
             <item>
-                <title>Nvidia Reinstates Huang as CEO, Trump Indicates No Risk to Security</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/nvidia-reinstates-huang-as-ceo-trump-indicates-no-risk-to-securit-249.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/nvidia-reinstates-huang-as-ceo-trump-indicates-no-risk-to-securit-249.html</guid>
-                <description>Nvidia Corp.’s board reinstated Jensen Huang as president and chief executive officer less than two weeks following his remarkable ouster, after US government support. Nvidia shares gained more than 31%. Sources indicate that “The Board believes Jensen is the right person to lead...</description>
+                <title>How NVIDIA engineers and researchers build with Codex</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/how-nvidia-engineers-and-researchers-build-with-codex-4274.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/how-nvidia-engineers-and-researchers-build-with-codex-4274.html</guid>
+                <description>Teams use Codex with GPT‑5.5 to ship production systems and turn research ideas into runnable experiments. Speed improvement in end-to-end research workflows. Industry observers note that at NVIDIA, engineers are using Codex as their default tool for complex engineering work, and...</description>
             </item>
             <item>
-                <title>Nvidia and Board Still Face Legal Risks After Jensen Huang’s Return</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/nvidia-and-board-still-face-legal-risks-after-jensen-huangs-retur-169.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/nvidia-and-board-still-face-legal-risks-after-jensen-huangs-retur-169.html</guid>
-                <description>Nvidia’s board reinstated Jensen Huang as CEO at the urging of US President Donald Trump, less than two weeks after the co-founder of the AI chip powerhouse resigned following revelations of extramarital affairs, including one with an alleged spy for China. The reported ties betw...</description>
+                <title>Buying a new laptop this holiday season? 5 things to look for</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/buying-a-new-laptop-this-holiday-season-5-things-to-look-for-3985.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/buying-a-new-laptop-this-holiday-season-5-things-to-look-for-3985.html</guid>
+                <description>If you’re buying a laptop this holiday season, you’ll likely already be aware of just how many options there are. From gaming monsters to ultrabooks, to the latest in local AI prowess, there’s never been a better time to buy a new system. But that doesn’t mean it’s easy, and with...</description>
+            </item>
+            <item>
+                <title>Breaking: Bitluni builds a 20-cent USB GPU from a single microcontroller</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-bitluni-builds-a-20-cent-usb-gpu-from-a-single-microcont-3981.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-bitluni-builds-a-20-cent-usb-gpu-from-a-single-microcont-3981.html</guid>
+                <description>YouTuber Bitluni is well known for his oddly endearing endeavors with low-level hardware work, and this time he chose a seemingly simple one: use no main components other than a small microcontroller to make a VGA "graphics card." This is a road he's traveled before, but now he w...</description>
+            </item>
+            <item>
+                <title>Bilibili creator proves Gigabyte GPU RGB effects cause gaming performance drops</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/bilibili-creator-proves-gigabyte-gpu-rgb-effects-cause-gaming-per-3961.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/bilibili-creator-proves-gigabyte-gpu-rgb-effects-cause-gaming-per-3961.html</guid>
+                <description>Bilibili user 51972 discovered an matter causing performance drops brought on by the Gigabyte Control Center (GCC) app. Uniko’s Hardware shared the story on X, where the tech creator investigated a gaming PC that was apparently suffering from an unknown issue. The unit had an AMD...</description>
+            </item>
+            <item>
+                <title>It’s your last chance to score up to $1,650 off iBuyPower gaming PCs ahead of Cyber Monday</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/its-your-last-chance-to-score-up-to-1650-off-ibuypower-gaming-pcs-3951.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/its-your-last-chance-to-score-up-to-1650-off-ibuypower-gaming-pcs-3951.html</guid>
+                <description>It has been revealed that unbelievably, iBuyPower has cut its prices again over this Black Friday weekend, ready for Cyber Monday. It's slashed prices on its popular pre-built gaming PC builds almost across the board, meaning you're able to pick up one of its powerhouse rigs at e...</description>
+            </item>
+            <item>
+                <title>Best Cyber Monday gaming monitor deals 2026</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/best-cyber-monday-gaming-monitor-deals-2026-3935.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/best-cyber-monday-gaming-monitor-deals-2026-3935.html</guid>
+                <description>In a recent development, you can have the most powerful GPU or CPU upgrade in your PC, but why bother if you're not going to use them to get the best picture and frame rates on a beautiful screen? If you like to game on a PC, switching to a high-refresh-rate gaming monitor will c...</description>
+            </item>
+            <item>
+                <title>Snag a quality prebuilt gaming PC with an RTX 5070, 32GB of RAM, and Ryzen 9 9700F for 24% off</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/snag-a-quality-prebuilt-gaming-pc-with-an-rtx-5070-32gb-of-ram-an-3909.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/snag-a-quality-prebuilt-gaming-pc-with-an-rtx-5070-32gb-of-ram-an-3909.html</guid>
+                <description>Ever since the RAMpocalypse started, buying prebuilt PCs has proven to often be a wise choice, rather than rolling your own. Large makers can buy memory and SSDs in large quantities, taking advantage of bulk discounts. That results in deals like the iBuypower Element Pulse X desk...</description>
+            </item>
+            <item>
+                <title>Tech Report: Nvidia proves it’s too big to fail</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-nvidia-proves-its-too-big-to-fail-3900.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-nvidia-proves-its-too-big-to-fail-3900.html</guid>
+                <description>Industry observers note that good morning. Today I’m deciding whether the final Avengers: Doomsday trailer passes the “people just standing around” test, trying the upcoming Material 3 Expressive Claude app on my Android devices, and stocking up on discounted XTEINK e-readers for...</description>
+            </item>
+            <item>
+                <title>The Blueprint: How Kult built a gaming companion that actually knows your game</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/the-blueprint-how-kult-built-a-gaming-companion-that-actually-kno-3898.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/the-blueprint-how-kult-built-a-gaming-companion-that-actually-kno-3898.html</guid>
+                <description>The front door to AI in the workplace. Welcome to The Blueprint, our ongoing series where we highlight how Google Cloud customers are tackling unique and common challenges across industries using the latest AI and cloud technologies. We hope to inspire others looking to innovate ...</description>
+            </item>
+            <item>
+                <title>Tech Report: Intel's flagship Core i9-14900K drops to all-time low price of $359.99</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-intels-flagship-core-i9-14900k-drops-to-all-time-low--3895.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-intels-flagship-core-i9-14900k-drops-to-all-time-low--3895.html</guid>
+                <description>In a recent development, intel's most powerful gaming CPU, the Core i9-14900K, is down to its lowest price ever of $359.99 on Amazon. That beats its previous all-time low by about $40, and it's nearly $100 off the "typical price" on Amazon, which is calculated using a 90-day roll...</description>
+            </item>
+            <item>
+                <title>HP Omen 35L gaming desktop with RTX 5080 and 64GB of RAM is $3,000 off</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/hp-omen-35l-gaming-desktop-with-rtx-5080-and-64gb-of-ram-is-3000--3885.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/hp-omen-35l-gaming-desktop-with-rtx-5080-and-64gb-of-ram-is-3000--3885.html</guid>
+                <description>Update: The original 285K HP 35L is out of stock; this 9900X3D version is the next best deal at HP right now. With a 9900X3D, this is a much more focused gaming CPU with the same monster 5080, 64GB of RAM, and TWO 2TB SSDs, for 4TB of total storage. The 5080 alone is worth over $...</description>
+            </item>
+            <item>
+                <title>Industry News: Top-spec Corsair RTX 5090 gaming desktop drops by $2,400 and includes free MSI monitor</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/industry-news-top-spec-corsair-rtx-5090-gaming-desktop-drops-by-2-3863.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/industry-news-top-spec-corsair-rtx-5090-gaming-desktop-drops-by-2-3863.html</guid>
+                <description>Industry observers note that although prebuilts were a bastion for sane RTX 5090 prices for a few months, that has quickly changed with top-spec systems easily pushing above $10,000. Such is the case for the Corsair Millennium with an RTX 5090 and Ryzen 9 9950X3D, which is sellin...</description>
+            </item>
+            <item>
+                <title>Red Hat delivers Day 0 support for NVIDIA Vera Rubin platform</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/red-hat-delivers-day-0-support-for-nvidia-vera-rubin-platform-3861.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/red-hat-delivers-day-0-support-for-nvidia-vera-rubin-platform-3861.html</guid>
+                <description>Industry observers note that enterprise AI infrastructure innovation is happening at a rapid pace. When a newly introduced accelerated computing platform reaches general availability, teams often wait months for a supported operating system, hardware drivers, and OEM systems they...</description>
             </item>
 </channel>
 </rss>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: The Secure Code Review Challenge — Solution #10: Ticketee (Every ID Needs Its Own Check)</title>
+    <meta name="description" content="Sources indicate that ticketee is a well-built ASP.NET Core app. It uses ASP.NET Core Identity with account lockout and rate limiting, antiforgery tokens o">
+    <meta name="keywords" content="secure, code, review, challenge, solution, ticketee">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/breaking-the-secure-code-review-challenge-solution-10-ticketee-ev-2828.html">
+    <meta property="og:title" content="Breaking: The Secure Code Review Challenge — Solution #10: Ticketee (Every ID Needs Its Own Check)">
+    <meta property="og:description" content="Sources indicate that ticketee is a well-built ASP.NET Core app. It uses ASP.NET Core Identity with account lockout and rate limiting, antiforgery tokens o">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzv6gzp9kliumme5w78gs.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/breaking-the-secure-code-review-challenge-solution-10-ticketee-ev-2828.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: The Secure Code Review Challenge — Solution #10: Ticketee (Every ID Needs Its Own Check)", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzv6gzp9kliumme5w78gs.png"], "datePublished": "2026-11-30T18:06:37", "dateModified": "2026-11-30T18:08:13.427388", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/breaking-the-secure-code-review-challenge-solution-10-ticketee-ev-2828.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua78/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: The Secure Code Review Challenge — Solution #10: Ticketee (Every ID Needs Its Own Check)", "item": "https://railfansday.github.io/artikelsemua78/artikel/breaking-the-secure-code-review-challenge-solution-10-ticketee-ev-2828.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: The Secure Code Review Challenge — Solution #10: Ticketee (Every ID Ne?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that ticketee is a well-built ASP.NET Core app. It uses ASP.NET Core Identity with account lockout and rate limiting, antiforgery tokens on every form, EF Core queries that are always parameterized, Markdown rendering with raw HTML disabled and a sanitizer, a safe login redirect, an"}}, {"@type": "Question", "name": "What are the key details about Breaking: The Secure Code Review Challenge — Solution #10: Ticketee (Every ID Ne?", "acceptedAnswer": {"@type": "Answer", "text": "Even so, any registered user can read every issue in every private project on the instance. All it takes is the Open selected filter on their own project's issue list."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-30T18:06:37">
+    <meta property="article:modified_time" content="2026-11-30T18:08:13.427388">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: The Secure Code Review Challenge — Solution #10: Ticketee (Every ID Needs Its Own Check)</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 30 Nov 2026 &bull; ⏱️ 10 min read (1995 words, 📚 Deep Dive, 🟢 Easy)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that ticketee is a well-built ASP.NET Core app.</li><li style='margin-bottom:6px;'>Even so, any registered user can read every issue in every private project on the instance.</li><li style='margin-bottom:6px;'>This post walks through the full review: how the app works, where user input comes in, which defenses hold, which one is missing, a working exploit, and the fix.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2828"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2828"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2828"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: The Secure Code Review Challenge — Solution #10: Ticketee (Every ID Needs Its Own Check)" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzv6gzp9kliumme5w78gs.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2828">Sources indicate that ticketee is a well-built ASP.NET Core app. It uses ASP.NET Core Identity with account lockout and rate limiting, antiforgery tokens on every form, EF Core queries that are always parameterized, Markdown rendering with raw HTML disabled and a sanitizer, a safe login redirect, and a project-membership check on every project route.</p>
+<p>Even so, any registered user can read every issue in every private project on the instance. All it takes is the Open selected filter on their own project's issue list.</p>
+<p>This post walks through the full review: how the app works, where user input comes in, which defenses hold, which one is missing, a working exploit, and the fix. Every code snippet you need is included, so you don't have to open the repo to follow along. Each snippet links to its exact lines on GitHub if you want more context.</p>
+<p>Sources indicate that 🎥 Prefer video? The full walkthrough is on YouTube:.</p>
+<p>It's a free, biweekly series. Each challenge is a complete, realistic application with its own database, backend and UI, and one vulnerability planted on purpose, based on a real-world CVE or writeup. You review it the way you'd review a real codebase, then compare your reasoning with the published solution.</p>
+<p>Every solution follows the same 7-step methodology:.</p>
+<p>📌 Repo: https://github.com/mohamed-osama-aboelkheir/the-secure-code-review-challenge
+📌 Challenge #10 source: https://github.com/mohamed-osama-aboelkheir/the-secure-code-review-challenge/tree/main/challenges/010-ticketee.</p>
+<p>⚠️ Spoiler warning: if you want to try Ticketee yourself first, stop here and come back later.</p>
+<p>Ticketee is a small Jira-style problem tracker. Owners register, create projects, invite teammates, and track problems on a board. Issues have human-friendly keys like APOL-001 and Markdown descriptions.</p>
+<p>The whole review comes down to one promise: a project's challenges are visible only to that project's lead and members.</p>
+<p>docker-compose.yml starts two containers: a stock postgres:16 and the app. The app's Dockerfile is the typical two-stage .NET build: dotnet publish compiles everything into Ticketee.dll, and the runtime image runs it as a non-root user:.</p>
+<p>The program starts at the top of Program.cs. If you're coming from Spring (Challenge #9), here's the big difference: ASP.NET Core doesn't scan for your own classes. Everything the app uses is registered explicitly, by name, in Program.cs. So you read it top to bottom: first the builder.Services.Add… calls (what exists), then the app.Use… calls (what runs on every request, in order).</p>
+<p>The registrations show the app's architecture: a database context, three stores (database access), three services (business rules) and a Markdown renderer:.</p>
+<p>Sources indicate that nobody calls latest IssueService(...). ASP.NET Core's dependency injection container builds each class when something asks for it. That's how the layers connect: controller or page → service → store → database.</p>
+<p>Then come the API controllers, the Razor Pages (with every page under /Projects requiring a login), and the built-in CSRF protection, which Ticketee calls AddAntiforgery:.</p>
+<p>In a recent development, finally, the middleware pipeline. Every request passes through these steps in the order they're written: a generic error handler, security headers (including a CSP), routing, the rate limiter, authentication, authorization, and then the controller or page:.</p>
+<p>Industry observers note that the register page (POST /register) and its API twin (POST /api/auth/register) call the same AuthService.RegisterAsync, which trims and lower-cases the email, checks lengths, and hands the user to Identity's UserManager.CreateAsync. That method hashes the password (salted PBKDF2) and saves the user. The app never writes its own hashing code.</p>
+<p>Login uses ValidateCredentialsAsync. An unknown email still pays for one hash check, so timing doesn't reveal which emails exist, and the password check counts failures toward lockout:.</p>
+<p>Any logged-in user can create a project. The project's key comes from the first four letters of its name, so "Apollo Mission" becomes APOL:.</p>
+<p>The store saves the project with the creator as lead and as a member, in one write.</p>
+<p>Only the lead can invite someone. The invitation code is 16 random bytes from a cryptographically secure generator:.</p>
+<p>The teammate pastes the code on the Join a project page. The code must exist, must not have been used before, and must have been issued to their email.</p>
+<p>Industry observers note that every project-scoped route, in the API and the UI, starts with the same gatekeeper. It loads the project by the key in the URL and checks that the caller is its lead or a member:.</p>
+<p>Problems get keys made of the project key plus a counter: APOL-001, APOL-002, and so on.</p>
+<p>Opening one issue (GET /api/projects/{key}/concerns/{issueKey}) runs RequireAccessAsync and then IssueService.GetAsync, which loads the issue and checks that it belongs to the project in the URL:.</p>
+<p>In a recent development, listing issues (GET /api/projects/{key}/issues, and the Issues tab in the UI) has an extra feature. You can tick a few issues and click Open selected, which reloads the page with ?issueKeys=APOL-001&amp;issueKeys=APOL-004 and highlights only those issues, with their full descriptions:.</p>
+<p>Recent findings suggest that listAsync has two branches: with issueKeys it loads the selected challenges, and without it loads the whole project's list. Keep those two branches in mind.</p>
+<p>There are two kinds of IDs in every matter URL:.</p>
+<p>The project is a parent, and each issue is a child with its own ID. Authorizing the parent doesn't automatically authorize every child the request names. Every route that takes an issue key must also check that the issue belongs to the authorized project.</p>
+<p>Each action has two doors, an API route and a UI route, and both call the same service:.</p>
+<p>According to recent reports, loading an object by a user-supplied key isn't a sink. It's an authorization question, so it belongs to the business-logic part of the threat model.</p>
+<p>It has been revealed that authentication ✅. Apart from register and login, every route requires a user: [Authorize] on the API controllers and AuthorizeFolder("/Projects") on the pages. Without a valid token the API answers 401, and the UI redirects to /login. On top of that, the framework gives Ticketee lockout after 5 failures for 15 minutes, and a rate limiter allows 20 auth POSTs per IP per minute:.</p>
+<p id="sec-mid-2828">Auth.cs#L29-L31 · rate limiter, Program.cs#L32-L40.</p>
+<p>Invitations (function-level authorization) ✅. Only the lead can invite (project.LeadId != userId → 403), and only the invited email can accept:.</p>
+<p>Recent findings suggest that project access (object-level authorization) ✅. RequireAccessAsync runs on every project route, and HasAccessAsync checks lead or member in one query:.</p>
+<p>Recent findings suggest that mass assignment ✅. Could you set projectId in a create or patch body and move an matter into someone else's project? No. PATCH starts from an empty update and reads six named fields from the JSON, nothing else:.</p>
+<p>Create binds to a narrow CreateIssueRequest record, which has no ProjectId property to fill.</p>
+<p>Sources indicate that S1, SQL injection ✅. There's no SQL text anywhere in Stores.cs. Every query is LINQ (Where, OrderBy, Select, …), and EF Core turns it into a parameterized query. The only EF Core APIs that need care are the raw-SQL ones like FromSqlRaw (EF Core docs), and the code doesn't use any of them. In the Postgres log, the issue-key list arrives as a bound array:.</p>
+<p>In a recent development, S2, XSS through Markdown ✅. The renderer has two layers. Markdig's DisableHtml() treats raw HTML in the Markdown as plain text, and then HtmlSanitizer keeps only allow-listed tags and the http, https and mailto URL schemes:.</p>
+<p>Recent findings suggest that S3, XSS through Razor ✅. Razor HTML-encodes every @ expression by default, so &lt; becomes &lt;. You only lose that protection with explicit escape hatches like Html.Raw, and the code doesn't use any. The CSP (script-src 'self') is a backup layer.</p>
+<p>S4, open redirect ✅. After login, the app only follows ReturnUrl if it's a local path. Otherwise it goes to /projects:.</p>
+<p>We've checked access to the project. But concerns are separate objects with their own IDs, so they need their own check.</p>
+<p>Single concern (view, edit, move) ✅. As we saw in Story 4, GetAsync compares issue.ProjectId with the authorized project. If you're a member of project A and ask for project B's issue through A's URL, you get 404. If you ask through B's URL, you get 403. UpdateAsync takes the same path.</p>
+<p>The issue list with issueKeys ❌. ListAsync receives the authorized project, but only the no-filter branch uses it:.</p>
+<p>It has been revealed that look at the store. ListByProjectAsync filters on ProjectId. FindByKeysAsync, right above it, filters on the key only:.</p>
+<p>Sources indicate that so the authorization check answers "may this user see project X?", where X is the key in the URL. The query answers a different question: "which challenges have these keys?" Nothing connects the two. An attacker can pass the first check with their own project and use the second to pull anyone's issues.</p>
+<p>In a recent development, 💡 Reviewer's lesson: IDOR isn't about one ID. When a request carries more than one identifier (a parent in the path, children in the query string or body), check every one of them against what the caller is allowed to see. Ticketee did it right for the project key, and for the concern key on single-issue routes, and missed it in the one branch that loads several problems at once.</p>
+<p>Sources indicate that the project key in the path has to be one the attacker can access, so it's their own project. The victim's IDs go in the one place nobody checks: the issueKeys filter.</p>
+<p>Recent findings suggest that two victims each have a private project: Alice has "Secret Roadmap" (SECR) and Bob has "Payroll Migration" (PAYR). The attacker, Mallory, registers and creates a throwaway project, "Cover" (COVE):.</p>
+<p>Control: the normal routes block Mallory.</p>
+<p>Payload: ask Mallory's own project's list for Alice's keys.</p>
+<p>According to recent reports, it works in the browser too. Opening Alice's project directly gives the 403 page:.</p>
+<p>But opening /projects/COVE/problems?issueKeys=SECR-001,SECR-002,SECR-003,PAYR-001,PAYR-002 indicates Alice's and Bob's issues, with their full Markdown descriptions, inside Mallory's own project page:.</p>
+<p>In a recent development, the keys are easy to guess. A project key is four letters, and glitch numbers count up from 001. Plus, one request takes up to 100 keys. So a short script can test XXXX-001 for every four-letter key (26⁴ = 456,976) in about 4,570 requests, then pull challenges 001–100 from each project it finds:.</p>
+<p>Industry observers note that impact: any registered user can read the title, full description, type, priority, status, assignee and reporter of every issue in every private project on the instance. They don't need to know any project name, and the victims don't have to do anything. It's read-only, because writes go through GetAsync and stay scoped.</p>
+<p>Classification: Insecure Direct Object Reference / Broken Object Level Authorization, CWE-639: Authorization Bypass Through User-Controlled Key, OWASP API1:2023. It isn't SQL injection: the query is parameterized and safe, it's just missing a condition.</p>
+<p>Primary fix: scope the query to the authorized project, in the store. Make the project a required argument, so this caller (and any future one) can't forget the filter:.</p>
+<p>With the fix, the same request returns only Mallory's own concern, and the dump script finds nothing:.</p>
+<p>Defense-in-depth (do these too):.</p>
+<p>It has been revealed that IDOR isn't a check you do once per request. It's a check you do for every ID the request carries. Ticketee checked the project key in the URL and forgot about the issue keys in the query string. Checking access to the container isn't the same as checking every object you return.</p>
+<p>Watch for bulk, batch, "open selected" and export features in particular, because they bring their own list of IDs. The query that loads those IDs must be scoped to the parent the caller was authorized for. The safest place to enforce that is the data layer, where no caller can forget it.</p>
+<p>In a recent development, challenge #11: RepoSync is live now. It's a small self-hosted Git server, a minimal GitHub. Can you find the bug before the solution drops?</p>
+<p>👉 https://github.com/mohamed-osama-aboelkheir/the-secure-code-review-challenge/tree/main/challenges/011-reposync.</p>
+<p id="sec-end-2828">If you found the bug yourself, or took a different route to it, tell me in the comments 👇.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="datadog-uses-codex-for-system-level-code-review-4454.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Datadog uses Codex for system-level code review</a></li><li><a href="how-ramp-engineers-accelerate-code-review-with-codex-4259.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How Ramp engineers accelerate code review with Codex</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/mohamed_aboelkheir/the-secure-code-review-challenge-solution-10-ticketee-every-id-needs-its-own-check-4ca7" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-books-bikes-and-the-burbs-these-are-ars-staffs-holiday-g-2829.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2829. Breaking: Books, bikes, and The Burbs: These are Ars st</a></div>
+        <div><a href="breaking-whmcs-sql-injection-could-expose-customer-data-and-admin-2827.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2827. Breaking: WHMCS SQL Injection Could Expose Customer Dat &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="datadog-uses-codex-for-system-level-code-review-4454.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4454. Datadog uses Codex for system-level code review
+        </a>
+        
+        <a href="how-ramp-engineers-accelerate-code-review-with-codex-4259.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4259. How Ramp engineers accelerate code review with Codex
+        </a>
+        
+        <a href="why-your-ansible-automation-platform-instance-needs-its-own-disas-3887.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3887. Why your Ansible Automation Platform instance needs its own disaster recovery strategy
+        </a>
+        
+        <a href="greptile-takes-bug-detection-beyond-code-review-with-gpt-6-astra-3809.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3809. Greptile takes bug detection beyond code review with GPT-6 Astra
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="introducing-openai-5072.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5072. Introducing OpenAI</a></li><li style="margin-bottom:5px;"><a href="latest-update-welcome-pieter-and-shivon-5071.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5071. Latest Update: Welcome, Pieter and Shivon!</a></li><li style="margin-bottom:5px;"><a href="openai-gym-beta-5070.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5070. OpenAI Gym Beta</a></li><li style="margin-bottom:5px;"><a href="latest-update-team-update-5069.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5069. Latest Update: Team update</a></li><li style="margin-bottom:5px;"><a href="tech-report-generative-models-5068.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5068. Tech Report: Generative models</a></li><li style="margin-bottom:5px;"><a href="openai-technical-goals-5067.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5067. OpenAI technical goals</a></li><li style="margin-bottom:5px;"><a href="concrete-ai-safety-problems-5066.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5066. Concrete AI safety problems</a></li><li style="margin-bottom:5px;"><a href="special-projects-5065.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5065. Special projects</a></li><li style="margin-bottom:5px;"><a href="team-revision-5064.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5064. Team revision</a></li><li style="margin-bottom:5px;"><a href="machine-learning-unconference-5063.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5063. Machine Learning Unconference</a></li><li style="margin-bottom:5px;"><a href="infrastructure-for-deep-learning-5062.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5062. Infrastructure for deep learning</a></li><li style="margin-bottom:5px;"><a href="report-from-the-self-organizing-conference-5061.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5061. Report from the self-organizing conference</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>

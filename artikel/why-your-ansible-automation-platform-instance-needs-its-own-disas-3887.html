@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why your Ansible Automation Platform instance needs its own disaster recovery strategy</title>
+    <meta name="description" content="At an Ansible Automates event, we asked a room of IT leaders a simple question: Does your automation platform have its own high-availability and disaster r">
+    <meta name="keywords" content="ansible, automation, platform, instance, needs, disaster">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/why-your-ansible-automation-platform-instance-needs-its-own-disas-3887.html">
+    <meta property="og:title" content="Why your Ansible Automation Platform instance needs its own disaster recovery strategy">
+    <meta property="og:description" content="At an Ansible Automates event, we asked a room of IT leaders a simple question: Does your automation platform have its own high-availability and disaster r">
+    <meta property="og:image" content="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/why-your-ansible-automation-platform-instance-needs-its-own-disas-3887.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Why your Ansible Automation Platform instance needs its own disaster recovery strategy", "image": ["https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg"], "datePublished": "2026-11-24T00:00:00", "dateModified": "2026-11-30T18:11:28.173733", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/why-your-ansible-automation-platform-instance-needs-its-own-disas-3887.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua78/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Why your Ansible Automation Platform instance needs its own disaster recovery strategy", "item": "https://railfansday.github.io/artikelsemua78/artikel/why-your-ansible-automation-platform-instance-needs-its-own-disas-3887.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Why your Ansible Automation Platform instance needs its own disaster recovery st?", "acceptedAnswer": {"@type": "Answer", "text": "At an Ansible Automates event, we asked a room of IT leaders a simple question: Does your automation platform have its own high-availability and disaster recovery plan?"}}, {"@type": "Question", "name": "What are the key details about Why your Ansible Automation Platform instance needs its own disaster recovery st?", "acceptedAnswer": {"@type": "Answer", "text": "Red Hat and EDB teamed up to fix that by giving Red Hat Ansible Automation Platform a hardened database backend—powered by EDB Postgres® AI—and a verified recovery collection and solution guide for real-world outages."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-24T00:00:00">
+    <meta property="article:modified_time" content="2026-11-30T18:11:28.173733">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Why your Ansible Automation Platform instance needs its own disaster recovery strategy</h1>
+        <div class="meta-line">🌐 Source: <strong>Redhat</strong> &bull; 📅 24 Nov 2026 &bull; ⏱️ 6 min read (1260 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>At an Ansible Automates event, we asked a room of IT leaders a simple question: Does your automation platform have its own high-availability and disaster recovery plan?</li><li style='margin-bottom:6px;'>Red Hat and EDB teamed up to fix that by giving Red Hat Ansible Automation Platform a hardened database backend—powered by EDB Postgres® AI—and a verified recovery collection and solution guide for real-world outages.</li><li style='margin-bottom:6px;'>Sources indicate that automation supports security patching, configuration management, deployments, and incident response.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3887"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3887"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3887"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Why your Ansible Automation Platform instance needs its own disaster recovery strategy" loading="lazy" src="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3887">At an Ansible Automates event, we asked a room of IT leaders a simple question: Does your automation platform have its own high-availability and disaster recovery plan?</p>
+<p>Red Hat and EDB teamed up to fix that by giving Red Hat Ansible Automation Platform a hardened database backend—powered by EDB Postgres® AI—and a verified recovery collection and solution guide for real-world outages.</p>
+<p>Sources indicate that automation supports security patching, configuration management, deployments, and incident response. As more operational work depends on it, its availability becomes a business concern.</p>
+<p>Ansible Automation Platform relies on databases such as PostgreSQL to maintain essential platform state, including job definitions, inventory, credential records, and execution history. A database outage can prevent teams from launching or managing the automation they need during an incident.</p>
+<p>Sources indicate that the database deserves the same recovery planning as the workloads the platform manages. That starts with 2 questions:.</p>
+<p>Recent findings suggest that those answers establish the recovery time objective (RTO) and recovery point objective (RPO). They also help determine the architecture, operational procedures, and testing the business needs.</p>
+<p>Industry observers note that while local high availability keeps services running through a dead node, disaster recovery still allows you to provision and make changes when an entire data center goes dark. Automation requires both.</p>
+<p>It has been revealed that red Hat and EDB have published guidance for using EDB Postgres AI with Ansible Automation Platform. This reference architecture guide provides a starting point for reviewing the database architecture and associated resources.</p>
+<p>Recent findings suggest that in this example, the architecture pairs Ansible Automation Platform 2.6’s containerized enterprise topology with a 3-node EDB Postgres AI Database cluster: 1 primary and 2 standbys. EDB Failover Manager (EFM) coordinates database failover and manages a virtual IP address, providing a stable database endpoint.</p>
+<p>Across data centers, asynchronous replication supports recovery at a 2nd site. That introduces a different tradeoff: Transactions that haven’t reached the recovery site at the time of failure may be lost. Physical distance alone doesn’t determine the recovery point; replication mode and actual lag matter.</p>
+<p>Sources indicate that figure 1: Active vs. passive disaster recovery.</p>
+<p>Database failover within 1 data center.</p>
+<p>Synchronous replication can protect acknowledged transactions, subject to configuration and failure conditions.</p>
+<p>Asynchronous replication can leave a data gap determined by replication lag at failure.</p>
+<p>*Lab-validated per the EDB and Red Hat reference architecture. Actual results vary by application, workload, and environment.</p>
+<p>Industry observers note that A promoted database is only 1 step in restoring automation. Teams also need to confirm that platform services are healthy, customers can connect, and operational workflows can resume.</p>
+<p>In the fully automated active-passive architecture, the primary site serves production traffic while a 2nd site maintains a replicated database and a prepared Ansible Automation Platform environment. Platform services at the recovery site remain stopped until recovery is triggered.</p>
+<p>The recovery sequence coordinates the database, application, and traffic routing:.</p>
+<p>This sequence reduces the manual coordination required to restore the service. The published joint reference architecture describes this approach, including recovery tasks involving user sessions, interrupted jobs, and Event-Driven Ansible activations.</p>
+<p>Automated infrastructure recovery doesn’t mean every interrupted workflow resumes automatically. Admins still need to verify service health, review incomplete work, and follow the relevant restart or retry procedures.</p>
+<p>A useful recovery test follows the entire path. Can an admin sign in, launch a representative job, access the required credentials, and confirm the result? Does the team know which interrupted work is safe to retry?</p>
+<p id="sec-mid-3887">Sources indicate that resilience also depends on repeatable day-to-day operations. If database people, schema privileges, or connection rules drift between sites, a standby database might promote successfully but reject incoming automation controller requests.</p>
+<p>The Red Hat Ansbile Certified edb.epas_postgresql Collection helps teams manage those database internals through automation. Our technical guide discusses the collection and how to use it to prevent configuration drift.</p>
+<p>The collection manages database internals. Separate provisioning and failover tooling establishes the cluster and its recovery infrastructure.</p>
+<p>Using Ansible content, teams can codify database state, audit environments for drift on a schedule, and automatically remediate unauthorized schema or permission changes.</p>
+<p>For IT leaders, the goal is a recovery process that meets business needs with clear ownership. For platform teams, that means deploying and exercising the complete automated sequence before relying on it in production.</p>
+<p>The goal is a recovery path with as few manual steps as possible: EDB Failover Manager monitors cluster health and promotes the standby when the configured failure conditions are met, and replication monitoring can alert your team if replication stalls. Your team still verifies service health and reviews interrupted work.</p>
+<p>For existing installations, confirm the supported migration path for the platform version and deployment model before changing the database architecture.</p>
+<p>In a recent development, in Ansible Automation Platform 2.7, automation orchestrator will let you link task, event, and AI content into a single pipeline with centralized audit logs that feed directly into your information technology service management (ITSM) and security tools. Existing collections, including edb.epas_postgresql, become workflow steps without a rewrite. And for teams standardizing on Kubernetes, we're actively working with the Red Hat OpenShift team on a similar joint validation using EDB Postgres AI for CloudNativePG™. Watch for that soon.</p>
+<p>To see the complete configuration details, read the joint reference architecture and solution guide.</p>
+<p>Industry observers note that ready to start testing? Register for a webinar on governing EDB Postgres AI at scale with Red Hat Ansible or explore the certified edb.epas_postgresql collection in Ansible automation hub today.</p>
+<p>Recent findings suggest that stephen Fulmer is a Product Manager at Red Hat, leading Ansible content strategy. With a background in virtualization and IT operations, he works closely with customers, partners, and engineering teams to deliver trusted, scalable automation content for platforms like OpenShift, Windows, and public cloud. Stephen is passionate about enabling organizations to simplify complex workflows and accelerate their automation journeys with Red Hat Ansible Automation Platform.</p>
+<p>Recent findings suggest that anil Kumar is Head of Product Management at EDB, where he leads product strategy for the company's database portfolio, including EDB Postgres Advanced Server, EDB Postgres Distributed, and the Kubernetes-based offerings that run Postgres in production for some of the world's most demanding enterprises. He works with Red Hat on how Postgres is deployed, automated, and kept available underneath platforms such as Red Hat Ansible Automation Platform.</p>
+<p>Sources indicate that anil has spent more than 20 years building databases and distributed systems that have to stay up. Before EDB, he spent nearly a decade at Couchbase, where he led product for Couchbase Server, shaped its Autonomous Operator for Kubernetes, and contributed to the organization's move to a cloud database service and its 2021 Nasdaq IPO. Earlier roles at Axon, Microsoft, and Intel spanned product and engineering. He is the author of Couchbase on Kubernetes, which BookAuthority named among the best Kubernetes books of all time in 2019.</p>
+<p>Today his focus is high availability, automation, and operating Postgres at scale, including how AI-ready data platforms can be run with the same discipline as the rest of the infrastructure.</p>
+<p>The latest on IT automation for tech, teams, and environments.</p>
+<p>Updates on the platforms that free customers to run AI workloads anywhere.</p>
+<p>Explore how we build a more flexible future with hybrid cloud.</p>
+<p>The latest on how we reduce risks across environments and technologies.</p>
+<p>Updates on the platforms that simplify operations at the edge.</p>
+<p>The latest on the world’s leading enterprise Linux platform.</p>
+<p>Inside our solutions to the toughest application challenges.</p>
+<p id="sec-end-3887">The future of enterprise virtualization for your workloads on-premise or across clouds.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="cummins-modernizes-with-red-hat-ansible-automation-platform-servi-3870.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Cummins modernizes with Red Hat Ansible Automation Platform Service on AWS</a></li><li><a href="breaking-the-secure-code-review-challenge-solution-10-ticketee-ev-2828.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: The Secure Code Review Challenge — Solution #10: Ticketee (Every ID Needs Its Own Check)</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.redhat.com/en/blog/why-your-ansible-automation-platform-instance-needs-its-own-disaster-recovery-plan" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="the-honor-magic-9-pro-max-is-making-its-global-debut-today-with-h-3888.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3888. The Honor Magic 9 Pro Max is making its global debut to</a></div>
+        <div><a href="5-of-my-favorite-nike-running-shoes-are-on-sale-for-cyber-monday--3886.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3886. 5 of my favorite Nike running shoes are on sale for Cyb &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="cummins-modernizes-with-red-hat-ansible-automation-platform-servi-3870.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3870. Cummins modernizes with Red Hat Ansible Automation Platform Service on AWS
+        </a>
+        
+        <a href="breaking-the-secure-code-review-challenge-solution-10-ticketee-ev-2828.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2828. Breaking: The Secure Code Review Challenge — Solution #10: Ticketee (Every ID Needs Its Own Check)
+        </a>
+        
+        <a href="fema-oks-162-million-for-disaster-recovery-mitigation-in-western--114.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #114. FEMA OKs $162 Million for Disaster Recovery, Mitigation in Western States
+        </a>
+        
+        <a href="ai-safety-needs-social-scientists-5000.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5000. AI safety needs social scientists
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="introducing-openai-5072.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5072. Introducing OpenAI</a></li><li style="margin-bottom:5px;"><a href="latest-update-welcome-pieter-and-shivon-5071.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5071. Latest Update: Welcome, Pieter and Shivon!</a></li><li style="margin-bottom:5px;"><a href="openai-gym-beta-5070.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5070. OpenAI Gym Beta</a></li><li style="margin-bottom:5px;"><a href="latest-update-team-update-5069.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5069. Latest Update: Team update</a></li><li style="margin-bottom:5px;"><a href="tech-report-generative-models-5068.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5068. Tech Report: Generative models</a></li><li style="margin-bottom:5px;"><a href="openai-technical-goals-5067.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5067. OpenAI technical goals</a></li><li style="margin-bottom:5px;"><a href="concrete-ai-safety-problems-5066.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5066. Concrete AI safety problems</a></li><li style="margin-bottom:5px;"><a href="special-projects-5065.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5065. Special projects</a></li><li style="margin-bottom:5px;"><a href="team-revision-5064.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5064. Team revision</a></li><li style="margin-bottom:5px;"><a href="machine-learning-unconference-5063.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5063. Machine Learning Unconference</a></li><li style="margin-bottom:5px;"><a href="infrastructure-for-deep-learning-5062.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5062. Infrastructure for deep learning</a></li><li style="margin-bottom:5px;"><a href="report-from-the-self-organizing-conference-5061.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5061. Report from the self-organizing conference</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>

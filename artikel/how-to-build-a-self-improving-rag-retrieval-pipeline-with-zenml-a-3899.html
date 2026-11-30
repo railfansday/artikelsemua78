@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to build a self-improving RAG retrieval pipeline with ZenML and Red Hat OpenShift AI</title>
+    <meta name="description" content="The emergence of retrieval-augmented generation (RAG) applications and AI agents promises to revolutionize how we interact with the vast amount of digital ">
+    <meta name="keywords" content="build, self, improving, retrieval, pipeline, zenml">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/how-to-build-a-self-improving-rag-retrieval-pipeline-with-zenml-a-3899.html">
+    <meta property="og:title" content="How to build a self-improving RAG retrieval pipeline with ZenML and Red Hat OpenShift AI">
+    <meta property="og:description" content="The emergence of retrieval-augmented generation (RAG) applications and AI agents promises to revolutionize how we interact with the vast amount of digital ">
+    <meta property="og:image" content="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/how-to-build-a-self-improving-rag-retrieval-pipeline-with-zenml-a-3899.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to build a self-improving RAG retrieval pipeline with ZenML and Red Hat OpenShift AI", "image": ["https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg"], "datePublished": "2026-11-24T00:00:00", "dateModified": "2026-11-30T18:11:29.533183", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/how-to-build-a-self-improving-rag-retrieval-pipeline-with-zenml-a-3899.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua78/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "How to build a self-improving RAG retrieval pipeline with ZenML and Red Hat OpenShift AI", "item": "https://railfansday.github.io/artikelsemua78/artikel/how-to-build-a-self-improving-rag-retrieval-pipeline-with-zenml-a-3899.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How to build a self-improving RAG retrieval pipeline with ZenML and Red Hat Open?", "acceptedAnswer": {"@type": "Answer", "text": "The emergence of retrieval-augmented generation (RAG) applications and AI agents promises to revolutionize how we interact with the vast amount of digital knowledge we have available today. But the effectiveness of these advanced systems depends on the quality of their underlying retrieval mechanism"}}, {"@type": "Question", "name": "What are the key details about How to build a self-improving RAG retrieval pipeline with ZenML and Red Hat Open?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that imagine a technical support engineer, or AI agent, at a large information technology (IT) services provider, tasked with resolving complex customer incidents. They need to search through thousands of product notes, troubleshooting guides, and known-error articles. The ch"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-11-24T00:00:00">
+    <meta property="article:modified_time" content="2026-11-30T18:11:29.533183">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to build a self-improving RAG retrieval pipeline with ZenML and Red Hat OpenShift AI</h1>
+        <div class="meta-line">🌐 Source: <strong>Redhat</strong> &bull; 📅 24 Nov 2026 &bull; ⏱️ 4 min read (869 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>The emergence of retrieval-augmented generation (RAG) applications and AI agents promises to revolutionize how we interact with the vast amount of digital knowledge we have available today.</li><li style='margin-bottom:6px;'>Recent findings suggest that imagine a technical support engineer, or AI agent, at a large information technology (IT) services provider, tasked with resolving complex customer incidents.</li><li style='margin-bottom:6px;'>Sources indicate that the problem extends beyond merely putting a search box in front of documents.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3899"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3899"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3899"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How to build a self-improving RAG retrieval pipeline with ZenML and Red Hat OpenShift AI" loading="lazy" src="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3899">The emergence of retrieval-augmented generation (RAG) applications and AI agents promises to revolutionize how we interact with the vast amount of digital knowledge we have available today. But the effectiveness of these advanced systems depends on the quality of their underlying retrieval mechanisms. This is where it's indispensable that your machine learning operations (MLOps) framework is closely integrated with your underlying enterprise technology platform.</p>
+<p>Recent findings suggest that imagine a technical support engineer, or AI agent, at a large information technology (IT) services provider, tasked with resolving complex customer incidents. They need to search through thousands of product notes, troubleshooting guides, and known-error articles. The challenge? Customers often describe problems using different terminology, different product names, or symptoms traditional keyword search can't capture effectively. This leads to slow or inconsistent search results, increasing resolution times, driving unnecessary escalations, and making valuable operational knowledge difficult to reuse.</p>
+<p>Sources indicate that the problem extends beyond merely putting a search box in front of documents. Organizations need a repeatable, evidence-based way to verify their retrieval models work for their specific questions and content, and to continuously improve these models. Ultimately, the quality of retrieval determines whether RAG applications and AI agents receive the useful context they need to generate accurate answers and take appropriate actions.</p>
+<p>Addressing this critical business need requires a cohesive combination of platform and orchestration tools. Red Hat and ZenML teamed up to create an AI quickstart that combines Red Hat OpenShift, Red Hat OpenShift AI, and ZenML to build a self-improving retrieval pipeline for RAG and AI agents.</p>
+<p>Red Hat OpenShift: As the foundation, Red Hat OpenShift provides a robust and scalable container orchestration platform. It's the environment where all components run, offering capabilities like dynamic persistent storage, container registries, and Red Hat OpenShift routes for exposing services.</p>
+<p>Industry observers note that red Hat OpenShift AI: This layer acts as the workload and model-serving platform. It provides managed services such as KServe for deploying inference services and MLflow for experiment tracking. In this AI quickstart, KServe deploys the semantic search user interface (UI), and MLflow records the experiment results of model evaluations.</p>
+<p>ZenML: This is the AI orchestration layer that ties everything together. ZenML is an open source MLOps framework designed for building portable machine learning (ML) workflows in Python.</p>
+<p>Industry observers note that zenML allows you to orchestrate training, inference, evaluations, and agents on your existing infrastructure, from your laptop to Kubernetes, with no vendor lock-in. It emphasizes reproducibility by default, versioning artifacts, tracking runs, and allowing re-execution of any pipeline step. Its composable stack approach lets you pick and swap components like orchestrators, artifact stores, experiment trackers, and model registries without rewriting your pipeline.</p>
+<p>ZenML acts as a metadata layer, helping keep your artifacts, prompts, and code within your infrastructure from end to end. It offers lineage and replay capabilities, recording each execution and artifact version so it's possible to reproduce and fix problems. The framework supports 60+ integrations across the AI ecosystem, from scikit-learn to LangGraph, PyTorch to OpenAI Agents SDK.</p>
+<p>ZenML's stack abstraction separates pipeline code from the execution infrastructure, managing the Kubernetes orchestrator, object store, Red Hat OpenShift integrated image registry, OpenShift AI MLflow for experiment tracking, and OpenShift AI KServe for model serving.</p>
+<p>Combining Red Hat and ZenML to automate your retrieval pipeline delivers several practical advantages:.</p>
+<p>ZenML and OpenShift AI fit naturally together to simplify end-to-end MLOps. ZenML provides the orchestration backbone, allowing you to define your ML workflows once and run them consistently across various environments, from local development to production Red Hat OpenShift clusters. It integrates closely with OpenShift AI's managed services like KServe for model deployment and MLflow for experiment tracking, creating a more cohesive and efficient MLOps environment.</p>
+<p>The AI quickstart, Deploy self-improving retrieval for RAG and AI agents, guides you through evaluating this combination of tools, including embedding models, indexing technical-support documentation with the best performer, and deploying a semantic-search UI using ZenML on Red Hat OpenShift AI.</p>
+<p id="sec-mid-3899">This AI quickstart is ideal for teams exploring how to automate retrieval evaluation and deployment on OpenShift AI. It helps you get started building a repeatable improvement loop that selects the strongest candidate embedding model, indexes your corpus, and makes the result immediately testable.</p>
+<p>Ready to enhance your RAG applications and AI agents with intelligent, self-improving retrieval? Explore the AI quickstart and see the ZenML and OpenShift AI integration in action.</p>
+<p>Senior Principal Engineering Partner Manager.</p>
+<p>Sean has been (back) at Red Hat since 2020 working with strategic Red Hat ecosystem partners to co-create integrated product solutions and get them to market.</p>
+<p>Building, breaking, and occasionally over-automating with OpenShift, Podman, KServe, and agentic AI—then writing about what actually works in production.</p>
+<p>The latest on IT automation for tech, teams, and environments.</p>
+<p>Updates on the platforms that free customers to run AI workloads anywhere.</p>
+<p>Explore how we build a more flexible future with hybrid cloud.</p>
+<p>The latest on how we reduce risks across environments and technologies.</p>
+<p>Updates on the platforms that simplify operations at the edge.</p>
+<p>The latest on the world’s leading enterprise Linux platform.</p>
+<p>Inside our solutions to the toughest application challenges.</p>
+<p id="sec-end-3899">The future of enterprise virtualization for your workloads on-premise or across clouds.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="building-self-improving-tax-agents-with-codex-4250.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Building self-improving tax agents with Codex</a></li><li><a href="breaking-free-from-proprietary-lock-in-red-hat-and-codesys-delive-3905.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking free from proprietary lock-In: Red Hat and CODESYS deliver software-defined control for industrial automation</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.redhat.com/en/blog/how-build-self-improving-rag-retrieval-pipeline-zenml-and-red-hat-openshift-ai" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-nvidia-proves-its-too-big-to-fail-3900.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3900. Tech Report: Nvidia proves it’s too big to fail</a></div>
+        <div><a href="the-blueprint-how-kult-built-a-gaming-companion-that-actually-kno-3898.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3898. The Blueprint: How Kult built a gaming companion that a &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="building-self-improving-tax-agents-with-codex-4250.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4250. Building self-improving tax agents with Codex
+        </a>
+        
+        <a href="gpt-red-unlocking-self-improvement-for-robustness-4184.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4184. GPT-Red: Unlocking Self-Improvement for Robustness
+        </a>
+        
+        <a href="breaking-free-from-proprietary-lock-in-red-hat-and-codesys-delive-3905.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3905. Breaking free from proprietary lock-In: Red Hat and CODESYS deliver software-defined control for industrial automation
+        </a>
+        
+        <a href="how-red-hat-and-odine-unify-sovereign-telco-cloud-management-3882.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3882. How Red Hat and Odine unify sovereign telco cloud management
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="introducing-openai-5072.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5072. Introducing OpenAI</a></li><li style="margin-bottom:5px;"><a href="latest-update-welcome-pieter-and-shivon-5071.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5071. Latest Update: Welcome, Pieter and Shivon!</a></li><li style="margin-bottom:5px;"><a href="openai-gym-beta-5070.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5070. OpenAI Gym Beta</a></li><li style="margin-bottom:5px;"><a href="latest-update-team-update-5069.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5069. Latest Update: Team update</a></li><li style="margin-bottom:5px;"><a href="tech-report-generative-models-5068.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5068. Tech Report: Generative models</a></li><li style="margin-bottom:5px;"><a href="openai-technical-goals-5067.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5067. OpenAI technical goals</a></li><li style="margin-bottom:5px;"><a href="concrete-ai-safety-problems-5066.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5066. Concrete AI safety problems</a></li><li style="margin-bottom:5px;"><a href="special-projects-5065.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5065. Special projects</a></li><li style="margin-bottom:5px;"><a href="team-revision-5064.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5064. Team revision</a></li><li style="margin-bottom:5px;"><a href="machine-learning-unconference-5063.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5063. Machine Learning Unconference</a></li><li style="margin-bottom:5px;"><a href="infrastructure-for-deep-learning-5062.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5062. Infrastructure for deep learning</a></li><li style="margin-bottom:5px;"><a href="report-from-the-self-organizing-conference-5061.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5061. Report from the self-organizing conference</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>

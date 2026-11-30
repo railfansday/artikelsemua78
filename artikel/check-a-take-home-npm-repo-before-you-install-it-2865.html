@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check a take-home npm repo before you install it</title>
+    <meta name="description" content="A recruiter sends a repo and asks you to install the dependencies. That first npm install can run install hooks, load a project .npmrc, or pull packages fr">
+    <meta name="keywords" content="check, take, home, repo, before, install">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/check-a-take-home-npm-repo-before-you-install-it-2865.html">
+    <meta property="og:title" content="Check a take-home npm repo before you install it">
+    <meta property="og:description" content="A recruiter sends a repo and asks you to install the dependencies. That first npm install can run install hooks, load a project .npmrc, or pull packages fr">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F328o3f0h9yug86odq2cn.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/check-a-take-home-npm-repo-before-you-install-it-2865.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Check a take-home npm repo before you install it", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F328o3f0h9yug86odq2cn.png"], "datePublished": "2026-11-30T18:03:00", "dateModified": "2026-11-30T18:08:48.112678", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/check-a-take-home-npm-repo-before-you-install-it-2865.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua78/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Check a take-home npm repo before you install it", "item": "https://railfansday.github.io/artikelsemua78/artikel/check-a-take-home-npm-repo-before-you-install-it-2865.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Check a take-home npm repo before you install it?", "acceptedAnswer": {"@type": "Answer", "text": "A recruiter sends a repo and asks you to install the dependencies. That first npm install can run install hooks, load a project .npmrc, or pull packages from a registry you did not choose. Those steps often happen before you have read a line of the code, and they run with your user rights."}}, {"@type": "Question", "name": "What are the key details about Check a take-home npm repo before you install it?", "acceptedAnswer": {"@type": "Answer", "text": "This guide highlights a read-only way to inspect an unfamiliar project first. The check looks for install hooks, risky config, git hooks and a few other ways a take-home repo can run code. It does not prove a repo is safe. It gives you a short list to review, from a trusted copy of the tool, before "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-30T18:03:00">
+    <meta property="article:modified_time" content="2026-11-30T18:08:48.112678">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Check a take-home npm repo before you install it</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 30 Nov 2026 &bull; ⏱️ 5 min read (965 words, 📚 Deep Dive, 🟢 Easy)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A recruiter sends a repo and asks you to install the dependencies.</li><li style='margin-bottom:6px;'>This guide highlights a read-only way to inspect an unfamiliar project first.</li><li style='margin-bottom:6px;'>Industry observers note that A bare npm install in a local project can run that project's own preinstall, install, postinstall and prepare scripts from package.json.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2865"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2865"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2865"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Check a take-home npm repo before you install it" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F328o3f0h9yug86odq2cn.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2865">A recruiter sends a repo and asks you to install the dependencies. That first npm install can run install hooks, load a project .npmrc, or pull packages from a registry you did not choose. Those steps often happen before you have read a line of the code, and they run with your user rights.</p>
+<p>This guide highlights a read-only way to inspect an unfamiliar project first. The check looks for install hooks, risky config, git hooks and a few other ways a take-home repo can run code. It does not prove a repo is safe. It gives you a short list to review, from a trusted copy of the tool, before anything in that project is installed or executed.</p>
+<p>Industry observers note that A bare npm install in a local project can run that project's own preinstall, install, postinstall and prepare scripts from package.json. Those scripts run as you. Fake interview repos have used this path to reach SSH keys, cloud credentials and wallet files. The attack does not need you to open the app, run the tests, or get past a login screen. The install command is enough.</p>
+<p>Sources indicate that dependencies can ship install scripts too. Newer package managers have started to hold those back unless the project allow-lists them. The repo's own hooks are a different matter: they still run on a plain install. A stranger's take-home only needs its own postinstall.</p>
+<p>Recent findings suggest that read package.json scripts first. A tiny interview task rarely needs preinstall or postinstall at all. If those keys are present, open the file they call and read it before you install.</p>
+<p>Then read a project .npmrc if there is one. npm prefers the project's file over your home config. A global ignore-scripts=true does not protect you if the repo ships ignore-scripts=false. Other settings, such as script-shell, node-options, init-module or a custom registry, can also change what runs, or where packages come from, during the install.</p>
+<p>Sources indicate that the same class of surprise lives in Yarn and pnpm config, in .git/hooks, and in a VS Code task with runOn: folderOpen. Some of those run without npm install at all.</p>
+<p>I maintain npm-install-audit, a small Node script with no dependencies and no network, written for this moment. You point it at a repo you did not write. It reads files and prints findings. It does not install the project and it does not run the hooks it flags.</p>
+<p>Industry observers note that the project ships a harmless take-home fixture at examples/safe-take-home. It has a postinstall hook and a project .npmrc that sets ignore-scripts=false. The hook only writes a local marker file. There are no secrets, downloads or live payloads. On a trusted checkout of npm-install-audit 1.7.0, this is the actual output:.</p>
+<p>It has been revealed that the exit code is 1 because something was flagged, not because the scanner crashed. The hook does not run during the scan. In this fixture that is easy to prove: the marker file is absent afterwards.</p>
+<p>Clone or install a reviewed copy of the scanner in a directory you already trust. Stay in that directory. Pass the take-home path as an argument:.</p>
+<p id="sec-mid-2865">According to recent reports, do not bootstrap the scanner from inside the unfamiliar project. npm reads the current project's .npmrc, which can change the registry and how scripts run. If you use the npm package, run npx from a trusted directory too, and review what you are about to execute.</p>
+<p>--json prints a machine-readable array, which is useful in CI. The findings are still for a person to read.</p>
+<p>A finding is a review signal. In the demo, postinstall would run setup.cjs during install, and the project .npmrc would explicitly allow lifecycle scripts. In a real take-home, open those files and decide whether the command makes sense for a short test task.</p>
+<p>Plenty of legitimate projects have a prepare hook or commit Yarn configuration. The tool describes what will run. It does not call it malware.</p>
+<p>Recent findings suggest that A clean scan is not proof of safety. Obfuscated code, code fetched later, and anything in node_modules (skipped on purpose) are out of scope. Still read the project, and still open an unknown repo in a throwaway container or VM that does not hold your keys, wallets or work logins.</p>
+<p>Coding agents can run npm install as soon as you ask them to set up a repo. Put the review requirement in instructions you control, outside the unfamiliar repository. Use a trusted standalone copy of the scanner from a trusted working directory. Do not treat a README in the take-home, or a clean scan, as permission to install.</p>
+<p>Industry observers note that the OWASP NPM Security Cheat Sheet now has a section, "Inspecting a project you did not write," with a manual checklist for this situation. The scanner is a faster way to surface the same class of signals. It does not replace the checklist, isolation, or reading the code.</p>
+<p>The tool is free and open source (MIT):.</p>
+<p>https://github.com/cryptostrapon/npm-install-audit.</p>
+<p>If it helped, a star helps others find it.</p>
+<p id="sec-end-2865">The .npmrc override is the detail most people miss — a global ignore-scripts=true feels like protection until the repo's own file quietly sets it back to false. And the rule to run the scanner from a trusted directory, not inside the target repo, is the kind of thing that only becomes obvious after you have been bitten once. The part that surprised me most is that .git/hooks and a VS Code folderOpen task can run without npm install at all — that widens the check beyond package.json in a way most install guides never mention. Have you seen a take-home repo actually ship a malicious hook in the wild, or is this mostly a precaution so far?</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-i-asked-chatgpt-what-i-need-to-do-to-take-home-a-mo-1261.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: I Asked ChatGPT What I Need To Do To Take Home a Monthly $5,000 Social Security Check</a></li><li><a href="pay-off-your-home-before-retirement-even-if-the-math-says-otherwi-879.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Pay Off Your Home Before Retirement, Even If The Math Says Otherwise</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/cryptostrapon/check-a-take-home-npm-repo-before-you-install-it-2ml9" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="kubernetes-dashboard-to-headlamp-a-step-by-step-guide-2866.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2866. Kubernetes Dashboard to Headlamp: A Step-by-Step Guide</a></div>
+        <div><a href="industry-news-how-to-stock-your-pantry-during-covid-19-2864.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2864. Industry News: How to Stock Your Pantry During COVID-19 &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-i-asked-chatgpt-what-i-need-to-do-to-take-home-a-mo-1261.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1261. Latest Update: I Asked ChatGPT What I Need To Do To Take Home a Monthly $5,000 Social Security Check
+        </a>
+        
+        <a href="latest-update-what-to-check-before-adding-a-tripo-model-to-a-webs-3629.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3629. Latest Update: What to Check Before Adding a Tripo Model to a Website
+        </a>
+        
+        <a href="check-what-your-ai-agents-do-before-they-do-it-with-semantic-gove-3151.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3151. Check what your AI agents do before they do it, with Semantic governance policies
+        </a>
+        
+        <a href="watch-live-sports-free-without-cable-check-the-network-before-you-1113.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1113. Watch Live Sports Free Without Cable – Check the Network Before You Pay or Pirate
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="introducing-openai-5072.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5072. Introducing OpenAI</a></li><li style="margin-bottom:5px;"><a href="latest-update-welcome-pieter-and-shivon-5071.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5071. Latest Update: Welcome, Pieter and Shivon!</a></li><li style="margin-bottom:5px;"><a href="openai-gym-beta-5070.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5070. OpenAI Gym Beta</a></li><li style="margin-bottom:5px;"><a href="latest-update-team-update-5069.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5069. Latest Update: Team update</a></li><li style="margin-bottom:5px;"><a href="tech-report-generative-models-5068.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5068. Tech Report: Generative models</a></li><li style="margin-bottom:5px;"><a href="openai-technical-goals-5067.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5067. OpenAI technical goals</a></li><li style="margin-bottom:5px;"><a href="concrete-ai-safety-problems-5066.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5066. Concrete AI safety problems</a></li><li style="margin-bottom:5px;"><a href="special-projects-5065.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5065. Special projects</a></li><li style="margin-bottom:5px;"><a href="team-revision-5064.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5064. Team revision</a></li><li style="margin-bottom:5px;"><a href="machine-learning-unconference-5063.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5063. Machine Learning Unconference</a></li><li style="margin-bottom:5px;"><a href="infrastructure-for-deep-learning-5062.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5062. Infrastructure for deep learning</a></li><li style="margin-bottom:5px;"><a href="report-from-the-self-organizing-conference-5061.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5061. Report from the self-organizing conference</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>
