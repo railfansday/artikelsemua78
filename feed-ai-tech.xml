@@ -4,97 +4,98 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua78/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Mon, 30 Nov 2026 18:18:50 -0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 08:32:25 -0000</lastBuildDate>
     
             <item>
-                <title>Introducing OpenAI</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/introducing-openai-5072.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/introducing-openai-5072.html</guid>
-                <description>It has been revealed that openAI is a non-profit artificial intelligence research organization. Our goal is to advance digital intelligence in the way that is most likely to benefit humanity as a whole, unconstrained by a need to generate financial return. Since our research is f...</description>
+                <title>Workers Are Feeling the AI Squeeze: How It Could Define the Next Housing Cycle</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/workers-are-feeling-the-ai-squeeze-how-it-could-define-the-next-h-6414.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/workers-are-feeling-the-ai-squeeze-how-it-could-define-the-next-h-6414.html</guid>
+                <description>If you ask the average American, AI is taking over, as are the headlines warning that it’s coming for our jobs. Open LinkedIn, and you’ll see stories about chatbots replacing employees, hiring freezes, and departments being downsized. But when you dig into the actual data, it’s m...</description>
             </item>
             <item>
-                <title>OpenAI Gym Beta</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/openai-gym-beta-5070.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/openai-gym-beta-5070.html</guid>
-                <description>We’re releasing the public beta of OpenAI Gym, a toolkit for developing and comparing reinforcement learning (RL) algorithms. It consists of a growing suite of environments (from simulated robots to Atari games), and a site for comparing and reproducing results. OpenAI Gym is com...</description>
+                <title>AI-Fueled Mini Housing Bubbles Form as Commercial Delinquencies Rise</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/ai-fueled-mini-housing-bubbles-form-as-commercial-delinquencies-r-6308.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/ai-fueled-mini-housing-bubbles-form-as-commercial-delinquencies-r-6308.html</guid>
+                <description>AI is bringing 6,000 jobs to a small Texan town, and home prices are seeing a sizable jump…but what happens once the job is done? Is this just a mini housing bubble waiting to happen, or is buying near an AI boomtown actually worth the risk? These scenarios may begin popping up m...</description>
             </item>
             <item>
-                <title>OpenAI technical goals</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/openai-technical-goals-5067.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/openai-technical-goals-5067.html</guid>
-                <description>OpenAI’s mission is to build safe AI, and ensure AI’s benefits are as widely and evenly distributed as possible. We’re trying to build AI as part of a larger community, and we want to share our plans and capabilities along the way. We’re also working to solidify our organization’...</description>
+                <title>Tech Report: The state of enterprise AI</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-the-state-of-enterprise-ai-6261.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-the-state-of-enterprise-ai-6261.html</guid>
+                <description>What we’re learning about AI at work. ChatGPT now serves more than 800 million users every week, and this rapid consumer adoption has created a powerful flywheel, accelerating the pace at which AI is being brought into work and professional settings. Recent findings suggest that ...</description>
             </item>
             <item>
-                <title>Concrete AI safety problems</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/concrete-ai-safety-problems-5066.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/concrete-ai-safety-problems-5066.html</guid>
-                <description>We (along with researchers from Berkeley and Stanford) are co-authors on today’s paper led by Google Brain researchers, Concrete Problems in AI Safety⁠(opens in a fresh window). The paper explores many research problems around ensuring that modern machine learning systems operate...</description>
+                <title>Breaking: AI for Food Allergies</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-ai-for-food-allergies-6259.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-ai-for-food-allergies-6259.html</guid>
+                <description>Let’s get straight to the point: worldwide, an estimated 220 million people suffer from at least one food allergy, and in the United States alone, this accounts for roughly 10% of the population. This means that if you don’t have an allergy, you’ll likely know someone who does — ...</description>
             </item>
             <item>
-                <title>Industry News: OpenAI Baselines: DQN</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/industry-news-openai-baselines-dqn-5050.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/industry-news-openai-baselines-dqn-5050.html</guid>
-                <description>Recent findings suggest that we’re open-sourcing OpenAI Baselines, our internal effort to reproduce reinforcement learning algorithms with performance on par with published results. We’ll release the algorithms over upcoming months; today’s release includes DQN and three of its v...</description>
+                <title>Unlock the power of images with AI Sheets</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/unlock-the-power-of-images-with-ai-sheets-6258.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/unlock-the-power-of-images-with-ai-sheets-6258.html</guid>
+                <description>🧭TL;DR: Hugging Face AI Sheets is an open-source tool for supercharging datasets with AI models, no code required. Now with vision support: extract data from images (receipts, documents), generate visuals from text, and edit images—all in a spreadsheet. Powered by thousands of op...</description>
             </item>
             <item>
-                <title>OpenAI Baselines: ACKTR &amp; A2C</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/openai-baselines-acktr-a2c-5042.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/openai-baselines-acktr-a2c-5042.html</guid>
-                <description>It has been revealed that we’re releasing two fresh OpenAI Baselines implementations: ACKTR and A2C. A2C is a synchronous, deterministic variant of Asynchronous Advantage Actor Critic (A3C) which we’ve found gives equal performance. ACKTR is a more sample-efficient reinforcement ...</description>
+                <title>Industry News: LeRobot v0.4.0: Supercharging OSS Robot Learning</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/industry-news-lerobot-v040-supercharging-oss-robot-learning-6253.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/industry-news-lerobot-v040-supercharging-oss-robot-learning-6253.html</guid>
+                <description>We're thrilled to announce a series of significant advancements across LeRobot, designed to make open-source robot learning more powerful, scalable, and user-friendly than ever before! From revamped datasets to versatile editing tools, new simulation environments, and a groundbre...</description>
             </item>
             <item>
-                <title>Meta-learning for wrestling</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/meta-learning-for-wrestling-5039.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/meta-learning-for-wrestling-5039.html</guid>
-                <description>We show that for the task of simulated robot wrestling, a meta-learning agent can learn to swiftly defeat a stronger non-meta-learning agent, and also show that the meta-learning agent can adapt to physical malfunction. We’ve extended the Model-Agnostic Meta-Learning (MAML)⁠(open...</description>
+                <title>How to Build a Healthcare Robot from Simulation to Deployment with NVIDIA Isaac for Healthcare</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/how-to-build-a-healthcare-robot-from-simulation-to-deployment-wit-6244.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/how-to-build-a-healthcare-robot-from-simulation-to-deployment-wit-6244.html</guid>
+                <description>Recent findings suggest that simulation has been a cornerstone in medical imaging to address the data gap. However, in healthcare robotics until now, it's often been too slow, siloed, or difficult to translate into real-world systems. That’s now changing. With new advances in GPU...</description>
             </item>
             <item>
-                <title>OpenAI supporters</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/openai-supporters-5031.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/openai-supporters-5031.html</guid>
-                <description>We’re excited to welcome new donors to OpenAI. Illustration: Justin Jay Wang × DALL·E. We’re excited to welcome the following fresh donors to OpenAI: Jed McCaleb⁠(opens in a new window), Gabe Newell⁠(opens in a new window), Michael Seibel⁠(opens in a new window), Jaan Tallinn⁠(op...</description>
+                <title>Building a Healthcare Robot from Simulation to Deployment with NVIDIA Isaac</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/building-a-healthcare-robot-from-simulation-to-deployment-with-nv-6242.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/building-a-healthcare-robot-from-simulation-to-deployment-with-nv-6242.html</guid>
+                <description>A hands-on guide to collecting data, training policies, and deploying autonomous medical robotics workflows on real hardware. Simulation has been a cornerstone in medical imaging to address the data gap. However, in healthcare robotics until now, it's often been too slow, siloed,...</description>
             </item>
             <item>
-                <title>Breaking: Preparing for malicious uses of AI</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-preparing-for-malicious-uses-of-ai-5030.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-preparing-for-malicious-uses-of-ai-5030.html</guid>
-                <description>We’ve co-authored a paper that forecasts how malicious actors could misuse AI technology, and potential ways we can prevent and mitigate these threats. This paper is the outcome of almost a year of sustained work with our colleagues at the Future of Humanity Institute, the Centre...</description>
+                <title>Building for an Open Future - our new partnership with Google Cloud</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/building-for-an-open-future-our-new-partnership-with-google-cloud-6236.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/building-for-an-open-future-our-new-partnership-with-google-cloud-6236.html</guid>
+                <description>Today, we are happy to announce a upcoming and deeper partnership with Google Cloud, to enable companies to build their own AI with open models. Industry observers note that “Google has made some of the most impactful contributions to open AI, from the OG transformer to the Gemma...</description>
             </item>
             <item>
-                <title>Breaking: OpenAI hackathon</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-openai-hackathon-5029.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-openai-hackathon-5029.html</guid>
-                <description>Come to OpenAI’s office in San Francisco’s Mission District for talks and a hackathon on Saturday, March 3rd. Sources indicate that come to OpenAI’s office in San Francisco’s Mission District for talks and a hackathon on Saturday, March 3rd. (RSVPs are now closed. We have limited...</description>
+                <title>From runtime alert to merge request: An AI agent that mitigates Kubernetes threats with Falco and Kyverno</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/from-runtime-alert-to-merge-request-an-ai-agent-that-mitigates-ku-6225.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/from-runtime-alert-to-merge-request-an-ai-agent-that-mitigates-ku-6225.html</guid>
+                <description>Posted on November 30, 2026
+		by Anna Cyganik, Software Mind. CNCF projects highlighted in this post. Recent findings suggest that kubernetes has become the standard platform for running business applications, from ecommerce services to cloud-native network functions. Workloads a...</description>
             </item>
             <item>
-                <title>OpenAI Scholars</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/openai-scholars-5027.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/openai-scholars-5027.html</guid>
-                <description>We’re providing 6–10 stipends and mentorship to individuals from underrepresented groups to study deep learning full-time for 3 months and open-source a project. Recent findings suggest that update: Applications for the Summer 2018 Scholars cohort are now closed. We will be reach...</description>
+                <title>Breaking: 20x Faster TRL Fine-tuning with RapidFire AI</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-20x-faster-trl-fine-tuning-with-rapidfire-ai-6219.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-20x-faster-trl-fine-tuning-with-rapidfire-ai-6219.html</guid>
+                <description>Hugging Face TRL now officially integrates with RapidFire AI to accelerate your fine-tuning and post-training experiments. TRL users can now discover, install, and run RapidFire AI as the fastest way to compare multiple fine-tuning/post-training configurations to customize LLMs w...</description>
             </item>
             <item>
-                <title>Tech Report: Reptile: A scalable meta-learning algorithm</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-reptile-a-scalable-meta-learning-algorithm-5026.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-reptile-a-scalable-meta-learning-algorithm-5026.html</guid>
-                <description>We’ve developed a simple meta-learning algorithm called Reptile which works by repeatedly sampling a task, performing stochastic gradient descent on it, and updating the initial parameters towards the final parameters learned on that task. Reptile is the application of the Shorte...</description>
+                <title>Breaking: The AI Tools That Save Real Estate Investors Time and Money (Weekly!)</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-the-ai-tools-that-save-real-estate-investors-time-and-mo-6217.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-the-ai-tools-that-save-real-estate-investors-time-and-mo-6217.html</guid>
+                <description>Recent findings suggest that still using AI like a fancy search engine? Then you’re leaving hours of your week, and a lot of money, on the table. Using the right AI tools in your real estate business can help eliminate tedious work, lower your expenses, and free you up to focus o...</description>
             </item>
             <item>
-                <title>Industry News: Report from the OpenAI hackathon</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/industry-news-report-from-the-openai-hackathon-5025.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/industry-news-report-from-the-openai-hackathon-5025.html</guid>
-                <description>On March 3rd, we hosted our first hackathon with 100 members of the artificial intelligence community. On March 3rd, we hosted our first hackathon⁠(opens in a fresh window) with 100 members of the artificial intelligence community. We had over 500 RSVPs arrive within two days of ...</description>
+                <title>Raspberry Pi OS images get daily patches in a race against AI-assisted attackers</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/raspberry-pi-os-images-get-daily-patches-in-a-race-against-ai-ass-6216.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/raspberry-pi-os-images-get-daily-patches-in-a-race-against-ai-ass-6216.html</guid>
+                <description>Raspberry Pi rebuilds its Raspberry Pi OS download images every day, and it has taken the Chromium and Firefox web browsers out of them. Simon Long of Raspberry Pi said that an older image left un-updated could expose newly introduced users to well-known security holes. “The majo...</description>
             </item>
             <item>
-                <title>AI safety via debate</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/ai-safety-via-debate-5022.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/ai-safety-via-debate-5022.html</guid>
-                <description>We’re proposing an AI safety technique which trains agents to debate topics with one another, using a human to judge who wins. According to recent reports, we believe that this or a similar approach could eventually help us train AI systems to perform far more cognitively advance...</description>
+                <title>I turned ChatGPT into an interactive Advent calendar with just one prompt — here's how</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/i-turned-chatgpt-into-an-interactive-advent-calendar-with-just-on-6210.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/i-turned-chatgpt-into-an-interactive-advent-calendar-with-just-on-6210.html</guid>
+                <description>Advent calendars have come a long way since the days of opening little cardboard doors to find a piece of chocolate. My kids really wanted the Needoh advent calendar, but I have to admit, when it was sold out almost everywhere, I couldn't help but feel relieved. I did not want 24...</description>
             </item>
             <item>
-                <title>AI and compute</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/ai-and-compute-5021.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/ai-and-compute-5021.html</guid>
-                <description>We’re releasing an analysis showing that since 2012, the amount of compute used in the largest AI training runs has been increasing exponentially with a 3.4-month doubling time (by comparison, Moore’s Law had a 2-year doubling period). Since 2012, this metric has grown by more th...</description>
+                <title>AI agents now hunt leaked GitHub secrets faster than teams can revoke them</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/ai-agents-now-hunt-leaked-github-secrets-faster-than-teams-can-re-6208.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/ai-agents-now-hunt-leaked-github-secrets-faster-than-teams-can-re-6208.html</guid>
+                <description>Sources indicate that in a case Microsoft disclosed in early November 2026, an AI agent using an open-source AI pentesting framework searched public GitHub, found a leaked application client secret, and signed in to Microsoft Entra ID as a service principal. Five minutes after th...</description>
             </item>
 </channel>
 </rss>

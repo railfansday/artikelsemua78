@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-11-30T18:18:50.153798",
-  "total_articles": 5072,
+  "generated_at": "2026-12-01T08:32:25.088571",
+  "total_articles": 6435,
   "by_category": {
-    "AI & Tech": 1227,
-    "General": 3257,
-    "Hardware & Chips": 92,
-    "Business & Policy": 274,
-    "EV & Auto": 56,
-    "Gadgets": 166
+    "General": 4223,
+    "Business & Policy": 416,
+    "AI & Tech": 1416,
+    "EV & Auto": 65,
+    "Hardware & Chips": 123,
+    "Gadgets": 192
   },
   "top_sources": {
-    "Openai": 1179,
+    "Openai": 1185,
     "Insurancebusinessmag": 382,
-    "Ramseysolutions": 353,
-    "Com": 191,
-    "Hugging Face": 146,
+    "Ramseysolutions": 356,
+    "Com": 290,
+    "Biggerpockets": 249,
+    "Hugging Face": 241,
+    "CNBC": 118,
+    "Mpamag": 118,
+    "Mashable": 115,
     "Insurancejournal": 114,
-    "CNBC": 104,
-    "Sitepoint": 99,
-    "Mashable": 84,
-    "9to5mac": 80,
-    "U": 80,
-    "Co": 69,
-    "Bobvila": 60,
-    "9to5google": 57,
-    "Tomsguide": 50
+    "Sitepoint": 104,
+    "Moneycrashers": 100,
+    "Fool": 98,
+    "Co": 94,
+    "9to5mac": 92
   }
 }

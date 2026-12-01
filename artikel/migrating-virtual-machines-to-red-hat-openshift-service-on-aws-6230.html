@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migrating virtual machines to Red Hat OpenShift Service on AWS</title>
+    <meta name="description" content="When it comes to moving your virtual machines (VMs) to a new platform, having the right resources and a clear strategy is critical. Red Hat and Amazon Web ">
+    <meta name="keywords" content="migrating, virtual, machines, openshift, service">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/migrating-virtual-machines-to-red-hat-openshift-service-on-aws-6230.html">
+    <meta property="og:title" content="Migrating virtual machines to Red Hat OpenShift Service on AWS">
+    <meta property="og:description" content="When it comes to moving your virtual machines (VMs) to a new platform, having the right resources and a clear strategy is critical. Red Hat and Amazon Web ">
+    <meta property="og:image" content="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/migrating-virtual-machines-to-red-hat-openshift-service-on-aws-6230.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Migrating virtual machines to Red Hat OpenShift Service on AWS", "image": ["https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg"], "datePublished": "2026-12-02T00:00:00", "dateModified": "2026-12-01T08:26:42.233365", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/migrating-virtual-machines-to-red-hat-openshift-service-on-aws-6230.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua78/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Migrating virtual machines to Red Hat OpenShift Service on AWS", "item": "https://railfansday.github.io/artikelsemua78/artikel/migrating-virtual-machines-to-red-hat-openshift-service-on-aws-6230.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Migrating virtual machines to Red Hat OpenShift Service on AWS?", "acceptedAnswer": {"@type": "Answer", "text": "When it comes to moving your virtual machines (VMs) to a new platform, having the right resources and a clear strategy is critical. Red Hat and Amazon Web Services (AWS) are here to help you maximize the value of your VM migrations to Red Hat OpenShift Service on AWS (ROSA). Whether you are explorin"}}, {"@type": "Question", "name": "What are the key details about Migrating virtual machines to Red Hat OpenShift Service on AWS?", "acceptedAnswer": {"@type": "Answer", "text": "Red Hat OpenShift Virtualization is an included operator with ROSA. It gives your organization the ability to rehouse your VMs from your current virtualization platform onto a modern application platform."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-02T00:00:00">
+    <meta property="article:modified_time" content="2026-12-01T08:26:42.233365">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Migrating virtual machines to Red Hat OpenShift Service on AWS</h1>
+        <div class="meta-line">🌐 Source: <strong>Redhat</strong> &bull; 📅 02 Dec 2026 &bull; ⏱️ 5 min read (921 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>When it comes to moving your virtual machines (VMs) to a new platform, having the right resources and a clear strategy is critical.</li><li style='margin-bottom:6px;'>Red Hat OpenShift Virtualization is an included operator with ROSA.</li><li style='margin-bottom:6px;'>ROSA isn’t just a place to run your VMs today; it’s a comprehensive hybrid cloud application platform.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-6230"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-6230"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-6230"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Migrating virtual machines to Red Hat OpenShift Service on AWS" loading="lazy" src="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-6230">When it comes to moving your virtual machines (VMs) to a new platform, having the right resources and a clear strategy is critical. Red Hat and Amazon Web Services (AWS) are here to help you maximize the value of your VM migrations to Red Hat OpenShift Service on AWS (ROSA). Whether you are exploring ROSA to escape rising legacy hypervisor costs, adopting a true hybrid cloud strategy or charting a modernization strategy for the future, we have a solution tailored for you.</p>
+<p>Red Hat OpenShift Virtualization is an included operator with ROSA. It gives your organization the ability to rehouse your VMs from your current virtualization platform onto a modern application platform.</p>
+<p>ROSA isn’t just a place to run your VMs today; it’s a comprehensive hybrid cloud application platform. It provides everything your teams need to modernize VM-based applications at your own pace, allowing you to easily integrate cloud-native technologies, such as containerized workloads and serverless applications alongside your VMs, to accelerate your time to value.</p>
+<p>With ROSA you benefit from the simplified deployment and management of your VMs using a single, consistent set of tools and processes, whether on-premises, in the public cloud, or at the edge. Your teams can accelerate time-to-production with self-service provisioning, while taking advantage of modern deployment efficiencies by integrating your VMs directly into continuous integration and continuous delivery (CI/CD) pipelines.</p>
+<p>By using the fully managed capabilities of ROSA, your VM administrators can focus on VM uptime while application teams are freed from day-to-day platform management. The Red Hat and AWS expert support teams jointly manage the underlying infrastructure, so your IT staff can concentrate on proactive, strategic initiatives that drive real business value.</p>
+<p>According to recent reports, you can transition from traditional virtualization platforms with the support of Red Hat and AWS, using established frameworks that reduce downtime and operational risk. Tools like the migration toolkit for virtualization and Red Hat Ansible Automation Platform simplify the shift from legacy platforms, reducing potential disruption.</p>
+<p>In a recent development, the migration toolkit for virtualization is an included operator with ROSA that takes the complexity out of moving your existing VMs at scale. By connecting directly to your legacy source providers, such as VMware vSphere, the migration toolkit for virtualization automatically maps your existing network and storage configurations to your upcoming Red Hat OpenShift environment. It helps you build a comprehensive migration strategy and execute warm, bulk migrations, so your critical workloads experience minimal downtime as they transition to modern infrastructure.</p>
+<p>Sources indicate that to help your virtualization team onboard to the latest platform, Red Hat OpenShift Lightspeed brings AI-powered assistance directly into the OpenShift Virtualization console on ROSA. OpenShift Lightspeed bridges the skills gap for traditional VM administrators and provides plain-language guidance on live migrations, storage compatibility, and VM networking. If an issue arises mid-migration, administrators can use one-click imports of VM logs and events so Lightspeed can investigate cluster conditions, pinpoint migration bottlenecks, and recommend actionable fixes, accelerating your transition to ROSA while keeping your team firmly in control of every approval and change.</p>
+<p>Watch this demo of OpenShift Lightspeed.</p>
+<p>Recent findings suggest that wherever you are in your modernization journey, Red Hat Services, AWS, and our partners are here to help. Check out the following ways you can evaluate, blueprint, and accelerate your migration:.</p>
+<p id="sec-mid-6230">OpenShift Virtualization on ROSA now supports direct cloud identity integration for VMs. By exposing Red Hat OpenShift service account tokens directly to the VM guest via virtiofs, your virtualized workloads can dynamically exchange their workload identity for temporary AWS IAM credentials. This allows workloads to natively authenticate with AWS services, such as Amazon S3, without the risk and overhead of managing static, long-lived credentials. Read more about the release. We also recently unveiled the availability of Direct VM networking with BGP routing. Legacy VM workloads are often wired to fixed IP addresses through firewall rules, DNA records and client configurations, so changing those addresses during a migration adds risk. Direct Border Gateway Protocol (BGP) routing is now available for OpenShift Virtualization on ROSA with hosted control planes through the Red Hat BGP cloud connector operator. By peering directly with AWS VPC Route Server, it advertises VM routes straight into your virtual private cloud, letting you migrate VMs with their original IP addresses intact, avoid network address translation (NAT) workarounds, and gain automatic route failover for high availability.</p>
+<p>In a recent development, modernizing your virtualization estate doesn’t have to mean an all-or-nothing overhaul. With Red Hat OpenShift Virtualization on ROSA, you can migrate your existing VMs onto a fully managed cloud platform, preserve your network and operational continuity, and adopt containers, serverless, and AI capabilities on your own timeline. Reach out to your Red Hat and AWS account teams to build your tailored migration roadmap and check out more resources below.</p>
+<p>Courtney started at Red Hat in 2021 on the Red Hat OpenShift team. With degrees in Marketing and Economics, and certificates through AWS and Microsoft, she is passionate about cloud computing and product marketing.</p>
+<p>The latest on IT automation for tech, teams, and environments.</p>
+<p>Updates on the platforms that free customers to run AI workloads anywhere.</p>
+<p>Explore how we build a more flexible future with hybrid cloud.</p>
+<p>The latest on how we reduce risks across environments and technologies.</p>
+<p>Updates on the platforms that simplify operations at the edge.</p>
+<p>The latest on the world’s leading enterprise Linux platform.</p>
+<p>Inside our solutions to the toughest application challenges.</p>
+<p id="sec-end-6230">The future of enterprise virtualization for your workloads on-premise or across clouds.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="cummins-modernizes-with-red-hat-ansible-automation-platform-servi-3870.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Cummins modernizes with Red Hat Ansible Automation Platform Service on AWS</a></li><li><a href="how-to-build-a-self-improving-rag-retrieval-pipeline-with-zenml-a-3899.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How to build a self-improving RAG retrieval pipeline with ZenML and Red Hat OpenShift AI</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.redhat.com/en/blog/migrating-virtual-machines-red-hat-openshift-service-aws" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="easily-build-and-share-rocm-kernels-with-hugging-face-6231.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #6231. Easily Build and Share ROCm Kernels with Hugging Face</a></div>
+        <div><a href="industry-news-the-cyber-monday-sleep-deals-id-buy-you-if-you-were-6229.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #6229. Industry News: The Cyber Monday sleep deals I’d buy you &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="cummins-modernizes-with-red-hat-ansible-automation-platform-servi-3870.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3870. Cummins modernizes with Red Hat Ansible Automation Platform Service on AWS
+        </a>
+        
+        <a href="how-to-build-a-self-improving-rag-retrieval-pipeline-with-zenml-a-3899.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3899. How to build a self-improving RAG retrieval pipeline with ZenML and Red Hat OpenShift AI
+        </a>
+        
+        <a href="breaking-free-from-proprietary-lock-in-red-hat-and-codesys-delive-3905.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3905. Breaking free from proprietary lock-In: Red Hat and CODESYS deliver software-defined control for industrial automation
+        </a>
+        
+        <a href="how-red-hat-and-odine-unify-sovereign-telco-cloud-management-3882.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3882. How Red Hat and Odine unify sovereign telco cloud management
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-3-kids-full-time-job-2m-portfolio-this-single-mom-did-it-6435.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6435. Breaking: 3 Kids, Full-Time Job, $2M Portfolio: This Single Mom Did It in 6 Years!</a></li><li style="margin-bottom:5px;"><a href="he-started-investing-in-his-40s-now-hes-on-track-to-retire-with-r-6434.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6434. He Started Investing in His 40s, Now He’s on Track to Retire with Rentals</a></li><li style="margin-bottom:5px;"><a href="zero-down-payment-fha-loans-could-be-a-game-changer-for-renters-a-6433.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6433. Zero-Down Payment FHA Loans Could Be a Game Changer For Renters and Investors Alike, According to a New Report</a></li><li style="margin-bottom:5px;"><a href="texting-with-zach-lemaster-the-5-down-newly-introduced-constructi-6432.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6432. Texting With Zach Lemaster: The 5%-Down Newly introduced-Construction Rental Nobody’s Talking About</a></li><li style="margin-bottom:5px;"><a href="tech-report-trump-just-stalled-the-biggest-housing-bill-in-decade-6431.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6431. Tech Report: Trump Just Stalled the Biggest Housing Bill in Decades</a></li><li style="margin-bottom:5px;"><a href="deal-diary-how-matt-picaro-uses-203k-loans-to-scale-6430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6430. Deal Diary: How Matt Picaro Uses 203K Loans to Scale</a></li><li style="margin-bottom:5px;"><a href="industry-news-3-ways-to-fund-your-first-real-estate-deal-without--6429.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6429. Industry News: 3 Ways to Fund Your First Real Estate Deal Without 20% Down</a></li><li style="margin-bottom:5px;"><a href="is-real-estate-still-the-best-path-to-passive-income-invited-to-d-6428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6428. Is Real Estate Still THE Best Path to Passive Income? (Invited to Debate)</a></li><li style="margin-bottom:5px;"><a href="inside-the-search-the-detroit-house-that-looked-bad-on-paper-6427.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6427. Inside the Search: The Detroit House That Looked Bad on Paper</a></li><li style="margin-bottom:5px;"><a href="the-data-is-lying-what-buyers-are-really-paying-in-2026-less-than-6426.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6426. The Data Is Lying: What Buyers Are Really Paying in 2026 (Less Than You Think)</a></li><li style="margin-bottom:5px;"><a href="breaking-latest-fed-chair-same-inflation-fight-what-higher-for-lo-6425.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6425. Breaking: Latest Fed Chair, Same Inflation Fight: What “Higher for Longer” Really Means for Small Landlords</a></li><li style="margin-bottom:5px;"><a href="if-i-had-to-start-over-in-real-estate-today-id-do-this-6424.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6424. If I Had to Start Over in Real Estate Today, I’d Do This</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>

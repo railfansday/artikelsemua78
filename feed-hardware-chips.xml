@@ -4,97 +4,100 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua78/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Mon, 30 Nov 2026 18:18:50 -0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 08:32:25 -0000</lastBuildDate>
     
             <item>
-                <title>Block-sparse GPU kernels</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/block-sparse-gpu-kernels-5035.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/block-sparse-gpu-kernels-5035.html</guid>
-                <description>Sources indicate that we’re releasing highly-optimized GPU kernels for an underexplored class of neural network architectures: networks with block-sparse weights. Depending on the chosen sparsity, these kernels can run orders of magnitude faster than cuBLAS or cuSPARSE. We’ve use...</description>
+                <title>Tech Report: I’m tracking the best Cyber Monday gaming deals LIVE: top-rated PS5, Switch, Xbox and PC games starting from $5 and console stock</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-im-tracking-the-best-cyber-monday-gaming-deals-live-t-6250.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-im-tracking-the-best-cyber-monday-gaming-deals-live-t-6250.html</guid>
+                <description>In a recent development, staff picked deals:1. Quick Links2. Console Stock Check3. Editor's Choice4. Latest updates. Cyber Monday is your last chance this year to save big on your favorite tech, so if you've been eyeing a latest console or video game, now's the time to hit "add t...</description>
             </item>
             <item>
-                <title>Introducing Triton: Open-source GPU programming for neural networks</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/introducing-triton-open-source-gpu-programming-for-neural-network-4960.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/introducing-triton-open-source-gpu-programming-for-neural-network-4960.html</guid>
-                <description>We’re releasing Triton 1.0, an open-source Python-like programming language which enables researchers with no CUDA experience to write highly efficient GPU code—most of the time on par with what an expert would be able to produce. In a recent development, triton makes it possible...</description>
+                <title>Join the AMD Open Robotics Hackathon</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/join-the-amd-open-robotics-hackathon-6234.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/join-the-amd-open-robotics-hackathon-6234.html</guid>
+                <description>Industry observers note that looking to show off your robotics aptitude? The AMD Open Robotics Hackathon hosted by AMD, Hugging Face, and Data Monsters is the place to do it. Whether you’re a student, hobbyist, startup founder, or seasoned engineer, this event brings together mak...</description>
             </item>
             <item>
-                <title>How NVIDIA engineers and researchers build with Codex</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/how-nvidia-engineers-and-researchers-build-with-codex-4274.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/how-nvidia-engineers-and-researchers-build-with-codex-4274.html</guid>
-                <description>Teams use Codex with GPT‑5.5 to ship production systems and turn research ideas into runnable experiments. Speed improvement in end-to-end research workflows. Industry observers note that at NVIDIA, engineers are using Codex as their default tool for complex engineering work, and...</description>
+                <title>Tech Report: Best Cyber Monday Gaming PC Deals live</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-best-cyber-monday-gaming-pc-deals-live-6193.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-best-cyber-monday-gaming-pc-deals-live-6193.html</guid>
+                <description>Industry observers note that cyber Monday is here, and it's your last chance to grab a great deal on a gaming PC this year. Not only is this the final sales event of the year, but it might also be the last chance to grab a discount on a rig before AI price hikes get even worse an...</description>
             </item>
             <item>
-                <title>Buying a new laptop this holiday season? 5 things to look for</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/buying-a-new-laptop-this-holiday-season-5-things-to-look-for-3985.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/buying-a-new-laptop-this-holiday-season-5-things-to-look-for-3985.html</guid>
-                <description>If you’re buying a laptop this holiday season, you’ll likely already be aware of just how many options there are. From gaming monsters to ultrabooks, to the latest in local AI prowess, there’s never been a better time to buy a new system. But that doesn’t mean it’s easy, and with...</description>
+                <title>Tech Report: I just tested a phone with the same chip that should power Samsung Galaxy S27 — and the results are disappointing</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-i-just-tested-a-phone-with-the-same-chip-that-should--6191.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-i-just-tested-a-phone-with-the-same-chip-that-should--6191.html</guid>
+                <description>Industry observers note that back in September Qualcomm declared its newest flagship mobile chips, the Snapdragon 8 Elite Extreme Gen 6 and the slightly less impressive-sounding Snapdragon 8 Elite Gen 6. These are the chips that will power the next generation of flagship phones, ...</description>
             </item>
             <item>
-                <title>Breaking: Bitluni builds a 20-cent USB GPU from a single microcontroller</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-bitluni-builds-a-20-cent-usb-gpu-from-a-single-microcont-3981.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-bitluni-builds-a-20-cent-usb-gpu-from-a-single-microcont-3981.html</guid>
-                <description>YouTuber Bitluni is well known for his oddly endearing endeavors with low-level hardware work, and this time he chose a seemingly simple one: use no main components other than a small microcontroller to make a VGA "graphics card." This is a road he's traveled before, but now he w...</description>
+                <title>Breaking: Best Cyber Monday Gaming PC Deals 2026</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-best-cyber-monday-gaming-pc-deals-2026-6183.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-best-cyber-monday-gaming-pc-deals-2026-6183.html</guid>
+                <description>Sources indicate that 1. Quick Links2. Best Gaming PC Deals3. Gaming PC Specifications To Look For. Given the rising prices of PC components, there has never been a better time than Cyber Monday to buy a pre-built system, and if you know where to look, you can find deals on syste...</description>
             </item>
             <item>
-                <title>Bilibili creator proves Gigabyte GPU RGB effects cause gaming performance drops</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/bilibili-creator-proves-gigabyte-gpu-rgb-effects-cause-gaming-per-3961.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/bilibili-creator-proves-gigabyte-gpu-rgb-effects-cause-gaming-per-3961.html</guid>
-                <description>Bilibili user 51972 discovered an matter causing performance drops brought on by the Gigabyte Control Center (GCC) app. Uniko’s Hardware shared the story on X, where the tech creator investigated a gaming PC that was apparently suffering from an unknown issue. The unit had an AMD...</description>
+                <title>The Open Evaluation Standard: Benchmarking NVIDIA Nemotron 3 Nano with NeMo Evaluator</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/the-open-evaluation-standard-benchmarking-nvidia-nemotron-3-nano--6176.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/the-open-evaluation-standard-benchmarking-nvidia-nemotron-3-nano--6176.html</guid>
+                <description>Industry observers note that it has become increasingly challenging to assess whether a model’s
+reported improvements reflect genuine advances or variations in
+evaluation conditions, dataset composition, or training data that
+mirrors benchmark tasks. The NVIDIA Nemotron approach ...</description>
             </item>
             <item>
-                <title>It’s your last chance to score up to $1,650 off iBuyPower gaming PCs ahead of Cyber Monday</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/its-your-last-chance-to-score-up-to-1650-off-ibuypower-gaming-pcs-3951.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/its-your-last-chance-to-score-up-to-1650-off-ibuypower-gaming-pcs-3951.html</guid>
-                <description>It has been revealed that unbelievably, iBuyPower has cut its prices again over this Black Friday weekend, ready for Cyber Monday. It's slashed prices on its popular pre-built gaming PC builds almost across the board, meaning you're able to pick up one of its powerhouse rigs at e...</description>
+                <title>Save $400 on Apple Macbook Air 13 with M5 chip and 1TB of storage</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/save-400-on-apple-macbook-air-13-with-m5-chip-and-1tb-of-storage-6173.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/save-400-on-apple-macbook-air-13-with-m5-chip-and-1tb-of-storage-6173.html</guid>
+                <description>Apple's laptops consistently deliver top-notch battery life and build quality, but they usually have one significant catch: the base-spec models offer meager amounts of RAM and storage, and upgrading any of those tends to raise the price to amounts few are willing to pay to get r...</description>
             </item>
             <item>
-                <title>Best Cyber Monday gaming monitor deals 2026</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/best-cyber-monday-gaming-monitor-deals-2026-3935.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/best-cyber-monday-gaming-monitor-deals-2026-3935.html</guid>
-                <description>In a recent development, you can have the most powerful GPU or CPU upgrade in your PC, but why bother if you're not going to use them to get the best picture and frame rates on a beautiful screen? If you like to game on a PC, switching to a high-refresh-rate gaming monitor will c...</description>
+                <title>Latest Update: Asus' ROG G700 prebuilt gaming PC with an RTX 5080 is $500 off</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/latest-update-asus-rog-g700-prebuilt-gaming-pc-with-an-rtx-5080-i-6168.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/latest-update-asus-rog-g700-prebuilt-gaming-pc-with-an-rtx-5080-i-6168.html</guid>
+                <description>If there are two things we're fans of around here, it's deals and balanced PCs builds — preferably, both at the same time, like the Asus ROG G700 prebuilt desktop we have on hand. This model comes fitted with an Intel Core 7 Ultra 270K, a Nvidia RTX 5080 graphics card, and 32 GB ...</description>
             </item>
             <item>
-                <title>Snag a quality prebuilt gaming PC with an RTX 5070, 32GB of RAM, and Ryzen 9 9700F for 24% off</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/snag-a-quality-prebuilt-gaming-pc-with-an-rtx-5070-32gb-of-ram-an-3909.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/snag-a-quality-prebuilt-gaming-pc-with-an-rtx-5070-32gb-of-ram-an-3909.html</guid>
-                <description>Ever since the RAMpocalypse started, buying prebuilt PCs has proven to often be a wise choice, rather than rolling your own. Large makers can buy memory and SSDs in large quantities, taking advantage of bulk discounts. That results in deals like the iBuypower Element Pulse X desk...</description>
+                <title>NVIDIA brings agents to life with DGX Spark and Reachy Mini</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/nvidia-brings-agents-to-life-with-dgx-spark-and-reachy-mini-6166.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/nvidia-brings-agents-to-life-with-dgx-spark-and-reachy-mini-6166.html</guid>
+                <description>Industry observers note that today at CES 2026, NVIDIA unveiled a world of latest open models to enable the future of agents, online and in the real world. From the recently released NVIDIA Nemotron reasoning LLMs to the new NVIDIA Isaac GR00T N1.6 open reasoning VLA and NVIDIA C...</description>
             </item>
             <item>
-                <title>Tech Report: Nvidia proves it’s too big to fail</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-nvidia-proves-its-too-big-to-fail-3900.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-nvidia-proves-its-too-big-to-fail-3900.html</guid>
-                <description>Industry observers note that good morning. Today I’m deciding whether the final Avengers: Doomsday trailer passes the “people just standing around” test, trying the upcoming Material 3 Expressive Claude app on my Android devices, and stocking up on discounted XTEINK e-readers for...</description>
+                <title>Grab an all-AMD RX 9070 XT gaming PC for $600 off</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/grab-an-all-amd-rx-9070-xt-gaming-pc-for-600-off-6164.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/grab-an-all-amd-rx-9070-xt-gaming-pc-for-600-off-6164.html</guid>
+                <description>Recent findings suggest that building a PC yourself out of carefully selected parts lets you unleash the power of customization. There are times, however, when one should exercise the power of savings, and buying a prebuilt machine is often the path to keeping hundreds of dollars...</description>
             </item>
             <item>
-                <title>The Blueprint: How Kult built a gaming companion that actually knows your game</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/the-blueprint-how-kult-built-a-gaming-companion-that-actually-kno-3898.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/the-blueprint-how-kult-built-a-gaming-companion-that-actually-kno-3898.html</guid>
-                <description>The front door to AI in the workplace. Welcome to The Blueprint, our ongoing series where we highlight how Google Cloud customers are tackling unique and common challenges across industries using the latest AI and cloud technologies. We hope to inspire others looking to innovate ...</description>
+                <title>Nab an Acer Predator Orion gaming PC loaded with an RTX 5070 Ti, an Intel Core Ultra 7, and 32 GB of RAM for $460 off</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/nab-an-acer-predator-orion-gaming-pc-loaded-with-an-rtx-5070-ti-a-6156.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/nab-an-acer-predator-orion-gaming-pc-loaded-with-an-rtx-5070-ti-a-6156.html</guid>
+                <description>According to recent reports, us enthusiasts often spend countless hours poring over parts lists to try and build a gaming PC, only to find out the final tally is dearer than we expected or hoped for. And yet there is salvation from the AI-induced component starvation, in the form...</description>
             </item>
             <item>
-                <title>Tech Report: Intel's flagship Core i9-14900K drops to all-time low price of $359.99</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-intels-flagship-core-i9-14900k-drops-to-all-time-low--3895.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-intels-flagship-core-i9-14900k-drops-to-all-time-low--3895.html</guid>
-                <description>In a recent development, intel's most powerful gaming CPU, the Core i9-14900K, is down to its lowest price ever of $359.99 on Amazon. That beats its previous all-time low by about $40, and it's nearly $100 off the "typical price" on Amazon, which is calculated using a 90-day roll...</description>
+                <title>Introducing NVIDIA Nemotron 3 Nano Omni: Long-Context Multimodal Intelligence for Documents, Audio and Video Agents</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/introducing-nvidia-nemotron-3-nano-omni-long-context-multimodal-i-5977.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/introducing-nvidia-nemotron-3-nano-omni-long-context-multimodal-i-5977.html</guid>
+                <description>Benchmark highlightsBuilding on Nemotron Nano V2 VL, Nemotron 3 Nano Omni delivers substantial visual gains and adds entirely new audio and video+audio capabilities - while also leading another open-weights omni model, Qwen3-Omni, in many domains. Efficiency highlightsCompared to...</description>
             </item>
             <item>
-                <title>HP Omen 35L gaming desktop with RTX 5080 and 64GB of RAM is $3,000 off</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/hp-omen-35l-gaming-desktop-with-rtx-5080-and-64gb-of-ram-is-3000--3885.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/hp-omen-35l-gaming-desktop-with-rtx-5080-and-64gb-of-ram-is-3000--3885.html</guid>
-                <description>Update: The original 285K HP 35L is out of stock; this 9900X3D version is the next best deal at HP right now. With a 9900X3D, this is a much more focused gaming CPU with the same monster 5080, 64GB of RAM, and TWO 2TB SSDs, for 4TB of total storage. The 5080 alone is worth over $...</description>
+                <title>Latest Update: Nvidia pressured to release Trump transcript before Congress grills Jensen Huang</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/latest-update-nvidia-pressured-to-release-trump-transcript-before-5957.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/latest-update-nvidia-pressured-to-release-trump-transcript-before-5957.html</guid>
+                <description>As Nvidia CEO Jensen Huang prepares to face Congress for the first time, his tech giant remains in damage-control mode. Nvidia must defend its decision to reinstate Huang while confronting evidence that some of its most advanced chips were illegally diverted to China on his watch...</description>
             </item>
             <item>
-                <title>Industry News: Top-spec Corsair RTX 5090 gaming desktop drops by $2,400 and includes free MSI monitor</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/industry-news-top-spec-corsair-rtx-5090-gaming-desktop-drops-by-2-3863.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/industry-news-top-spec-corsair-rtx-5090-gaming-desktop-drops-by-2-3863.html</guid>
-                <description>Industry observers note that although prebuilts were a bastion for sane RTX 5090 prices for a few months, that has quickly changed with top-spec systems easily pushing above $10,000. Such is the case for the Corsair Millennium with an RTX 5090 and Ryzen 9 9950X3D, which is sellin...</description>
+                <title>Latest Update: I love this gaming ‘laptop,’ and now that it’s $500 off for Cyber Monday, you can too</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/latest-update-i-love-this-gaming-laptop-and-now-that-its-500-off--5936.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/latest-update-i-love-this-gaming-laptop-and-now-that-its-500-off--5936.html</guid>
+                <description>The Asus ROG Flow Z13 gaming tablet hyribrid might be quirky, but it’s also awesome. The Asus ROG Flow Z13 gaming tablet hyribrid might be quirky, but it’s also awesome. Sources indicate that if you buy something from a link, The Verge may earn a commission. See our ethics statem...</description>
             </item>
             <item>
-                <title>Red Hat delivers Day 0 support for NVIDIA Vera Rubin platform</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/red-hat-delivers-day-0-support-for-nvidia-vera-rubin-platform-3861.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/red-hat-delivers-day-0-support-for-nvidia-vera-rubin-platform-3861.html</guid>
-                <description>Industry observers note that enterprise AI infrastructure innovation is happening at a rapid pace. When a newly introduced accelerated computing platform reaches general availability, teams often wait months for a supported operating system, hardware drivers, and OEM systems they...</description>
+                <title>Breaking: For their next significant CPU, Nuvacore's founders are putting the ISA on back burner</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-for-their-next-significant-cpu-nuvacores-founders-are-pu-5923.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-for-their-next-significant-cpu-nuvacores-founders-are-pu-5923.html</guid>
+                <description>Veterans of Apple, Nuvia, and Qualcomm are flipping the script on CPU development with a 'core-first' approach. In a recent development, in the world of CPUs, there are few subjects more hotly contested than ISAs: x86 vs. Arm vs. RISC-V vs. Power, you get the idea. But if you ask...</description>
             </item>
 </channel>
 </rss>
