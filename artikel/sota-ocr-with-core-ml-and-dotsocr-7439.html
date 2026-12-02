@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOTA OCR with Core ML and dots.ocr</title>
+    <meta name="description" content="Recent findings suggest that every year our hardware is a little more powerful, our models a little smarter for each parameter. In 2025, it is more feasibl">
+    <meta name="keywords" content="sota, core, dots">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/sota-ocr-with-core-ml-and-dotsocr-7439.html">
+    <meta property="og:title" content="SOTA OCR with Core ML and dots.ocr">
+    <meta property="og:description" content="Recent findings suggest that every year our hardware is a little more powerful, our models a little smarter for each parameter. In 2025, it is more feasibl">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/dots-ocr-ne/dots_header.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/sota-ocr-with-core-ml-and-dotsocr-7439.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "SOTA OCR with Core ML and dots.ocr", "image": ["https://huggingface.co/blog/assets/dots-ocr-ne/dots_header.png"], "datePublished": "2025-10-02T00:00:00", "dateModified": "2026-12-02T10:21:32.789722", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/sota-ocr-with-core-ml-and-dotsocr-7439.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua78/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "SOTA OCR with Core ML and dots.ocr", "item": "https://railfansday.github.io/artikelsemua78/artikel/sota-ocr-with-core-ml-and-dotsocr-7439.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding SOTA OCR with Core ML and dots.ocr?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that every year our hardware is a little more powerful, our models a little smarter for each parameter. In 2025, it is more feasible than ever to run truly competitive models on-device. dots.ocr, a 3B parameter OCR model from RedNote, surpasses Gemini 2.5 Pro in OmniDocBench,"}}, {"@type": "Question", "name": "What are the key details about SOTA OCR with Core ML and dots.ocr?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the Neural Engine, Apple's custom AI accelerator that has shipped with every Apple device since 2017. This accelerator is designed for high performance whilst sipping battery power. Some of our testing has found the Neural Engine to be 12x more power efficient than CPU, and 4x more power effic"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2025-10-02T00:00:00">
+    <meta property="article:modified_time" content="2026-12-02T10:21:32.789722">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>SOTA OCR with Core ML and dots.ocr</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 02 Oct 2025 &bull; ⏱️ 8 min read (1585 words, 📚 Deep Dive, 🟢 Easy)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that every year our hardware is a little more powerful, our models a little smarter for each parameter.</li><li style='margin-bottom:6px;'>Enter the Neural Engine, Apple's custom AI accelerator that has shipped with every Apple device since 2017.</li><li style='margin-bottom:6px;'>In a recent development, whilst this all sounds very appealing, unfortunately the Neural Engine is only accessible through Core ML, Apple's closed source ML framework.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-7439"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-7439"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-7439"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="SOTA OCR with Core ML and dots.ocr" loading="lazy" src="https://huggingface.co/blog/assets/dots-ocr-ne/dots_header.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-7439">Recent findings suggest that every year our hardware is a little more powerful, our models a little smarter for each parameter. In 2025, it is more feasible than ever to run truly competitive models on-device. dots.ocr, a 3B parameter OCR model from RedNote, surpasses Gemini 2.5 Pro in OmniDocBench, making OCR a truly no compromises on-device use case. Running models on-device is certainly appealing to developers: no smuggling API keys, zero cost, and no network required. However, if we want these models to run on-device, we need to be mindful of the limited compute and power budgets.</p>
+<p>Enter the Neural Engine, Apple's custom AI accelerator that has shipped with every Apple device since 2017. This accelerator is designed for high performance whilst sipping battery power. Some of our testing has found the Neural Engine to be 12x more power efficient than CPU, and 4x more power efficient than GPU.</p>
+<p>In a recent development, whilst this all sounds very appealing, unfortunately the Neural Engine is only accessible through Core ML, Apple's closed source ML framework. Furthermore, even just converting a model from PyTorch to Core ML can present some challenges, and without a preconverted model or some knowledge of the sharp edges it can be arduous for developers. Luckily, Apple also offers MLX, a more modern and flexible ML framework that targets the GPU (not the Neural Engine), and can be used in conjunction with Core ML.</p>
+<p>According to recent reports, in this three part series, we will provide a reasoning trace of how we converted dots.ocr to run on-device, using a
+combination of CoreML and MLX. This process should be applicable to many other models, and we hope that this will help
+highlight the ideas and tools needed for developers looking to run their own models on-device.</p>
+<p>To follow along, clone the repo. You'll need uv and hf installed to run
+the setup command:.</p>
+<p>If you just want to skip ahead and use the converted model, you can download it here.</p>
+<p>Converting from PyTorch to CoreML is a two step process:.</p>
+<p>Whilst we do have a few knobs we can tweak for step 2, most of our control is in step 1, the graph we feed to coremltools.</p>
+<p>Recent findings suggest that following the programmers litany of make it work, make it right, make it fast, we will first focus on getting the
+conversion working on GPU, in FLOAT32, and with static shapes. Once we have this working, we can dial down the precision and try and
+move to the Neural Engine.</p>
+<p>According to recent reports, dots.OCR consists of two key components: A 1.2B parameter vision encoder trained from scratch, based on the NaViT
+architecture, and a Qwen2.5-1.5B backbone. We will be using CoreML to run the vision encoder, and MLX to run the LM backbone.</p>
+<p>According to recent reports, in order to convert a model, it's best to understand the structure and function before getting started. Looking at the
+original vision modelling file
+here,
+we can see that the vision encoder is similar to the QwenVL family. Like many vision encoders, the vision encoder for dots works on a patch basis, in this case 14x14 patches. The dots vision encoder is capable of processing videos and batches of images. This gives us an opportunity to simplify by only processing a single image at a time. This approach is frequent in on-device apps, where we convert a model that provides the essential functions and iterate if we want to process multiple images.</p>
+<p>Recent findings suggest that when kicking off the conversion process, it's best to start with a minimal viable model. This means removing any bells
+and whistles that are not strictly necessary for the model to function. In our case, dots has many different attention implementations available for both the vision encoder and the LM backbone. CoreML has lots of infrastructure oriented around the scaled_dot_product_attention operator, which they introduced in iOS 18. We can simplify the model by removing all of the other attention implementations and just focusing on simple sdpa (not the memory efficient variant) for now, commit here.</p>
+<p>Once we've done this, we see a scary warning message when we load the model:.</p>
+<p>The model doesn't require Sliding Window Attention to function, so we can happily move on.</p>
+<p>It has been revealed that using torch.jit.trace is still the most mature method for converting models to CoreML. We usually encapsulate this in
+a simple harness that allows you to modify the compute units used and the precision selected.</p>
+<p>You can check out the initial harness here. If we run
+the following on the original code implementation:.</p>
+<p>We should bump into the first (of many) challenges.</p>
+<p>It is rare that a model will convert first time. Often, you will need to progressively make changes further and further
+down the execution graph until you reach the final node.</p>
+<p>Our first concern is the following error:.</p>
+<p>Recent findings suggest that luckily this error gives us quite a bit of information. We can look at the VisionRotaryEmbedding layer and see the following
+code:.</p>
+<p>Sources indicate that although torch.arange has a dtype argument, coremltools ignores this for arange and always outputs int32. We can simply add a cast after the arange to fix this matter, commit here.</p>
+<p id="sec-mid-7439">After fixing this, running the conversion again leads us to our next problem at repeat_interleave:.</p>
+<p>Whilst this error is less informative, we only have a single call to repeat_interleave in our vision encoder:.</p>
+<p>cu_seqlens is used for masking variable length sequences in flash_attention_2. It's derived from the grid_thw
+tensor, which represents time, height and width. Since we are only processing a single image, we can simply remove
+this call, commit here.</p>
+<p>Industry observers note that onto the next! This time, we get a more cryptic error:.</p>
+<p>In a recent development, this is again due to the masking logic to handle variable length sequences. Since we are only processing a single image (not
+a video or batch of images), we don't really need attention masking at all! Therefore, we can just use a mask of all True. To prepare ourselves for the Neural Engine conversion, we also
+switch from using a boolean mask to a float mask of all zeros, as the Neural Engine does not support bool tensors commit here.</p>
+<p>Industry observers note that with all of this done, the model should now successfully convert to CoreML! However, when we run the model, we get the
+following error:.</p>
+<p>This reshape could be in multiple places! Luckily, we can use a previous warning message to help us track down the concern:.</p>
+<p>Recent findings suggest that most ML compilers do not like dynamic control flow. Luckily for us, as we are only processing a single image, we can
+simply remove the loop and process the single h, w pair, commit here.</p>
+<p>Sources indicate that and there we have it! If we run the conversion again, we should see that the model successfully converts and matches the
+original PyTorch precision:.</p>
+<p>Now that we've got the model working, let's evaluate the size and performance. The good news is the model is working, the bad news is that it's over 5GB! This is completely untenable for on device deployment! To benchmark the computation time, we can use the built in XCode tooling by calling:.</p>
+<p>which will launch the XCode inspector for the model. After clicking + Performance Report and launching a report on all compute devices, you should see something like the following:.</p>
+<p>Recent findings suggest that over a second for a single forward pass of the vision encoder! We have lots of more work.</p>
+<p>In the second part of this series, we will work on the integration between CoreML and MLX, to run the full model on-device. In the third part, we will dive deep into the optimizations required to get this model running on the
+Neural Engine, including quantization and dynamic shapes.</p>
+<p>Recent findings suggest that thanks for the flag! Try now! (repo was private).</p>
+<p>Just came across this, we also tried to do a write up on converting silero-vad to Core ML but you guys did a much better job explaining it!</p>
+<p>https://inference.plus/p/teaching-ai-to-optimize-ai-models.</p>
+<p>For guys can't wait for it any more, please have a try of my Dots.OCR.Runner https://apps.apple.com/us/app/dots-ocr-runner/id6753667495.</p>
+<p>It's implemented based on llama.cpp. With my experience of this implementation, I think the most challenging part is the vision encoder that has 42 layers, which consumes quite amount of memory. With ggml framework, we can manually control the inference flow to limit memory peek.</p>
+<p>In a recent development, this article is very helpful to me. Looking forward to the upcomming parts!</p>
+<p>I’ve been using this, and it’s excellent. I was able to perform a rough comparison between Dots.OCR.Runner and other VLMs such as Magistral-Small-2509 and qwen3-vl-30b, using their top quantized versions that can run on an M3 Pro (36 GB memory). In my manual evaluation, Dots.OCR.Runner significantly outperformed the others on my test set.Could you please make it cURL-accessible, similar to how LM Studio does it, so that I can directly use it in my Python scripts?</p>
+<p>it's intersting , I want to see how you will reduce it's size after the 3rd articlefor now 5 gb is to much for on devicei'm looking for the next articlesthank you for the these information and the model.</p>
+<p id="sec-end-7439">Industry observers note that hi FL33TW00D-HF, great article although my knowledge about AI and programming is not there yet. It's been a year since you published it… any news about the second part?</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="ettin-suite-sota-paired-encoders-and-decoders-7623.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Ettin Suite: SoTA Paired Encoders and Decoders</a></li><li><a href="supercharge-your-ocr-pipelines-with-open-models-6257.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Supercharge your OCR Pipelines with Open Models</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/dots-ocr-ne" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-take-care-redacting-webp-images-7440.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #7440. Breaking: Take care redacting WebP images</a></div>
+        <div><a href="archera-brings-insurance-backed-cloud-commitments-to-ai-startups-7438.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #7438. Archera brings insurance-backed cloud commitments to AI &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="intel-teases-next-gen-nova-lake-cpus-as-intel-core-ultra-series-4-7673.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7673. Intel teases next-gen Nova Lake CPUs as Intel Core Ultra Series 4
+        </a>
+        
+        <a href="ettin-suite-sota-paired-encoders-and-decoders-7623.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7623. Ettin Suite: SoTA Paired Encoders and Decoders
+        </a>
+        
+        <a href="accelerating-qwen3-8b-agent-on-intel-core-ultra-with-depth-pruned-7449.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7449. Accelerating Qwen3-8B Agent on Intel® Core™ Ultra with Depth-Pruned Draft Models
+        </a>
+        
+        <a href="what-is-the-purpose-of-the-three-dots-on-the-back-of-your-ipad-7405.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7405. What is the purpose of the three dots on the back of your iPad?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="rakuten-explores-us-ipo-for-its-growing-credit-card-business-7792.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7792. Rakuten Explores U.S. IPO for Its Growing Credit Card Business</a></li><li style="margin-bottom:5px;"><a href="openai-o1-mini-7791.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7791. OpenAI o1-mini</a></li><li style="margin-bottom:5px;"><a href="tech-report-introducing-gpt-5-7790.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7790. Tech Report: Introducing GPT-5</a></li><li style="margin-bottom:5px;"><a href="tech-report-introducing-gpt-5-for-developers-7789.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7789. Tech Report: Introducing GPT-5 for developers</a></li><li style="margin-bottom:5px;"><a href="latest-update-le-creusets-holiday-collection-is-the-festive-sale--7788.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7788. Latest Update: Le Creuset&#x27;s Holiday collection is the festive sale I&#x27;ve been waiting for — here&#x27;s the 5 items already in my basket</a></li><li style="margin-bottom:5px;"><a href="15-must-watch-shows-and-movies-to-watch-in-december-2026-on-netfl-7787.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7787. 15 must-watch shows and movies to watch in December 2026 on Netflix, Prime Video, Hulu and more — featuring Harry Potter, Brad Pitt, Cameron Diaz and more</a></li><li style="margin-bottom:5px;"><a href="apple-debuts-new-red-products-for-the-first-time-in-3-years-inclu-7786.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7786. Apple debuts new (RED) products for the first time in 3 years, including AirPods Max 2, HomePod mini 2 and Apple Watch Series 12</a></li><li style="margin-bottom:5px;"><a href="netflix-top-10-shows-heres-the-3-you-need-to-binge-watch-this-wee-7785.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7785. Netflix top 10 shows — here’s the 3 you need to binge-watch this week (December 1-7)</a></li><li style="margin-bottom:5px;"><a href="cyber-monday-action-camera-deals-you-can-still-get-with-225-off-g-7784.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7784. Cyber Monday action camera deals you can still get with $225 off GoPro plus huge savings on DJI and Insta360</a></li><li style="margin-bottom:5px;"><a href="breaking-apple-is-reportedly-scrapping-the-free-crackgate-iphone--7783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7783. Breaking: Apple is reportedly scrapping the free Crackgate iPhone Duo replacements, and will fix the screen and hinge instead</a></li><li style="margin-bottom:5px;"><a href="how-to-watch-fbi-true-season-9-online-stream-the-suspenseful-docu-7782.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7782. How to watch &#x27;FBI True&#x27; season 9 online — stream the suspenseful docuseries from anywhere</a></li><li style="margin-bottom:5px;"><a href="breaking-the-best-cyber-monday-streaming-deals-live-from-099-last-7781.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7781. Breaking: The best Cyber Monday streaming deals LIVE from $0.99 — Last chance discounts you can still grab on Starz, Frndly TV and more</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>

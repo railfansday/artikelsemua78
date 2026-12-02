@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consilium: When Multiple LLMs Collaborate</title>
+    <meta name="description" content="Picture this: four AI experts sitting around a poker table, debating your toughest decisions in real-time. That's exactly what Consilium, the multi-LLM pla">
+    <meta name="keywords" content="consilium, multiple, llms, collaborate">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/consilium-when-multiple-llms-collaborate-7611.html">
+    <meta property="og:title" content="Consilium: When Multiple LLMs Collaborate">
+    <meta property="og:description" content="Picture this: four AI experts sitting around a poker table, debating your toughest decisions in real-time. That's exactly what Consilium, the multi-LLM pla">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/consilium-multi-llm/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/consilium-when-multiple-llms-collaborate-7611.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Consilium: When Multiple LLMs Collaborate", "image": ["https://huggingface.co/blog/assets/consilium-multi-llm/thumbnail.png"], "datePublished": "2025-07-17T00:00:00", "dateModified": "2026-12-02T10:21:52.062084", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/consilium-when-multiple-llms-collaborate-7611.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua78/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Consilium: When Multiple LLMs Collaborate", "item": "https://railfansday.github.io/artikelsemua78/artikel/consilium-when-multiple-llms-collaborate-7611.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Consilium: When Multiple LLMs Collaborate?", "acceptedAnswer": {"@type": "Answer", "text": "Picture this: four AI experts sitting around a poker table, debating your toughest decisions in real-time. That's exactly what Consilium, the multi-LLM platform I built during the Gradio Agents & MCP Hackathon, does. It lets AI models discuss complex questions and reach consensus through structured "}}, {"@type": "Question", "name": "What are the key details about Consilium: When Multiple LLMs Collaborate?", "acceptedAnswer": {"@type": "Answer", "text": "The platform works both as a visual Gradio interface and as an MCP (Model Context Protocol) server that integrates directly with applications like Cline (Claude Desktop had issues as the timeout could not be adjusted). The core idea was always about LLMs reaching consensus through discussion; that's"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2025-07-17T00:00:00">
+    <meta property="article:modified_time" content="2026-12-02T10:21:52.062084">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Consilium: When Multiple LLMs Collaborate</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 17 Jul 2025 &bull; ⏱️ 6 min read (1213 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Picture this: four AI experts sitting around a poker table, debating your toughest decisions in real-time.</li><li style='margin-bottom:6px;'>The platform works both as a visual Gradio interface and as an MCP (Model Context Protocol) server that integrates directly with applications like Cline (Claude Desktop had issues as the timeout could not be adjusted).</li><li style='margin-bottom:6px;'>This wasn't my original hackathon idea.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-7611"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-7611"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-7611"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Consilium: When Multiple LLMs Collaborate" loading="lazy" src="https://huggingface.co/blog/assets/consilium-multi-llm/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-7611">Picture this: four AI experts sitting around a poker table, debating your toughest decisions in real-time. That's exactly what Consilium, the multi-LLM platform I built during the Gradio Agents &amp; MCP Hackathon, does. It lets AI models discuss complex questions and reach consensus through structured debate.</p>
+<p>The platform works both as a visual Gradio interface and as an MCP (Model Context Protocol) server that integrates directly with applications like Cline (Claude Desktop had issues as the timeout could not be adjusted). The core idea was always about LLMs reaching consensus through discussion; that's where the name Consilium came from. Later, other decision modes like majority voting and ranked choice were added to make the collaboration more sophisticated.</p>
+<p>This wasn't my original hackathon idea. I initially wanted to build a simple MCP server to talk to my projects in RevenueCat. But I reconsidered when I realized a multi-LLM platform where these models discuss questions and return well-reasoned answers would be far more compelling.</p>
+<p>The timing turned out to be perfect. Shortly after the hackathon, Microsoft published their AI Diagnostic Orchestrator (MAI-DxO), which is essentially an AI doctor panel with different roles like "Dr. Challenger Agent" that iteratively diagnose patients. In their setup with OpenAI o3, they correctly solved 85.5% of medical diagnosis benchmark cases, while practicing physicians achieved only 20% accuracy. This validates exactly what Consilium demonstrates: multiple AI perspectives collaborating can dramatically outperform individual analysis.</p>
+<p>After settling on the concept, I needed something that worked as both an MCP server and an engaging Hugging Face space demo. Initially I considered using the standard Gradio Chat component, but I wanted my submission to stand out. The idea was to seat LLMs around a table in a boardroom with speech bubbles, which should capture the collaborative discussion while also making it visually engaging. As I did not manage to style a standard table nicely so it was actually recognized as a table, I went for a poker-style roundtable. This approach also let me submit to two hackathon tracks by building a custom Gradio component and MCP server.</p>
+<p>Industry observers note that the custom Gradio component became the heart of the submission; the poker-style roundtable where participants sit and display speech bubbles showing their responses, thinking status, and research activities immediately caught the eye of anyone visiting the space. The component development was remarkably smooth thanks to Gradio's excellent developer experience, though I did encounter one documentation gap around PyPI publishing that led to my first contribution to the Gradio project.</p>
+<p>The visual design proved robust throughout the hackathon; after the initial implementation, only features like user-defined avatars and center table text were added, while the core interaction model remained unchanged.</p>
+<p>If you are interested in creating your own custom Gradio component you should take a look at Custom Components in 5 minutes and yes the title does not lie; it literally only takes 5 minutes for the basic setup.</p>
+<p>In a recent development, the visual roundtable maintains state through a session-based dictionary system where each user gets isolated state storage via user_sessions[session_id]. The core state object tracks participants, messages, currentSpeaker, thinking, and showBubbles arrays that are updated through update_visual_state() callbacks. When models are thinking, speaking, or research is being executed, the engine pushes incremental state updates to the frontend by appending to the messages array and toggling speaker/thinking states, creating the real-time visual flow without complex state machines - just direct JSON state mutations synchronized between backend processing and frontend rendering.</p>
+<p>In a recent development, while implementing, I realized there was no real discussion happening between the LLMs because they lacked clear roles. They received the full context of ongoing discussions but didn't know how to engage meaningfully. I introduced distinct roles to create productive debate dynamics, which, after a few tweaks, ended up being like this:.</p>
+<p>This solved the discussion problem but raised a newly introduced question: how to determine consensus or identify the strongest argument? I implemented a lead analyst system where users select one LLM to synthesize the final result and evaluate whether consensus was reached.</p>
+<p>I also wanted customers to control communication structure. Beyond the default full-context sharing, I added two alternative modes:.</p>
+<p>In a recent development, finally, discussions need endpoints. I implemented configurable rounds (1-5), with testing showing that more rounds increase the likelihood of reaching consensus (though at higher computational cost).</p>
+<p id="sec-mid-7611">The current model selection includes Mistral Large, DeepSeek-R1, Meta-Llama-3.3-70B, and QwQ-32B. While notable models like Claude Sonnet and OpenAI's o3 are absent, this reflected hackathon credit availability and sponsor award considerations rather than technical limitations.</p>
+<p>For models supporting function calling, I integrated a dedicated research agent that appears as another roundtable participant. Rather than giving models direct web access, this agent approach provides visual clarity about external resource availability and ensures consistent access across all function-calling models.</p>
+<p>Recent findings suggest that the research agent accesses five sources: Web Search, Wikipedia, arXiv, GitHub, and SEC EDGAR. I built these tools on an extensible base class architecture for future expansion while focusing on freely embeddable resources.</p>
+<p>Since research operations can be time-intensive, the speech bubbles display progress indicators and time estimates to maintain user engagement during longer research tasks.</p>
+<p>According to recent reports, after the hackathon, Deborah Dahl introduced me to the Open Floor Protocol, which aligns perfectly with the roundtable approach. This protocol provides standardized JSON message formatting for cross-platform agent communication. Its key differentiator from other agent-to-agent protocols is that all agents maintain constant conversation awareness exactly like sitting at the same table. Another feature I have not seen with other protocols is that the floor manager can dynamically invite and remove agents from the floor and agents.</p>
+<p>The protocol's interaction patterns map directly to Consilium's architecture:.</p>
+<p>I'm at the moment integrating Open Floor Protocol support to allow customers to add any OFP-compliant agents to their roundtable discussions. You can follow this development at: https://huggingface.co/spaces/azettl/consilium_ofp.</p>
+<p>In a recent development, the hackathon introduced me to multi-agent debate research I hadn't previously encountered, including foundational studies like Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate. The community experience was remarkable; all participants actively supported each other through Discord feedback and collaboration. Seeing my roundtable component integrated into another hackathon project was one of my highlights working on Consilium.</p>
+<p>I will continue to work on Consilium and with expanded model selection, Open Floor Protocol integration, and configurable agent roles, the platform could support virtually any multi-agent debate scenario imaginable.</p>
+<p>It has been revealed that building Consilium reinforced my conviction that AI's future lies not just in more powerful individual models but in systems enabling effective AI collaboration. As specialized smaller language models become more efficient and resource-friendly, I believe roundtables of task-specific SLMs with dedicated research agents may provide compelling alternatives to general-purpose large language models for many use cases.</p>
+<p>really great work and write here !</p>
+<p>I've been looking for this concept for a while, it's a great article! 🤩.</p>
+<p>В корзине сидели n породистых и несколько беспородных мышей. Сообщение о том, что кошка съела беспородную мышь, несёт x бит информации. Сколько было беспородных мышей?</p>
+<p id="sec-end-7611">According to recent reports, В корзине сидели n породистых и несколько беспородных мышей. Сообщение о том, что кошка съела беспородную мышь, несёт x бит информации. Сколько было беспородных мышей?</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="how-originators-can-turn-one-investor-deal-into-multiple-closings-6439.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How originators can turn one investor deal into multiple closings</a></li><li><a href="latest-update-the-landlords-roadmap-to-successfully-scaling-from--6336.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: The Landlord’s Roadmap to Successfully Scaling From One Rental to Multiple (Without Hiring)</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/consilium-multi-llm" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="pokmon-is-giving-away-a-free-2026-snom-holiday-ornament-how-to-cl-7612.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #7612. Pokémon is giving away a free 2026 Snom holiday ornamen</a></div>
+        <div><a href="tech-report-apple-one-keeps-getting-better-heres-whats-latest-and-7610.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #7610. Tech Report: Apple One keeps getting better, here’s wha &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="upskill-your-llms-with-gradio-mcp-servers-7655.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7655. Upskill your LLMs With Gradio MCP Servers
+        </a>
+        
+        <a href="breaking-accelerate-a-world-of-llms-on-hugging-face-with-nvidia-n-7605.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7605. Breaking: Accelerate a World of LLMs on Hugging Face with NVIDIA NIM
+        </a>
+        
+        <a href="latest-update-3lm-a-benchmark-for-arabic-llms-in-stem-and-code-7587.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7587. Latest Update: 📚 3LM: A Benchmark for Arabic LLMs in STEM and Code
+        </a>
+        
+        <a href="filbench-can-llms-understand-and-generate-filipino-7570.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7570. 🇵🇭 FilBench - Can LLMs Understand and Generate Filipino?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="rakuten-explores-us-ipo-for-its-growing-credit-card-business-7792.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7792. Rakuten Explores U.S. IPO for Its Growing Credit Card Business</a></li><li style="margin-bottom:5px;"><a href="openai-o1-mini-7791.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7791. OpenAI o1-mini</a></li><li style="margin-bottom:5px;"><a href="tech-report-introducing-gpt-5-7790.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7790. Tech Report: Introducing GPT-5</a></li><li style="margin-bottom:5px;"><a href="tech-report-introducing-gpt-5-for-developers-7789.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7789. Tech Report: Introducing GPT-5 for developers</a></li><li style="margin-bottom:5px;"><a href="latest-update-le-creusets-holiday-collection-is-the-festive-sale--7788.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7788. Latest Update: Le Creuset&#x27;s Holiday collection is the festive sale I&#x27;ve been waiting for — here&#x27;s the 5 items already in my basket</a></li><li style="margin-bottom:5px;"><a href="15-must-watch-shows-and-movies-to-watch-in-december-2026-on-netfl-7787.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7787. 15 must-watch shows and movies to watch in December 2026 on Netflix, Prime Video, Hulu and more — featuring Harry Potter, Brad Pitt, Cameron Diaz and more</a></li><li style="margin-bottom:5px;"><a href="apple-debuts-new-red-products-for-the-first-time-in-3-years-inclu-7786.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7786. Apple debuts new (RED) products for the first time in 3 years, including AirPods Max 2, HomePod mini 2 and Apple Watch Series 12</a></li><li style="margin-bottom:5px;"><a href="netflix-top-10-shows-heres-the-3-you-need-to-binge-watch-this-wee-7785.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7785. Netflix top 10 shows — here’s the 3 you need to binge-watch this week (December 1-7)</a></li><li style="margin-bottom:5px;"><a href="cyber-monday-action-camera-deals-you-can-still-get-with-225-off-g-7784.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7784. Cyber Monday action camera deals you can still get with $225 off GoPro plus huge savings on DJI and Insta360</a></li><li style="margin-bottom:5px;"><a href="breaking-apple-is-reportedly-scrapping-the-free-crackgate-iphone--7783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7783. Breaking: Apple is reportedly scrapping the free Crackgate iPhone Duo replacements, and will fix the screen and hinge instead</a></li><li style="margin-bottom:5px;"><a href="how-to-watch-fbi-true-season-9-online-stream-the-suspenseful-docu-7782.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7782. How to watch &#x27;FBI True&#x27; season 9 online — stream the suspenseful docuseries from anywhere</a></li><li style="margin-bottom:5px;"><a href="breaking-the-best-cyber-monday-streaming-deals-live-from-099-last-7781.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7781. Breaking: The best Cyber Monday streaming deals LIVE from $0.99 — Last chance discounts you can still grab on Starz, Frndly TV and more</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>

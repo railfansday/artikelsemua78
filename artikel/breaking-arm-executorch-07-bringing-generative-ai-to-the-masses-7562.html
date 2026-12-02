@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Arm & ExecuTorch 0.7: Bringing Generative AI to the masses</title>
+    <meta name="description" content="With Arm’s recent SME2 announcement, the role of Arm KleidiAI is increasingly clear as Arm’s AI accelerator layer powering the next wave of AI. By embeddin">
+    <meta name="keywords" content="executorch, bringing, generative, masses">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/breaking-arm-executorch-07-bringing-generative-ai-to-the-masses-7562.html">
+    <meta property="og:title" content="Breaking: Arm & ExecuTorch 0.7: Bringing Generative AI to the masses">
+    <meta property="og:description" content="With Arm’s recent SME2 announcement, the role of Arm KleidiAI is increasingly clear as Arm’s AI accelerator layer powering the next wave of AI. By embeddin">
+    <meta property="og:image" content="https://cdn-thumbnails.huggingface.co/social-thumbnails/blog/Arm/executorch-0-dot-7.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/breaking-arm-executorch-07-bringing-generative-ai-to-the-masses-7562.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Arm & ExecuTorch 0.7: Bringing Generative AI to the masses", "image": ["https://cdn-thumbnails.huggingface.co/social-thumbnails/blog/Arm/executorch-0-dot-7.png"], "datePublished": "2025-08-13T14:55:10", "dateModified": "2026-12-02T10:21:45.042123", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/breaking-arm-executorch-07-bringing-generative-ai-to-the-masses-7562.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua78/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Arm & ExecuTorch 0.7: Bringing Generative AI to the masses", "item": "https://railfansday.github.io/artikelsemua78/artikel/breaking-arm-executorch-07-bringing-generative-ai-to-the-masses-7562.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Arm & ExecuTorch 0.7: Bringing Generative AI to the masses?", "acceptedAnswer": {"@type": "Answer", "text": "With Arm’s recent SME2 announcement, the role of Arm KleidiAI is increasingly clear as Arm’s AI accelerator layer powering the next wave of AI. By embedding into widely-used Edge AI frameworks like XNNPack, MediaPipe, MNN, ONNX Runtime, and even llama.cpp, KleidiAI has delivered substantial performa"}}, {"@type": "Question", "name": "What are the key details about Breaking: Arm & ExecuTorch 0.7: Bringing Generative AI to the masses?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that android and cross-platform developers—whether first- or third-party—gain instant access to KleidiAI AI performance optimizations via ExecuTorch and XNNPack. The result? Faster model startups, lower latency, leaner memory footprints—and no integration hurdles. What previo"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2025-08-13T14:55:10">
+    <meta property="article:modified_time" content="2026-12-02T10:21:45.042123">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Arm & ExecuTorch 0.7: Bringing Generative AI to the masses</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 13 Aug 2025 &bull; ⏱️ 4 min read (897 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>With Arm’s recent SME2 announcement, the role of Arm KleidiAI is increasingly clear as Arm’s AI accelerator layer powering the next wave of AI.</li><li style='margin-bottom:6px;'>Recent findings suggest that android and cross-platform developers—whether first- or third-party—gain instant access to KleidiAI AI performance optimizations via ExecuTorch and XNNPack.</li><li style='margin-bottom:6px;'>When we consider running Generative AI (GenAI) on mobile devices, it is easy to envision the latest flagship smartphones equipped with powerful CPUs, GPUs, and NPUs.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-7562"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-7562"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-7562"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Arm &amp; ExecuTorch 0.7: Bringing Generative AI to the masses" loading="lazy" src="https://cdn-thumbnails.huggingface.co/social-thumbnails/blog/Arm/executorch-0-dot-7.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-7562">With Arm’s recent SME2 announcement, the role of Arm KleidiAI is increasingly clear as Arm’s AI accelerator layer powering the next wave of AI. By embedding into widely-used Edge AI frameworks like XNNPack, MediaPipe, MNN, ONNX Runtime, and even llama.cpp, KleidiAI has delivered substantial performance improvements with no code changes required by developers. That foundation leads directly to the upcoming ExecuTorch 0.7 beta, where KleidiAI will be enabled by default—bringing automatic acceleration to devices built on the latest Arm CPU architecture, as well as a vast base of existing phones built on earlier generations.</p>
+<p>Recent findings suggest that android and cross-platform developers—whether first- or third-party—gain instant access to KleidiAI AI performance optimizations via ExecuTorch and XNNPack. The result? Faster model startups, lower latency, leaner memory footprints—and no integration hurdles. What previously required custom tuning is now turn-key performance, ready out of the box. This efficiency unlocks new possibilities—not just for the latest high-end devices, but for a much broader range of hardware.</p>
+<p>When we consider running Generative AI (GenAI) on mobile devices, it is easy to envision the latest flagship smartphones equipped with powerful CPUs, GPUs, and NPUs. But what if we told you that GenAI experiences—like running large language models (LLMs)—can also be brought to devices that are 3, 4, or even 5 years old? Or even to the Raspberry Pi 5?</p>
+<p>According to recent reports, well, this is no longer just a vision, but a practical reality. Thanks to the Arm SDOT CPU feature, which has been available in Arm CPUs since 2015.</p>
+<p>Sources indicate that the SDOT (Signed Dot Product) instruction, introduced in the Armv8.2 architecture and later CPUs, enables efficient dot product operations on vectors of 8-bit signed integers. The following image illustrates the behavior of one such SDOT instruction available on Arm CPUs:.</p>
+<p>As shown above, the instruction produces four 32-bit integer outputs, each resulting from the dot product of corresponding groups of four int8 elements from the left-hand side (LHS) and right-hand side (RHS) vector registers.</p>
+<p>It has been revealed that this instruction can be utilized to accelerate matrix multiplication routines—the core computational workload behind every LLM—when using Int8 or lower-bit precision formats, such as Int4. These operations typically involve numerous dot products between individual rows of the left-hand side matrix and corresponding columns of the right-hand side matrix.</p>
+<p>The SDOT instruction is already widely supported across a diverse range of devices, opening the door for GenAI use cases to reach a significantly larger smartphone audience. As of today, Arm CPUs in approximately 3 billion Arm-based devices include this capability—enabling powerful on-device GenAI experiences for the majority of consumers. In fact, 72% of all devices now support this instruction.</p>
+<p>Thanks to ExecuTorch, we are now enabling models like Llama 3.2 to run efficiently on the majority of Android devices as well as edge devices like the Raspberry Pi 5.</p>
+<p>According to recent reports, for the quantized Llama 3.2 1B announcement last year, the ExecuTorch and KleidiAI teams collaborated to deliver optimizations for the Int4 matrix-multiplication on Arm CPUs leveraging the I8MM feature, available from the Armv8.6 architecture onwards. As highlighted in a previous blog post, ExecuTorch with KleidiAI achieves over 20% higher prefill performance on the Galaxy S24+ compared to non-KleidiAI kernels.</p>
+<p id="sec-mid-7562">This translates to more than 350 tokens per second during the prefill phase and over 40 tokens per second during the decode phase. This level of performance is sufficient to enable on-device tasks, such as summarizing unread messages, with a smooth user experience using only Arm CPUs. For context, summarizing around 50 unread messages typically involves processing approximately 600 tokens.</p>
+<p>This year, the ExecuTorch and KleidiAI teams have focused on optimizing Int4 matrix multiplication performance by leveraging the SDOT instruction, aiming to broaden adoption.</p>
+<p>Check out the XNNPack PR on GitHub.</p>
+<p>While LLM performance on Arm CPUs with only the SDOT extension may not match the latest flagship smartphones, it still enables impressive capabilities for on-device generative AI. In fact, in many scenarios, the decode phase is faster than the average human reading speed—highlighting that even older Arm CPUs can support practical and meaningful GenAI use cases.</p>
+<p>Recent findings suggest that for example, when combined with speech-to-text and text-to-speech models, a local LLM of this kind enables the creation of a fully private smart assistant that operates entirely offline, eliminating concerns about data privacy while still offering rich voice-based interactions. Such a device could seamlessly interact with your connected devices, ensuring users have peace of mind with their data.</p>
+<p>Another compelling use case for running Llama 3.2 1B is context-aware text completion in local text editors. As you type, the model provides intelligent, real-time suggestions to streamline writing or coding workflows—all without requiring an internet connection.</p>
+<p>These are just a few examples, and they only scratch the surface of what is possible with on-device GenAI.</p>
+<p>With the combined power of SDOT, KleidiAI, and ExecuTorch, we are pushing the boundaries of what is possible. Bringing Generative AI beyond high-end flagship devices and making it accessible on billions of Arm-based devices already in use.</p>
+<p>In a recent development, now it is your turn—we are excited to see what you will create. To help you get started, check out Arm’s learning path, designed to guide you through developing your own applications with LLMs using ExecuTorch and KleidiAI.</p>
+<p id="sec-end-7562">Build an Android chat app with Llama, KleidiAI, ExecuTorch, and XNNPACK.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="nvidia-cosmos-h-dreams-bringing-real-time-generative-simulation-t-3395.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">NVIDIA Cosmos-H-Dreams: Bringing Real-Time Generative Simulation to Surgical Robotics</a></li><li><a href="lerobotdatasetv30-bringing-large-scale-datasets-to-lerobot-7496.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">`LeRobotDataset:v3.0`: Bringing large-scale datasets to `lerobot`</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/Arm/executorch-0-dot-7" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="whos-really-giving-your-ai-agent-orders-7563.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #7563. Whos really giving your AI agent orders?</a></div>
+        <div><a href="tech-report-skip-the-coffee-shop-with-up-to-20-off-these-ninja-lu-7561.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #7561. Tech Report: Skip the coffee shop with up to 20% off th &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="nvidia-cosmos-h-dreams-bringing-real-time-generative-simulation-t-3395.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3395. NVIDIA Cosmos-H-Dreams: Bringing Real-Time Generative Simulation to Surgical Robotics
+        </a>
+        
+        <a href="real-time-ai-sound-generation-on-arm-a-personal-tool-for-creative-7731.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7731. Real-Time AI Sound Generation on Arm: A Personal Tool for Creative Freedom
+        </a>
+        
+        <a href="industry-news-post-training-isaac-gr00t-n15-for-lerobot-so-101-ar-7719.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7719. Industry News: Post-Training Isaac GR00T N1.5 for LeRobot SO-101 Arm
+        </a>
+        
+        <a href="lerobotdatasetv30-bringing-large-scale-datasets-to-lerobot-7496.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7496. `LeRobotDataset:v3.0`: Bringing large-scale datasets to `lerobot`
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="rakuten-explores-us-ipo-for-its-growing-credit-card-business-7792.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7792. Rakuten Explores U.S. IPO for Its Growing Credit Card Business</a></li><li style="margin-bottom:5px;"><a href="openai-o1-mini-7791.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7791. OpenAI o1-mini</a></li><li style="margin-bottom:5px;"><a href="tech-report-introducing-gpt-5-7790.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7790. Tech Report: Introducing GPT-5</a></li><li style="margin-bottom:5px;"><a href="tech-report-introducing-gpt-5-for-developers-7789.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7789. Tech Report: Introducing GPT-5 for developers</a></li><li style="margin-bottom:5px;"><a href="latest-update-le-creusets-holiday-collection-is-the-festive-sale--7788.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7788. Latest Update: Le Creuset&#x27;s Holiday collection is the festive sale I&#x27;ve been waiting for — here&#x27;s the 5 items already in my basket</a></li><li style="margin-bottom:5px;"><a href="15-must-watch-shows-and-movies-to-watch-in-december-2026-on-netfl-7787.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7787. 15 must-watch shows and movies to watch in December 2026 on Netflix, Prime Video, Hulu and more — featuring Harry Potter, Brad Pitt, Cameron Diaz and more</a></li><li style="margin-bottom:5px;"><a href="apple-debuts-new-red-products-for-the-first-time-in-3-years-inclu-7786.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7786. Apple debuts new (RED) products for the first time in 3 years, including AirPods Max 2, HomePod mini 2 and Apple Watch Series 12</a></li><li style="margin-bottom:5px;"><a href="netflix-top-10-shows-heres-the-3-you-need-to-binge-watch-this-wee-7785.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7785. Netflix top 10 shows — here’s the 3 you need to binge-watch this week (December 1-7)</a></li><li style="margin-bottom:5px;"><a href="cyber-monday-action-camera-deals-you-can-still-get-with-225-off-g-7784.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7784. Cyber Monday action camera deals you can still get with $225 off GoPro plus huge savings on DJI and Insta360</a></li><li style="margin-bottom:5px;"><a href="breaking-apple-is-reportedly-scrapping-the-free-crackgate-iphone--7783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7783. Breaking: Apple is reportedly scrapping the free Crackgate iPhone Duo replacements, and will fix the screen and hinge instead</a></li><li style="margin-bottom:5px;"><a href="how-to-watch-fbi-true-season-9-online-stream-the-suspenseful-docu-7782.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7782. How to watch &#x27;FBI True&#x27; season 9 online — stream the suspenseful docuseries from anywhere</a></li><li style="margin-bottom:5px;"><a href="breaking-the-best-cyber-monday-streaming-deals-live-from-099-last-7781.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7781. Breaking: The best Cyber Monday streaming deals LIVE from $0.99 — Last chance discounts you can still grab on Starz, Frndly TV and more</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>
