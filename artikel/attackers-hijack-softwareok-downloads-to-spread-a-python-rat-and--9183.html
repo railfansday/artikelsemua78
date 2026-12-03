@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attackers hijack SoftwareOK downloads to spread a Python RAT and a native backdoor</title>
+    <meta name="description" content="Attackers have compromised the official distribution and update channels for two Windows utilities developed by SoftwareOK, using trojanized installers to ">
+    <meta name="keywords" content="attackers, hijack, softwareok, downloads, spread, python">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/attackers-hijack-softwareok-downloads-to-spread-a-python-rat-and--9183.html">
+    <meta property="og:title" content="Attackers hijack SoftwareOK downloads to spread a Python RAT and a native backdoor">
+    <meta property="og:description" content="Attackers have compromised the official distribution and update channels for two Windows utilities developed by SoftwareOK, using trojanized installers to ">
+    <meta property="og:image" content="https://www.csoonline.com/wp-content/uploads/2026/10/4241619-0-81783500-1793188537-shutterstock_2376207999.jpg?quality=50&strip=all&w=1024">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/attackers-hijack-softwareok-downloads-to-spread-a-python-rat-and--9183.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Attackers hijack SoftwareOK downloads to spread a Python RAT and a native backdoor", "image": ["https://www.csoonline.com/wp-content/uploads/2026/10/4241619-0-81783500-1793188537-shutterstock_2376207999.jpg?quality=50&strip=all&w=1024"], "datePublished": "December 3, 2026", "dateModified": "2026-12-03T14:43:46.513785", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/attackers-hijack-softwareok-downloads-to-spread-a-python-rat-and--9183.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua78/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Attackers hijack SoftwareOK downloads to spread a Python RAT and a native backdoor", "item": "https://railfansday.github.io/artikelsemua78/artikel/attackers-hijack-softwareok-downloads-to-spread-a-python-rat-and--9183.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Attackers hijack SoftwareOK downloads to spread a Python RAT and a native backdo?", "acceptedAnswer": {"@type": "Answer", "text": "Attackers have compromised the official distribution and update channels for two Windows utilities developed by SoftwareOK, using trojanized installers to deliver a Python-based remote access trojan (RAT) and, on some compromised systems, a separate native backdoor."}}, {"@type": "Question", "name": "What are the key details about Attackers hijack SoftwareOK downloads to spread a Python RAT and a native backdo?", "acceptedAnswer": {"@type": "Answer", "text": "Microsoft’s threat intelligence team said in a blog post that it began investigating the software supply chain compromise on November 9 after identifying tampered installers and updaters for Q-Dir, a Windows file manager, and DesktopOK, a utility for saving and restoring desktop icon layouts."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="December 3, 2026">
+    <meta property="article:modified_time" content="2026-12-03T14:43:46.513785">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚠️ Warning</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Attackers hijack SoftwareOK downloads to spread a Python RAT and a native backdoor</h1>
+        <div class="meta-line">🌐 Source: <strong>Csoonline</strong> &bull; 📅 December 3 &bull; ⏱️ 3 min read (579 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Attackers have compromised the official distribution and update channels for two Windows utilities developed by SoftwareOK, using trojanized installers to deliver a Python-based remote access trojan (RAT) and, on some compromised systems, a separate native backdoor.</li><li style='margin-bottom:6px;'>Microsoft’s threat intelligence team said in a blog post that it began investigating the software supply chain compromise on November 9 after identifying tampered installers and updaters for Q-Dir, a Windows file manager, and DesktopOK, a utility for saving and restoring desktop icon layouts.</li><li style='margin-bottom:6px;'>The malicious packages launched the legitimate applications to avoid detection while installing a Python-based implant dubbed DeviceSync.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9183"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9183"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9183"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Attackers hijack SoftwareOK downloads to spread a Python RAT and a native backdoor" loading="lazy" src="https://www.csoonline.com/wp-content/uploads/2026/10/4241619-0-81783500-1793188537-shutterstock_2376207999.jpg?quality=50&amp;strip=all&amp;w=1024" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9183">Attackers have compromised the official distribution and update channels for two Windows utilities developed by SoftwareOK, using trojanized installers to deliver a Python-based remote access trojan (RAT) and, on some compromised systems, a separate native backdoor.</p>
+<p>Microsoft’s threat intelligence team said in a blog post that it began investigating the software supply chain compromise on November 9 after identifying tampered installers and updaters for Q-Dir, a Windows file manager, and DesktopOK, a utility for saving and restoring desktop icon layouts.</p>
+<p>The malicious packages launched the legitimate applications to avoid detection while installing a Python-based implant dubbed DeviceSync. The malware gained persistence through Windows startup mechanisms and communicated with attacker-controlled infrastructure, allowing operators to conduct system reconnaissance and execute commands remotely.</p>
+<p>Microsoft said attackers deployed an additional native backdoor on some affected devices, giving them a second access to execute malicious plugins independently of the Python RAT.</p>
+<p>Microsoft did not attribute the campaign to any known threat actor, and the exact mechanism used to tamper with SoftwareOK’s distribution infrastructure remains unknown.</p>
+<p>It has been revealed that the compromised installers used a dedicated setup component to retrieve a legitimate 7-Zip extraction utility and an archive containing a Python 3.9 runtime along with the DeviceSync malware. The package was extracted into the “C:ProgramData\Microsoft\DeviceSync\b2” directory.</p>
+<p>It has been revealed that bundling its own Python interpreter allowed the RAT to operate without relying on a Python installation already present on the victim’s machine. Microsoft identified two variants of the package, using different Python scripts to launch the same primary agent code.</p>
+<p>The malware persisted through a current-user Windows Registry Run entry named “DeviceSyncUpdate_b2” and a scheduled task named “\UPnp\MicrosoftEdge_dcntel.” Both mechanisms could relaunch the agent during Windows sign-in, meaning uninstalling Q-Dir or DesktopOK would not remove the infection.</p>
+<p id="sec-mid-9183">Microsoft observed operators using the RAT to collect operating system, user, group and network information, execute commands through Windows Command Prompt, and search for remote desktop software such as ToDesk.</p>
+<p>A subsequent PowerShell task searched Python’s installed packages for AI and machine-learning software, including Ollama, vLLM, LangChain, LlamaIndex and MLflow. Microsoft described this as software discovery and not evidence that attackers had accessed AI models or training data.</p>
+<p>The recovered malware also supports file operations, screenshots, Python extensions, and network relaying, although Microsoft found no evidence of these capabilities being used.</p>
+<p>According to recent reports, microsoft researchers identified two native payloads, winhost.exe and backgroundTask.exe, which separately connected to external command-and-control (C2) infrastructure instead of relying on the Python agent. Microsoft observed network activity from these components across multiple devices over several days.</p>
+<p>Unlike DeviceSync’s Python-based extension mechanism, the native backdoor uses a plugin architecture to execute Windows executable modules in memory. Its main process maintains the C2 connection and delegates plugin execution to short-lived child processes, which communicate with the parent through Windows named pipes.</p>
+<p>Industry observers note that microsoft observed two plugin activities. Plugin-1001 used Windows command-line utilities to discover the infected device’s public IP address. Another, plugin-1009, repeatedly launched plugin worker processes and established named-pipe communications.</p>
+<p>The separation between the Python RAT and the native backdoor ensured that removing the initial malware would not eliminate the second implant or its C2 channels.</p>
+<p id="sec-end-9183">It has been revealed that microsoft recommends that organizations remove compromised installers and portable packages from deployment systems, isolate devices where the native backdoor has executed, and investigate both malware stages separately. It also warns that replacing or uninstalling the affected utilities alone will not clean the endpoint.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="critical-jetbrains-teamcity-flaw-lets-attackers-hijack-build-agen-8733.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication</a></li><li><a href="latest-update-com-affiliated-hackers-hijack-cloud-accounts-via-vi-2771.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Com-Affiliated Hackers Hijack Cloud Accounts via Vishing for Data Theft and Extortion</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.csoonline.com/article/4256263/attackers-hijack-softwareok-downloads-to-spread-a-python-rat-and-a-native-backdoor.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-forget-bleach-heres-how-to-get-your-stainless-steel-9184.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #9184. Industry News: Forget bleach — here’s how to get your s</a></div>
+        <div><a href="jensen-huang-accused-of-willful-blindness-over-testimony-given-in-9182.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9182. Jensen Huang accused of ‘willful blindness’ over testim &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="critical-jetbrains-teamcity-flaw-lets-attackers-hijack-build-agen-8733.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8733. Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication
+        </a>
+        
+        <a href="vibe-coded-ai-project-brings-native-corsair-icue-link-rgb-support-9176.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9176. Vibe-coded AI project brings native Corsair iCUE Link RGB support to Fan Control
+        </a>
+        
+        <a href="latest-update-from-chunks-to-blocks-accelerating-uploads-and-down-9058.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9058. Latest Update: From Chunks to Blocks: Accelerating Uploads and Downloads on the Hub
+        </a>
+        
+        <a href="latest-update-fastrtc-the-real-time-communication-library-for-pyt-9022.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9022. Latest Update: FastRTC: The Real-Time Communication Library for Python
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="the-7-christmas-gifts-i-actually-love-use-and-recommend-as-a-deal-9268.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9268. The 7 Christmas gifts I actually love, use and recommend as a deals editor</a></li><li style="margin-bottom:5px;"><a href="i-was-skeptical-about-rayman-legends-retold-but-after-finishing-i-9267.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9267. I was skeptical about Rayman Legends Retold, but after finishing it, it’s a remake I didn’t realize I needed</a></li><li style="margin-bottom:5px;"><a href="when-is-spotify-wrapped-2026-everything-we-know-and-when-to-expec-9266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9266. When is Spotify Wrapped 2026? Everything we know and when to expect your results</a></li><li style="margin-bottom:5px;"><a href="industry-news-buying-a-poinsettia-plant-experts-share-essential-t-9265.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9265. Industry News: Buying a poinsettia? Plant experts share essential tips on choosing a healthy plant and how to help it thrive</a></li><li style="margin-bottom:5px;"><a href="ikeas-sought-after-led-christmas-tree-gets-a-price-drop-to-27-her-9264.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9264. IKEA’s sought-after LED Christmas tree gets a price drop to $27 — here’s why it’s my top holiday pick (and perfect for small spaces)</a></li><li style="margin-bottom:5px;"><a href="latest-update-spotify-wrapped-2026-just-dropped-heres-where-to-fi-9263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9263. Latest Update: Spotify Wrapped 2026 just dropped — here’s where to find yours</a></li><li style="margin-bottom:5px;"><a href="5-biggest-iphone-18-and-iphone-18e-rumors-so-far-what-you-need-to-9262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9262. 5 biggest iPhone 18 and iPhone 18e rumors so far: what you need to know</a></li><li style="margin-bottom:5px;"><a href="spotify-wrapped-2026-not-showing-up-try-this-quick-fix-right-now-9261.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9261. Spotify Wrapped 2026 not showing up? Try this quick fix right now</a></li><li style="margin-bottom:5px;"><a href="industry-news-i-just-got-my-spotify-wrapped-2026-heres-what-i-pre-9260.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9260. Industry News: I just got my Spotify Wrapped 2026 — here’s what I predicted vs. what showed up, and the stats I’m most shocked by</a></li><li style="margin-bottom:5px;"><a href="chatgpt-plus-now-includes-dots-heres-how-to-set-up-your-personal--9259.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9259. ChatGPT Plus now includes Dots — here’s how to set up your personal assistant</a></li><li style="margin-bottom:5px;"><a href="spotify-wrapped-2026-introduces-audio-twin-listening-place-sound--9258.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9258. Spotify Wrapped 2026 introduces Audio Twin, Listening Place, Sound Status and Time Machine — here’s what they mean</a></li><li style="margin-bottom:5px;"><a href="emily-in-paris-season-6-trailer-time-to-say-au-revoir-to-the-netf-9257.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9257. &#x27;Emily in Paris&#x27; season 6 trailer: Time to say &#x27;au revoir&#x27; to the Netflix rom-com series</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>

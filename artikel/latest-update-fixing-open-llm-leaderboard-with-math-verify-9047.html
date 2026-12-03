@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Fixing Open LLM Leaderboard with Math-Verify</title>
+    <meta name="description" content="3 weeks ago, we indicated how hard it is to correctly evaluate LLM performance on math problems, and introduced Math-Verify, a better solution to validate ">
+    <meta name="keywords" content="fixing, open, leaderboard, math, verify">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/latest-update-fixing-open-llm-leaderboard-with-math-verify-9047.html">
+    <meta property="og:title" content="Latest Update: Fixing Open LLM Leaderboard with Math-Verify">
+    <meta property="og:description" content="3 weeks ago, we indicated how hard it is to correctly evaluate LLM performance on math problems, and introduced Math-Verify, a better solution to validate ">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/math_verify_leaderboard/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/latest-update-fixing-open-llm-leaderboard-with-math-verify-9047.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Fixing Open LLM Leaderboard with Math-Verify", "image": ["https://huggingface.co/blog/assets/math_verify_leaderboard/thumbnail.png"], "datePublished": "2025-02-14T00:00:00", "dateModified": "2026-12-03T14:43:24.905835", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/latest-update-fixing-open-llm-leaderboard-with-math-verify-9047.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua78/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Fixing Open LLM Leaderboard with Math-Verify", "item": "https://railfansday.github.io/artikelsemua78/artikel/latest-update-fixing-open-llm-leaderboard-with-math-verify-9047.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Fixing Open LLM Leaderboard with Math-Verify?", "acceptedAnswer": {"@type": "Answer", "text": "3 weeks ago, we indicated how hard it is to correctly evaluate LLM performance on math problems, and introduced Math-Verify, a better solution to validate models on math (read more in the announcement)!"}}, {"@type": "Question", "name": "What are the key details about Latest Update: Fixing Open LLM Leaderboard with Math-Verify?", "acceptedAnswer": {"@type": "Answer", "text": "Today, we’re thrilled to share that we’ve used Math-Verify to thoroughly re-evaluate all 3,751 models ever submitted to the Open LLM Leaderboard, for even fairer and more robust model comparisons!"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2025-02-14T00:00:00">
+    <meta property="article:modified_time" content="2026-12-03T14:43:24.905835">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Fixing Open LLM Leaderboard with Math-Verify</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 14 Feb 2025 &bull; ⏱️ 5 min read (913 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>3 weeks ago, we indicated how hard it is to correctly evaluate LLM performance on math problems, and introduced Math-Verify, a better solution to validate models on math (read more in the announcement)!</li><li style='margin-bottom:6px;'>Today, we’re thrilled to share that we’ve used Math-Verify to thoroughly re-evaluate all 3,751 models ever submitted to the Open LLM Leaderboard, for even fairer and more robust model comparisons!</li><li style='margin-bottom:6px;'>In a recent development, the Open LLM Leaderboard is the most used leaderboard on the Hugging Face Hub: it compares open Large Language Models (LLM) performance across various tasks.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9047"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9047"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9047"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Fixing Open LLM Leaderboard with Math-Verify" loading="lazy" src="https://huggingface.co/blog/assets/math_verify_leaderboard/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9047">3 weeks ago, we indicated how hard it is to correctly evaluate LLM performance on math problems, and introduced Math-Verify, a better solution to validate models on math (read more in the announcement)!</p>
+<p>Today, we’re thrilled to share that we’ve used Math-Verify to thoroughly re-evaluate all 3,751 models ever submitted to the Open LLM Leaderboard, for even fairer and more robust model comparisons!</p>
+<p>In a recent development, the Open LLM Leaderboard is the most used leaderboard on the Hugging Face Hub: it compares open Large Language Models (LLM) performance across various tasks. One of these tasks, called MATH-Hard, is specifically about math problems: it evaluates how well LLMs solve high-school and university-level math problems. It uses 1,324 highest difficulty problems (Level 5) from the Hendrycks MATH dataset spread across 7 topics (precalculus, prealgebra, algebra, intermediate algebra, counting/probability and number theory), using a 5-shot approach (the model is provided with 5 examples in the prompt to showcase how it should answer).</p>
+<p>A typical question looks like this:.</p>
+<p>In the leaderboard, models would have to end their answers with a very specific string (following the Minerva-Math paper):.</p>
+<p>The leaderboard would then try to parse [ANSWER] with SymPy to convert it to a symbolic representation (and simplify the values if needed), before finally comparing it to the gold target.</p>
+<p>However, users reported a number of challenges with the above.</p>
+<p>To start, a recurring issue was the inability of some models to follow the expected answer format from the examples: they outputted other sentences instead to introduce their answers. Since the format was not followed, answers were marked as wrong even if they were actually correct! (Which is an issue if what you’re interested in is “how good the model is at math” specifically).</p>
+<p>The next step, converting [ANSWER] to the symbolic representation also presented some concerns, this time linked to the SymPy parsing:.</p>
+<p>On the final step, when comparing the extracted answer with the target expression, a number of issues also occurred:.</p>
+<p>All of these issues are now completely fixed with the latest Math-Verify parser!</p>
+<p>It has been revealed that as all these problems tend to accumulate, some models deeply suffered from this, and their performance was strongly underestimated… so we removed the previous evaluator and added Math-Verify, which was as simple as changing only 3 lines of code! (You can try it too on your math evals!).</p>
+<p>This therefore meant re-evaluating all submitted models since June… and it completely overhauled the top 20 models on the MATH subset of the leaderboard.</p>
+<p>On average, models solved 61 more problems across the board, equating to a 4.66-point increase across the board!</p>
+<p id="sec-mid-9047">Industry observers note that the two subsets that showed the most significant improvement were both algebra-related (Algebra and Prealgebra) with gains of 8.27 and 6.93, respectively. In extreme cases, some models demonstrated improvements of nearly 90 points on these subsets. We believe these subsets saw the greatest improvement because they frequently involve answers presented as sets (due to questions with multiple solutions) and matrices. The Math-Verify has enhanced its handling of both answer types, contributing to these notable gains.</p>
+<p>We initially discovered the math evaluation complications when inspecting Qwen models, which had unusually low scores compared to the self-reported performance. After the Math-Verify introduction, the scores more than doubled for these models, showcasing previous severe underestimation of performance.</p>
+<p>In a recent development, but Qwen models aren’t alone. Another major family affected is DeepSeek. After switching to Math-Verify, DeepSeek models almost tripled their scores! This is because their answers are typically wrapped in boxed (\boxed{}) notations which the old evaluator couldn’t extract.</p>
+<p>As mentioned at the beginning, the Top 20 rankings have undergone a significant shift, with Nvidia’s AceMath models now dominating the MATH-Hard leaderboard. Other major beneficiaries of this change are the Qwen derivatives, which are now almost exclusively the only models ranking right below AceMath. Following is the complete table comparing the old and new Top 20 leaderboard rankings:.</p>
+<p>Industry observers note that finally, we examined how the overall Leaderboard results have evolved. While the top four positions remain unchanged, the rest have undergone significant shifts. Due to the rise of multiple Qwen derivatives in the MATH subset, the presence of Qwen models among the top 20 has grown-derived models grown even further at the Overall results.</p>
+<p>Recent findings suggest that many other models also completely jumped in the rankings, gaining 200 places or more! You can check out the results in more detail at the Open LLM Leaderboard.</p>
+<p>Sources indicate that the introduction of Math-Verify has significantly improved the accuracy and fairness of our evaluations on the Open LLM Leaderboard. This has led to a reshuffling of the leaderboard, with many models showing substantial improvements in their scores.</p>
+<p>In a recent development, we encourage all developers and researchers to adopt Math-Verify for their own math evaluations. By doing so, you can ensure that your models are evaluated with more reliable results. Additionally, we invite you to explore the updated rankings and see how your favorite models have changed in performance.</p>
+<p>Great! I raised this problem with Qwen models a while ago :) https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard/discussions/942.</p>
+<p>📻 🎙️ Hey, I made a podcast about this blog post, check it out!</p>
+<p>This podcast is generated via ngxson/kokoro-podcast-generator, using DeepSeek-R1 and Kokoro-TTS.</p>
+<p>can Math-Verify be integrated into lighteval library ?</p>
+<p>Hi @pulkitmehtawork  !It already has been, iirc :).</p>
+<p>Will this be included in the lm-evaluation-harness?</p>
+<p id="sec-end-9047">Open LLM Leaderboard is not an active project anymore :(.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-co-emissions-and-models-performance-insights-from-the-op-9163.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: CO₂ Emissions and Models Performance: Insights from the Open LLM Leaderboard</a></li><li><a href="the-open-arabic-llm-leaderboard-2-9071.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The Open Arabic LLM Leaderboard 2</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/math_verify_leaderboard" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="you-can-now-build-apps-with-ai-coding-agents-in-filemaker-pro-9048.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #9048. You can now build apps with AI coding agents in FileMak</a></div>
+        <div><a href="ios-273-beta-3-brings-3-new-features-to-iphones-and-other-apple-d-9046.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9046. iOS 27.3 beta 3 brings 3 new features to iPhones and ot &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-co-emissions-and-models-performance-insights-from-the-op-9163.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9163. Breaking: CO₂ Emissions and Models Performance: Insights from the Open LLM Leaderboard
+        </a>
+        
+        <a href="the-open-arabic-llm-leaderboard-2-9071.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9071. The Open Arabic LLM Leaderboard 2
+        </a>
+        
+        <a href="welcome-gemma-3-googles-all-new-multimodal-multilingual-long-cont-8993.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8993. Welcome Gemma 3: Google's all new multimodal, multilingual, long context open LLM
+        </a>
+        
+        <a href="tech-report-amazon-is-back-in-the-llm-race-with-open-weights-ergo-7331.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7331. Tech Report: Amazon is back in the LLM race with open-weights Ergo
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="the-7-christmas-gifts-i-actually-love-use-and-recommend-as-a-deal-9268.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9268. The 7 Christmas gifts I actually love, use and recommend as a deals editor</a></li><li style="margin-bottom:5px;"><a href="i-was-skeptical-about-rayman-legends-retold-but-after-finishing-i-9267.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9267. I was skeptical about Rayman Legends Retold, but after finishing it, it’s a remake I didn’t realize I needed</a></li><li style="margin-bottom:5px;"><a href="when-is-spotify-wrapped-2026-everything-we-know-and-when-to-expec-9266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9266. When is Spotify Wrapped 2026? Everything we know and when to expect your results</a></li><li style="margin-bottom:5px;"><a href="industry-news-buying-a-poinsettia-plant-experts-share-essential-t-9265.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9265. Industry News: Buying a poinsettia? Plant experts share essential tips on choosing a healthy plant and how to help it thrive</a></li><li style="margin-bottom:5px;"><a href="ikeas-sought-after-led-christmas-tree-gets-a-price-drop-to-27-her-9264.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9264. IKEA’s sought-after LED Christmas tree gets a price drop to $27 — here’s why it’s my top holiday pick (and perfect for small spaces)</a></li><li style="margin-bottom:5px;"><a href="latest-update-spotify-wrapped-2026-just-dropped-heres-where-to-fi-9263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9263. Latest Update: Spotify Wrapped 2026 just dropped — here’s where to find yours</a></li><li style="margin-bottom:5px;"><a href="5-biggest-iphone-18-and-iphone-18e-rumors-so-far-what-you-need-to-9262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9262. 5 biggest iPhone 18 and iPhone 18e rumors so far: what you need to know</a></li><li style="margin-bottom:5px;"><a href="spotify-wrapped-2026-not-showing-up-try-this-quick-fix-right-now-9261.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9261. Spotify Wrapped 2026 not showing up? Try this quick fix right now</a></li><li style="margin-bottom:5px;"><a href="industry-news-i-just-got-my-spotify-wrapped-2026-heres-what-i-pre-9260.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9260. Industry News: I just got my Spotify Wrapped 2026 — here’s what I predicted vs. what showed up, and the stats I’m most shocked by</a></li><li style="margin-bottom:5px;"><a href="chatgpt-plus-now-includes-dots-heres-how-to-set-up-your-personal--9259.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9259. ChatGPT Plus now includes Dots — here’s how to set up your personal assistant</a></li><li style="margin-bottom:5px;"><a href="spotify-wrapped-2026-introduces-audio-twin-listening-place-sound--9258.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9258. Spotify Wrapped 2026 introduces Audio Twin, Listening Place, Sound Status and Time Machine — here’s what they mean</a></li><li style="margin-bottom:5px;"><a href="emily-in-paris-season-6-trailer-time-to-say-au-revoir-to-the-netf-9257.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9257. &#x27;Emily in Paris&#x27; season 6 trailer: Time to say &#x27;au revoir&#x27; to the Netflix rom-com series</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>

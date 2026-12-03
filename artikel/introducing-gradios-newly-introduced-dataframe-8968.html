@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducing Gradio's newly introduced Dataframe!</title>
+    <meta name="description" content="Sources indicate that gradio’s gr.Dataframe component is one of our most popular components, we've seen it used in a variety of awesome apps, like leaderbo">
+    <meta name="keywords" content="introducing, gradio, newly, introduced, dataframe">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/introducing-gradios-newly-introduced-dataframe-8968.html">
+    <meta property="og:title" content="Introducing Gradio's newly introduced Dataframe!">
+    <meta property="og:description" content="Sources indicate that gradio’s gr.Dataframe component is one of our most popular components, we've seen it used in a variety of awesome apps, like leaderbo">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/gradio-dataframe-update/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/introducing-gradios-newly-introduced-dataframe-8968.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Introducing Gradio's newly introduced Dataframe!", "image": ["https://huggingface.co/blog/assets/gradio-dataframe-update/thumbnail.png"], "datePublished": "2025-03-24T00:00:00", "dateModified": "2026-12-03T14:43:13.364617", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/introducing-gradios-newly-introduced-dataframe-8968.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua78/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Introducing Gradio's newly introduced Dataframe!", "item": "https://railfansday.github.io/artikelsemua78/artikel/introducing-gradios-newly-introduced-dataframe-8968.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Introducing Gradio's newly introduced Dataframe!?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that gradio’s gr.Dataframe component is one of our most popular components, we've seen it used in a variety of awesome apps, like leaderboards, dashboards, and interactive visualisations. Although we hadn't made any changes to the dataframe in quite some time, our backlog of challen"}}, {"@type": "Question", "name": "What are the key details about Introducing Gradio's newly introduced Dataframe!?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, well — we’re now super excited to release a host of new updates to Gradio’s dataframe component. Over the last 6 weeks, we’ve closed over 70 dataframe complications - including bugs, improvements and enhancements."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2025-03-24T00:00:00">
+    <meta property="article:modified_time" content="2026-12-03T14:43:13.364617">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Introducing Gradio's newly introduced Dataframe!</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 24 Mar 2025 &bull; ⏱️ 2 min read (456 words, 📖 Standard, 🟡 Moderate)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that gradio’s gr.Dataframe component is one of our most popular components, we've seen it used in a variety of awesome apps, like leaderboards, dashboards, and interactive visualisations.</li><li style='margin-bottom:6px;'>According to recent reports, well — we’re now super excited to release a host of new updates to Gradio’s dataframe component.</li><li style='margin-bottom:6px;'>In a recent development, you can select multiple cells at once!</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-8968"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-8968"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-8968"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Introducing Gradio's newly introduced Dataframe!" loading="lazy" src="https://huggingface.co/blog/assets/gradio-dataframe-update/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8968">Sources indicate that gradio’s gr.Dataframe component is one of our most popular components, we've seen it used in a variety of awesome apps, like leaderboards, dashboards, and interactive visualisations. Although we hadn't made any changes to the dataframe in quite some time, our backlog of challenges had been growing, and some improvements had been in demand for a while.</p>
+<p>According to recent reports, well — we’re now super excited to release a host of new updates to Gradio’s dataframe component. Over the last 6 weeks, we’ve closed over 70 dataframe complications - including bugs, improvements and enhancements.</p>
+<p>In a recent development, you can select multiple cells at once! Copy or delete values across your selection with ease.</p>
+<p>Add row number columns and keep critical columns in view while navigating wide datasets using the pinned_columns parameter. No more losing track of what you're looking at!</p>
+<p>It has been revealed that easily copy cell values into a comma-separated format with our fresh copy button. Need a better view? The full screen button gives you interactivity without distractions and can be enabled with the show_full_screen parameter.</p>
+<p>Look at all that data! Now we can just scroll to the top.</p>
+<p>It has been revealed that improved keyboard navigation makes gr.Dataframe more accessible than ever. You can also take control of your dataframe’s look with a dedicated styler parameter and enhance the user experience of your app.</p>
+<p>Access entire row data in select events for more intuitive interactivity and data manipulation.</p>
+<p id="sec-mid-8968">Customise the interactivity of your dataframe by specifying non-editable columns using the static_columns parameter.</p>
+<p>Rapidly find the data you need with our powerful search feature by setting the show_search parameter to "search".</p>
+<p>Narrow down your dataset to focus on exactly what you need with flexible filtering options with show_search set to "filter".</p>
+<p>Experience smoother, more intuitive cell selection that behaves the way you expect.</p>
+<p>In a recent development, with over 70 complications closed, we’ve made huge improvements, but there’s always more for us to work on. Looking ahead, we still have more ideas to implement and we’re excited to keep refining accessibility, performance, and integration. Look out for some cool demos on our socials using the dataframe on Gradio’s X.</p>
+<p>It has been revealed that the updated dataframe is live in the latest Gradio release. Upgrade your installation with pip install --upgrade gradio.</p>
+<p>It has been revealed that check out the Gradio documentation for examples and tutorials to get started with these new features. We’re eager to see what you create! Got thoughts or suggestions? Share them by raising an matter in our GitHub repo.</p>
+<p id="sec-end-8968">This is awesome, I hope it can get into Streamlit, which is a great library for making interactive dashboards in Python.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-tech-giants-back-us-call-for-newly-introduced-encryption-9179.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Tech giants back US call for newly introduced encryption over AI threat</a></li><li><a href="tech-report-i-tested-the-newly-introduced-backbone-neo-and-it-bea-9129.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: I tested the newly introduced Backbone Neo and it beats the PlayStation Portal where it counts — even if you&#x27;re playing on a smaller screen</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/gradio-dataframe-upgrade" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="how-leave-a-nests-cio-caught-an-outdated-slide-with-his-dot-8969.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8969. How Leave a Nest’s CIO caught an outdated slide with hi</a></div>
+        <div><a href="the-jensen-huang-scandal-has-only-gotten-worse-8967.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8967. The Jensen Huang Scandal Has Only Gotten Worse &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-tech-giants-back-us-call-for-newly-introduced-encryption-9179.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9179. Breaking: Tech giants back US call for newly introduced encryption over AI threat
+        </a>
+        
+        <a href="tech-report-i-tested-the-newly-introduced-backbone-neo-and-it-bea-9129.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9129. Tech Report: I tested the newly introduced Backbone Neo and it beats the PlayStation Portal where it counts — even if you're playing on a smaller screen
+        </a>
+        
+        <a href="breaking-nvidia-debuts-newly-introduced-ai-models-at-gtc-washingt-9118.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9118. Breaking: Nvidia debuts newly introduced AI models at GTC Washington, including Nemotron 4 Super and Jev-like decision model
+        </a>
+        
+        <a href="tvos-273-adds-three-newly-introduced-features-to-your-apple-tv-4k-9083.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9083. tvOS 27.3 adds three newly introduced features to your Apple TV 4K
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="the-7-christmas-gifts-i-actually-love-use-and-recommend-as-a-deal-9268.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9268. The 7 Christmas gifts I actually love, use and recommend as a deals editor</a></li><li style="margin-bottom:5px;"><a href="i-was-skeptical-about-rayman-legends-retold-but-after-finishing-i-9267.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9267. I was skeptical about Rayman Legends Retold, but after finishing it, it’s a remake I didn’t realize I needed</a></li><li style="margin-bottom:5px;"><a href="when-is-spotify-wrapped-2026-everything-we-know-and-when-to-expec-9266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9266. When is Spotify Wrapped 2026? Everything we know and when to expect your results</a></li><li style="margin-bottom:5px;"><a href="industry-news-buying-a-poinsettia-plant-experts-share-essential-t-9265.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9265. Industry News: Buying a poinsettia? Plant experts share essential tips on choosing a healthy plant and how to help it thrive</a></li><li style="margin-bottom:5px;"><a href="ikeas-sought-after-led-christmas-tree-gets-a-price-drop-to-27-her-9264.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9264. IKEA’s sought-after LED Christmas tree gets a price drop to $27 — here’s why it’s my top holiday pick (and perfect for small spaces)</a></li><li style="margin-bottom:5px;"><a href="latest-update-spotify-wrapped-2026-just-dropped-heres-where-to-fi-9263.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9263. Latest Update: Spotify Wrapped 2026 just dropped — here’s where to find yours</a></li><li style="margin-bottom:5px;"><a href="5-biggest-iphone-18-and-iphone-18e-rumors-so-far-what-you-need-to-9262.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9262. 5 biggest iPhone 18 and iPhone 18e rumors so far: what you need to know</a></li><li style="margin-bottom:5px;"><a href="spotify-wrapped-2026-not-showing-up-try-this-quick-fix-right-now-9261.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9261. Spotify Wrapped 2026 not showing up? Try this quick fix right now</a></li><li style="margin-bottom:5px;"><a href="industry-news-i-just-got-my-spotify-wrapped-2026-heres-what-i-pre-9260.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9260. Industry News: I just got my Spotify Wrapped 2026 — here’s what I predicted vs. what showed up, and the stats I’m most shocked by</a></li><li style="margin-bottom:5px;"><a href="chatgpt-plus-now-includes-dots-heres-how-to-set-up-your-personal--9259.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9259. ChatGPT Plus now includes Dots — here’s how to set up your personal assistant</a></li><li style="margin-bottom:5px;"><a href="spotify-wrapped-2026-introduces-audio-twin-listening-place-sound--9258.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9258. Spotify Wrapped 2026 introduces Audio Twin, Listening Place, Sound Status and Time Machine — here’s what they mean</a></li><li style="margin-bottom:5px;"><a href="emily-in-paris-season-6-trailer-time-to-say-au-revoir-to-the-netf-9257.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9257. &#x27;Emily in Paris&#x27; season 6 trailer: Time to say &#x27;au revoir&#x27; to the Netflix rom-com series</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>

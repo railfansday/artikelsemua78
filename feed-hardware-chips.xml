@@ -4,97 +4,97 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua78/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Wed, 02 Dec 2026 10:24:49 -0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 14:47:45 -0000</lastBuildDate>
     
             <item>
-                <title>No GPU left behind: Unlocking Efficiency with Co-located vLLM in TRL</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/no-gpu-left-behind-unlocking-efficiency-with-co-located-vllm-in-t-7739.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/no-gpu-left-behind-unlocking-efficiency-with-co-located-vllm-in-t-7739.html</guid>
-                <description>In a recent development, TRL supports training LLMs using GRPO, an online learning algorithm recently introduced in the DeepSeekMath paper. In GRPO, the model learns from its own outputs: it generates responses during training, receives feedback, and uses that feedback to improve...</description>
+                <title>Breaking: Controlling Language Model Generation with NVIDIA's LogitsProcessorZoo</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-controlling-language-model-generation-with-nvidias-logit-9177.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-controlling-language-model-generation-with-nvidias-logit-9177.html</guid>
+                <description>In a recent development, generating text with language models often involves selecting the next token based on a distribution of probabilities. A straightforward approach like greedy search selects the most probable token, but this can result in generic or repetitive outputs. To ...</description>
             </item>
             <item>
-                <title>Introducing Training Cluster as a Service - a fresh collaboration with NVIDIA</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/introducing-training-cluster-as-a-service-a-fresh-collaboration-w-7722.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/introducing-training-cluster-as-a-service-a-fresh-collaboration-w-7722.html</guid>
-                <description>Today at GTC Paris, we are excited to announce Training Cluster as a Service in collaboration with NVIDIA, to make large GPU clusters more easily accessible for research organizations all over the world, so they can train the foundational models of tomorrow in every domain. Sourc...</description>
+                <title>Latest Update: Visualize and understand GPU memory in PyTorch</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/latest-update-visualize-and-understand-gpu-memory-in-pytorch-9172.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/latest-update-visualize-and-understand-gpu-memory-in-pytorch-9172.html</guid>
+                <description>You must be familiar with this message 🤬:. Sources indicate that while it's easy to see that GPU memory is full, understanding why and how to fix it can be more challenging. In this tutorial, we'll go step by step on how to visualize and understand GPU memory usage in PyTorch dur...</description>
             </item>
             <item>
-                <title>Nvidia confirms expanded National Security and Export Controls Compliance programs</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/nvidia-confirms-expanded-national-security-and-export-controls-co-7721.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/nvidia-confirms-expanded-national-security-and-export-controls-co-7721.html</guid>
-                <description>It has been revealed that just as Jensen Huang is embroiled in chip smuggling controversies involving Nvidia’s AI GPUs, with both the House and Senate conducting investigations, the organization revealed that it’s expanding its National Security and Export Controls Compliance pro...</description>
+                <title>Nvidia VP who had affair with Jensen Huang on leave, report claims</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/nvidia-vp-who-had-affair-with-jensen-huang-on-leave-report-claims-9171.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/nvidia-vp-who-had-affair-with-jensen-huang-on-leave-report-claims-9171.html</guid>
+                <description>Recent findings suggest that the revelation of Jensen Huang’s relationship with Nvidia Healthcare Vice President Kimberly Powell seemed like one of the reasons for his departure from the tech giant he founded, as he resigned shortly after it became widely reported. Now, it seems ...</description>
             </item>
             <item>
-                <title>Grab an RTX 5070 gaming PC with 32GB DDR5 for $1,899.99 right now, saving $400</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/grab-an-rtx-5070-gaming-pc-with-32gb-ddr5-for-189999-right-now-sa-7707.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/grab-an-rtx-5070-gaming-pc-with-32gb-ddr5-for-189999-right-now-sa-7707.html</guid>
-                <description>According to recent reports, A pre-built continues to be the best way, from a value point of view, to start PC gaming. With that in mind, you can pick up this ABS Flux II Aqua gaming PC with an Nvidia GeForce RTX 5070 for only $1,899.99 at Newegg, giving you a $400 saving. You'll...</description>
+                <title>US lawmaker indicates Nvidia kept tech abroad to win China’s Mellanox approval</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/us-lawmaker-indicates-nvidia-kept-tech-abroad-to-win-chinas-mella-9168.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/us-lawmaker-indicates-nvidia-kept-tech-abroad-to-win-chinas-mella-9168.html</guid>
+                <description>Nvidia agreed to keep critical technology out of the US as a condition of China approving its 2020 purchase of Israeli networking firm Mellanox, according to a senior US lawmaker. John Moolenaar, who chairs the House Select Committee on China, made the claim on Wednesday, Reuters...</description>
             </item>
             <item>
-                <title>Breaking: Jensen Huang says he didn’t know Alice Huang was a spy, denies involvement in chip smuggling</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-jensen-huang-says-he-didnt-know-alice-huang-was-a-spy-de-7702.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-jensen-huang-says-he-didnt-know-alice-huang-was-a-spy-de-7702.html</guid>
-                <description>According to recent reports, nvidia CEO Jensen Huang released a lengthy statement before going into his private session with the House Select Committee on China, saying that he did not know that his love interest, Alice Huang, was a spy and denied Nvidia’s involvement in chip smu...</description>
+                <title>AMD CTO indicates high RAM prices ‘will free up more memory for servers’ as desktop PC market declines</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/amd-cto-indicates-high-ram-prices-will-free-up-more-memory-for-se-9160.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/amd-cto-indicates-high-ram-prices-will-free-up-more-memory-for-se-9160.html</guid>
+                <description>AMD's Chief Technology Officer Mark Papermaster says that a decline in the consumer market due to the memory crisis will "free up more memory for servers." Papermaster spoke alongside AMD's Jean Hu, Chief Financial Officer, at the UBS Global Technology and AI Conference about AMD...</description>
             </item>
             <item>
-                <title>I tested the Lenovo Yoga Pro 9i Gen 11 Aura Edition for 2 weeks and it's the most premium laptop I've used in years</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/i-tested-the-lenovo-yoga-pro-9i-gen-11-aura-edition-for-2-weeks-a-7698.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/i-tested-the-lenovo-yoga-pro-9i-gen-11-aura-edition-for-2-weeks-a-7698.html</guid>
-                <description>The Lenovo Yoga Pro 9i Gen 11 Aura Edition knocks it out of the park with exceptional build quality, a gorgeous tandem OLED touchscreen, and strong performance for creatives, including an RTX 50-series GPU. Add on its lightweight stylus and Force Pad for easy drawing, along with ...</description>
+                <title>Latest Update: Leaked AMD Zen 6 'Olympic Ridge' overclocking features reveal per-chiplet control and individual core clock floors — potentially significant features for stability and higher overclocking limits</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/latest-update-leaked-amd-zen-6-olympic-ridge-overclocking-feature-9153.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/latest-update-leaked-amd-zen-6-olympic-ridge-overclocking-feature-9153.html</guid>
+                <description>HYDRA AMD overclocking tool developer Yuri Bubliy has shared details on AMD Zen 6 overclocking features on his Patreon. The leak claims AMD's next consumer CPUs will ship with features to expand overclocking to control chiplets independently. Bubliy’s investigation into the Zen 6...</description>
             </item>
             <item>
-                <title>Intel upgrades bundled CPU coolers for 14th-Gen CPUs</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/intel-upgrades-bundled-cpu-coolers-for-14th-gen-cpus-7687.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/intel-upgrades-bundled-cpu-coolers-for-14th-gen-cpus-7687.html</guid>
-                <description>Intel has quietly updated the boxed coolers it includes with select 14th-Gen processors that still rank among the best CPUs for gaming, presumably ahead of the reported 'Raptor Lake Next' refresh that could arrive next year. Intel is replacing three cooler models, the RH1, RH-2, ...</description>
+                <title>New open-source Linux Nvidia GPU driver unlocks hidden performance and features</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/new-open-source-linux-nvidia-gpu-driver-unlocks-hidden-performanc-9137.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/new-open-source-linux-nvidia-gpu-driver-unlocks-hidden-performanc-9137.html</guid>
+                <description>In a recent development, it's the age of software reverse-engineering and AI-assisted reimplementations, and now the time has come for the Nvidia Linux driver. A new challenger appeared, in the form of the Nvdriver project, only a handful of days old. The project is meant to repl...</description>
             </item>
             <item>
-                <title>Welcome the NVIDIA Llama Nemotron Nano VLM to Hugging Face Hub</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/welcome-the-nvidia-llama-nemotron-nano-vlm-to-hugging-face-hub-7684.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/welcome-the-nvidia-llama-nemotron-nano-vlm-to-hugging-face-hub-7684.html</guid>
-                <description>It has been revealed that NVIDIA Llama Nemotron Nano VL is a state-of-the-art 8B Vision Language Model (VLM) designed for intelligent document processing, offering high accuracy and multimodal understanding. Available on Hugging Face, it excels in extracting and understanding inf...</description>
+                <title>Save $730 on a 4K-ready RTX 5070 Ti gaming PC right now, only $2,479</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/save-730-on-a-4k-ready-rtx-5070-ti-gaming-pc-right-now-only-2479-9132.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/save-730-on-a-4k-ready-rtx-5070-ti-gaming-pc-right-now-only-2479-9132.html</guid>
+                <description>There's a serious deal to be had right now on a 4K-capable gaming rig from CyberPowerPC. You can pick up this CyberPowerPC Gamer Supreme gaming PC for $2,479.99. This rig ships with the powerhouse Nvidia GeForce RTX 5070 Ti GPU, along with 32GB of DDR5 RAM and 2TB of SSD storage,...</description>
             </item>
             <item>
-                <title>This sub-$900 Asus V16 gaming laptop packs an RTX 5050 GPU along with a vibrant 16-inch 144Hz display</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/this-sub-900-asus-v16-gaming-laptop-packs-an-rtx-5050-gpu-along-w-7680.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/this-sub-900-asus-v16-gaming-laptop-packs-an-rtx-5050-gpu-along-w-7680.html</guid>
-                <description>It has been revealed that black Friday and Cyber Monday have gone. The sales event has flown by, but there are still a few bargains floating about that may have been overlooked. This Asus V16 gaming laptop is only $899.99, a phenomenal price considering the economic climate at th...</description>
+                <title>Canadian Mounties raid home of unwitting occupant hosting North Korean laptop farm</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/canadian-mounties-raid-home-of-unwitting-occupant-hosting-north-k-9103.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/canadian-mounties-raid-home-of-unwitting-occupant-hosting-north-k-9103.html</guid>
+                <description>A British Columbia homeowner was thrown in jail for a day after a dozen Canadian Mounties tore through their apartment earlier this year, reports CBC. The seemingly unwitting townhouse owner was earning a fifth of the income stream from what turned out to be a North Korean (NK) l...</description>
             </item>
             <item>
-                <title>Intel teases next-gen Nova Lake CPUs as Intel Core Ultra Series 4</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/intel-teases-next-gen-nova-lake-cpus-as-intel-core-ultra-series-4-7673.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/intel-teases-next-gen-nova-lake-cpus-as-intel-core-ultra-series-4-7673.html</guid>
-                <description>According to recent reports, intel is teasing its next-gen Nova Lake desktop CPUs with a upcoming video and the official Core Ultra Series 4 branding. Although we've gotten a good picture of Nova Lake through various leaks, rumors, and hints from Intel itself, this is the first c...</description>
+                <title>Nvidia made a secret agreement with the Chinese Communist Party, House Select claims</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/nvidia-made-a-secret-agreement-with-the-chinese-communist-party-h-9096.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/nvidia-made-a-secret-agreement-with-the-chinese-communist-party-h-9096.html</guid>
+                <description>Congressional interviews with Nvidia chief executive Jensen Huang and general counsel Tim Teter this week raised many questions about the firm's export control compliance, specifically, as well as its general attitude towards U.S. national security. Not only did Huang take his pe...</description>
             </item>
             <item>
-                <title>AMD releases new Ryzen 8000 APUs for the AM5 socket</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/amd-releases-new-ryzen-8000-apus-for-the-am5-socket-7663.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/amd-releases-new-ryzen-8000-apus-for-the-am5-socket-7663.html</guid>
-                <description>It has been revealed that we've been eagerly awaiting a fresh set of APUs from AMD to revitalize our list of the best CPUs for gaming, and AMD just revealed a list of seven latest APUs in its Ryzen 8000 range. Unfortunately, they don't look like they'll move the performance needl...</description>
+                <title>Level up your PC setup with $30 off the Logitech G Pro X2 Superstrike gaming mouse</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/level-up-your-pc-setup-with-30-off-the-logitech-g-pro-x2-superstr-9059.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/level-up-your-pc-setup-with-30-off-the-logitech-g-pro-x2-superstr-9059.html</guid>
+                <description>Sources indicate that SAVE $30: As of Dec. 2, get the Logitech G Pro X2 Superstrike Wireless Gaming Mouse for $149.99 at Amazon, down from its usual price of $179.99. That's a discount of 17%. It has been revealed that your favorite PC games are best played with a mouse that can ...</description>
             </item>
             <item>
-                <title>MSI teases new Z990 motherboard ahead of Intel Nova Lake CPU reveal, confirming LGA 1954 branding</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/msi-teases-new-z990-motherboard-ahead-of-intel-nova-lake-cpu-reve-7656.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/msi-teases-new-z990-motherboard-ahead-of-intel-nova-lake-cpu-reve-7656.html</guid>
-                <description>In a recent development, MSI has revealed its upcoming Intel Z990 motherboards; the first company to publicly announce the boards, ahead of Intel’s expected Nova Lake-S announcement at CES 2027. MSI’s video on X flashes closeups of the Z990 TOMAHAWK WIFI7, introducing it under th...</description>
+                <title>Apples most affordable laptop is back in stock and $100 off</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/apples-most-affordable-laptop-is-back-in-stock-and-100-off-9043.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/apples-most-affordable-laptop-is-back-in-stock-and-100-off-9043.html</guid>
+                <description>It has been revealed that TL;DR: The Apple 2026 MacBook Neo (256GB) is back in stock at Amazon for $599 (down from $699). That's a 14% discount, or $100 in savings, on Mashable's pick for the best budget MacBook. I've had my eye on the MacBook Neo, mostly because my poor impulse ...</description>
             </item>
             <item>
-                <title>Tech Report: Creating custom kernels for the AMD MI300</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-creating-custom-kernels-for-the-amd-mi300-7649.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-creating-custom-kernels-for-the-amd-mi300-7649.html</guid>
-                <description>More than a billion per day: that’s a low estimate of how many requests ChatGPT handles daily, a number which is unlikely to go down soon. For each request and each generated token, we run an inference of a multi-billion parameters model. This is why model optimization is paramou...</description>
+                <title>Congress Isn’t Going to Be Done With Jensen Huang and Nvidia Anytime Soon</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/congress-isnt-going-to-be-done-with-jensen-huang-and-nvidia-anyti-9038.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/congress-isnt-going-to-be-done-with-jensen-huang-and-nvidia-anyti-9038.html</guid>
+                <description>Following Nvidia CEO Jensen Huang’s Tuesday deposition, Democrats are already planning to ramp up investigations into the organization’s dealings with Singaporean tech firm Megaspeed next year. During the closed-door questioning, Huang reportedly claimed ignorance about how many ...</description>
             </item>
             <item>
-                <title>The perfect GTA 6 upgrade: Samsungs 34-inch Odyssey G5 curved gaming monitor is $130 off at Amazon</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/the-perfect-gta-6-upgrade-samsungs-34-inch-odyssey-g5-curved-gami-7620.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/the-perfect-gta-6-upgrade-samsungs-34-inch-odyssey-g5-curved-gami-7620.html</guid>
-                <description>Industry observers note that SAVE OVER $100: As of Dec. 1, the Samsung 34-inch Odyssey G5 (G55H) curved gaming monitor is on sale for $249.99 at Amazon. That's $130 off the list price of $379.99. In a recent development, the busy Black Friday and Cyber Monday shopping period has ...</description>
+                <title>Explore Grand Theft Auto VI in private with $40 off the Sony Inzone H9 gaming headset</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/explore-grand-theft-auto-vi-in-private-with-40-off-the-sony-inzon-9030.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/explore-grand-theft-auto-vi-in-private-with-40-off-the-sony-inzon-9030.html</guid>
+                <description>Industry observers note that SAVE $40: As of Dec. 2, get the Sony Inzone H9 Wireless Gaming Headset for $138 at Amazon, down from its usual price of $178. That's a discount of 22%. In a recent development, if you've been spending most of your time in Grand Theft Auto VI's neon-so...</description>
             </item>
             <item>
-                <title>Breaking: Accelerate a World of LLMs on Hugging Face with NVIDIA NIM</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-accelerate-a-world-of-llms-on-hugging-face-with-nvidia-n-7605.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-accelerate-a-world-of-llms-on-hugging-face-with-nvidia-n-7605.html</guid>
-                <description>In a recent development, AI builders want a choice of the latest large language models (LLM) architectures and specialized variants for use in AI agents and other apps, but handling all the diversity can slow testing and deployment pipelines. In particular, managing and optimizin...</description>
+                <title>Asus ROG Xbox Ally X20 Anniversary Bundle Review: Gaming Handheld Luxury</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/asus-rog-xbox-ally-x20-anniversary-bundle-review-gaming-handheld--8946.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/asus-rog-xbox-ally-x20-anniversary-bundle-review-gaming-handheld--8946.html</guid>
+                <description>The first-ever Xbox handheld gaming PC arrived last year—the ROG Xbox Ally and ROG Xbox Ally X—as a collaboration between Asus and Microsoft, with a familiar control layout and the Xbox app front-loaded as the default interface. Recent findings suggest that they were solid handhe...</description>
             </item>
 </channel>
 </rss>
