@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Dart Async, Streams and Isolates, Measured on 3.11</title>
+    <meta name="description" content="Series: Dart lecture 5/6 (advanced). For developers who already write Dart or Flutter code and have met at least one of these: a UI that freezes while JSON">
+    <meta name="keywords" content="tech, dart, async, streams, isolates, measured">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/tech-report-dart-async-streams-and-isolates-measured-on-311-10020.html">
+    <meta property="og:title" content="Tech Report: Dart Async, Streams and Isolates, Measured on 3.11">
+    <meta property="og:description" content="Series: Dart lecture 5/6 (advanced). For developers who already write Dart or Flutter code and have met at least one of these: a UI that freezes while JSON">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3cug50ssw4sugsjnb9k3.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/tech-report-dart-async-streams-and-isolates-measured-on-311-10020.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Dart Async, Streams and Isolates, Measured on 3.11", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3cug50ssw4sugsjnb9k3.png"], "datePublished": "2026-12-04T09:33:24", "dateModified": "2026-12-04T09:34:24.270163", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/tech-report-dart-async-streams-and-isolates-measured-on-311-10020.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua78/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Dart Async, Streams and Isolates, Measured on 3.11", "item": "https://railfansday.github.io/artikelsemua78/artikel/tech-report-dart-async-streams-and-isolates-measured-on-311-10020.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Dart Async, Streams and Isolates, Measured on 3.11?", "acceptedAnswer": {"@type": "Answer", "text": "Series: Dart lecture 5/6 (advanced). For developers who already write Dart or Flutter code and have met at least one of these: a UI that freezes while JSON is parsed, a try/catch that did not catch, or Bad state: Stream has already been listened to. After this lecture you can predict the order in wh"}}, {"@type": "Question", "name": "What are the key details about Tech Report: Dart Async, Streams and Isolates, Measured on 3.11?", "acceptedAnswer": {"@type": "Answer", "text": "If you build Flutter apps, this is the lecture that explains jank that a profiler demonstrates but does not explain. Dart has one thread per isolate, and async does not change that: it only decides when code runs, not where. Every claim below is backed by a small program we ran, with its real output"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T09:33:24">
+    <meta property="article:modified_time" content="2026-12-04T09:34:24.270163">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Dart Async, Streams and Isolates, Measured on 3.11</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 9 min read (1799 words, 📚 Deep Dive, 🟢 Easy)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Series: Dart lecture 5/6 (advanced).</li><li style='margin-bottom:6px;'>If you build Flutter apps, this is the lecture that explains jank that a profiler demonstrates but does not explain.</li><li style='margin-bottom:6px;'>Environment: Dart SDK 3.11.5 (stable), dart run (JIT) unless noted, Apple Silicon Mac (M1 Pro, 8 cores, 16 GB), macOS.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-10020"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-10020"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-10020"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Dart Async, Streams and Isolates, Measured on 3.11" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3cug50ssw4sugsjnb9k3.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-10020">Series: Dart lecture 5/6 (advanced). For developers who already write Dart or Flutter code and have met at least one of these: a UI that freezes while JSON is parsed, a try/catch that did not catch, or Bad state: Stream has already been listened to. After this lecture you can predict the order in which async code runs, run independent calls in parallel, cancel streams properly, and move CPU work to an isolate only when it pays off.</p>
+<p>If you build Flutter apps, this is the lecture that explains jank that a profiler demonstrates but does not explain. Dart has one thread per isolate, and async does not change that: it only decides when code runs, not where. Every claim below is backed by a small program we ran, with its real output, including two errors we did not expect to hit while writing it.</p>
+<p>Environment: Dart SDK 3.11.5 (stable), dart run (JIT) unless noted, Apple Silicon Mac (M1 Pro, 8 cores, 16 GB), macOS. Timings are the median of 3 runs. Flutter's compute() was checked by reading the source of Flutter 3.41.9, not by running an app.</p>
+<p>An isolate has one thread and two queues. The event queue holds outside work: timers, I/O completions, Future(() {...}). The microtask queue holds short follow-ups: scheduleMicrotask, then callbacks on completed futures, and the code after an await. The rule is simple and strict: after synchronous code finishes, the loop empties the whole microtask queue before it takes the next event.</p>
+<p>Industry observers note that three things surprise people here. I prints before K: an async function runs synchronously until its first await. H, a microtask queued by a microtask, still beats the timer B that was scheduled first. And Future.delayed(Duration.zero) is not "now"; it is "after everything already queued".</p>
+<p>Industry observers note that in Flutter terms: a frame can only be drawn when the main isolate gets back to the event loop. A long chain of microtasks, or one long synchronous function, holds the frame back no matter how many awaits surround it.</p>
+<p>It has been revealed that A Future is a value that will arrive later, or an error. await pauses the function until it does. The classic mistake is awaiting independent calls one after another, as in an app start screen that loads config, user and ads:.</p>
+<p>Over three runs: sequential 610 / 615 / 611 ms, Future.wait 305 / 302 / 303 ms. Parallel time is the slowest call, not the sum. The record form (f1, f2, f3).wait keeps each element's type (String, int, …), which Future.wait's List cannot.</p>
+<p>Failure behaviour is the part nobody tells you. We made the 50 ms call throw:.</p>
+<p>By default Future.wait waits for all futures and then reports the first error, so a fast failure still costs you the slowest call. Pass eagerError: true to fail at once (the other futures keep running; their results are just ignored). The record .wait throws a ParallelWaitError that carries both the partial values and the errors, which is useful when you want to show the screen with whatever did load.</p>
+<p>Mistake: calling an async function without await inside try.</p>
+<p>The process exited with code 255 and main done never printed. The try block ended 10 ms before the error existed, so no handler was waiting. In a Flutter app the same error goes to PlatformDispatcher.onError / the zone handler, and in a release build people see nothing except data that was never saved.</p>
+<p>Fix: write await saveScore(42); and the output becomes caught: Exception: disk full while saving 42 followed by main done. To have the tool find these for you, enable the lint in analysis_options.yaml:.</p>
+<p>When fire-and-forget is intended (an analytics ping), wrap it in unawaited(...) from dart:async and attach .catchError so the intent and the error handling are both visible.</p>
+<p>A Stream delivers many values over time. Most streams (an async* function, a file read, an HTTP body) are single-subscription: one listener, ever.</p>
+<p>In Flutter this usually appears when a StreamBuilder is rebuilt with a stream created inside build(), or two widgets share one stream. asBroadcastStream() or StreamController.broadcast() allows many listeners (the run printed A got 1, B got 1, A got 2 …). But broadcast streams do not buffer: an event added before anyone listens is gone.</p>
+<p>It has been revealed that cancelling is how you stop work, not only how you stop receiving. A StreamController tells you when the listener goes away:.</p>
+<p>Sources indicate that without sub.cancel() (in Flutter: in dispose()), the timer would tick for as long as the app lives. Note that cancelling does not close the controller; isClosed is still false until you call close().</p>
+<p>An isolate is a separate Dart heap with its own thread and event loop; isolates share no objects and talk by messages. Isolate.run(f) starts one, runs f, returns the result and shuts it down. To see what blocking means, we ran a 16 ms "frame" timer and recorded the largest gap between ticks while counting primes:.</p>
+<p>According to recent reports, note the async in () async =&gt; countPrimes(n): it changes nothing. Zero ticks fired during the work, and the largest gap was 354 ms (355 and 354 in the other runs), which at 60 Hz is about 21 dropped frames. With Isolate.run the work took the same time, but the timer kept ticking: 22 ticks, largest gap 18 ms.</p>
+<p>Industry observers note that in Flutter, compute(fn, arg) is this same thing: in Flutter 3.41.9, foundation/_isolates_io.dart simply calls Isolate.run. On the web there are no isolates, and compute runs the function on the main thread.</p>
+<p>Sources indicate that isolates do not share memory, so data you pass in is copied. We sent 10 million elements to a worker and back with only the length as the reply, while the 16 ms timer ran (median of 5; a "max gap" under 16 ms means no tick was late):.</p>
+<p id="sec-mid-10020">Industry observers note that two lessons. First, the copy happens on the sending isolate: 28 ms of List copying is itself longer than a frame, so moving the parsing into an isolate but passing a huge List in can still jank. Typed data is a flat block of bytes and copied with something close to memcpy. Second, the return path is cheap: Isolate.run uses Isolate.exit, which hands the result's memory to the caller. Generating a 10 M List took 81.1 ms on its own and 89.4 ms when built in an isolate and returned.</p>
+<p>Mistake: calling Isolate.run with a closure written inside a method that also holds something unsendable (a ReceivePort, a StreamController, a socket, in Flutter often the State object itself).</p>
+<p>Our closure only used numbers, but closures created in the same scope share one context object, and that context also holds port. We first hit this by accident while writing the measurement above. Moving the computation into a top-level function sumAll(numbers) but still writing Isolate.run(() =&gt; sumAll(numbers)) inside main failed the same way, because the closure was still created in main's scope.</p>
+<p>Fix: create the closure in a small function whose only variables are what you want to send:.</p>
+<p>The same rule explains why compute(parseJson, body) with a top-level or static function is the safe Flutter pattern.</p>
+<p>1. Without running it, write the output order of this program. Then run it.</p>
+<p>4, 2, 3, 1. Synchronous code first (4). Then microtasks in the order they were queued: Future.value().then was registered before scheduleMicrotask, so 2 then 3. Future(() ...) is an event, so 1 is last.</p>
+<p>2. A screen loads a profile (400 ms) and a feed (250 ms) with two awaits in a row. Rewrite it so it takes about 400 ms, keeps each value's type, and still highlights the feed if only the profile fails.</p>
+<p>Sources indicate that use the record .wait and catch ParallelWaitError. AsyncError lives in dart:async; without that import the compiler stops with Error: 'AsyncError' isn't a type.</p>
+<p>With a profile that throws after 400 ms and a feed that returns after 250 ms, our run printed profile=null feed=12 after 405 ms.</p>
+<p>One of our Flutter apps has a QR scanner screen with this comment above its camera code (translated):.</p>
+<p>Recent findings suggest that the scanner plugin's start() and stop() throw synchronously while it is initializing. .catchError() only catches asynchronous errors, so a synchronous throw goes to the global handler. Use async/await with try/catch.</p>
+<p>Sources indicate that the camera start code follows that advice. One line further down still uses the other form:.</p>
+<p>Sources indicate that is that line a bug? The mechanism in the comment is real. We reproduced it on Dart 3.14.0 with a stop() that throws before it returns a Future, called from a callback that nobody awaits:.</p>
+<p>Case B is the trap. The exception is thrown while the call expression is still being evaluated, so .catchError is never attached, and the error reaches the zone as an uncaught error. If an error reporter is attached to the zone, it files a report for an error you thought you had handled.</p>
+<p>Then we read the plugin source for the version in the app's lockfile, mobile_scanner 7.2.0. Both methods are declared async:.</p>
+<p>In an async function every throw becomes a failed Future, which is case A, so with this version the remaining line is safe. We could not check whether an older version threw synchronously, as the comment claims. Whether .catchError sees an error depends on how the callee is written, and the call site does not show that. await inside try/catch covers both cases, so that is the form we keep.</p>
+<p>Recent findings suggest that we also checked the other .catchError trap across all 20 apps: an empty handler on a Future that carries a value. On Future, catchError((_) {}) fails at run time with ArgumentError: … The error handler of Future.catchError must return a value of the future's type. None of the 41 .catchError calls hit it. Every empty handler sits on a Future that carries no value: a Future, or the Future that .then((v) { ... }) returns when its callback returns nothing. We checked that last case too, and it completes without error. The others return a value of the right type: false, an empty response with status 599, or null for a nullable token.</p>
+<p>According to recent reports, this lecture covered where code runs. Lecture 6 measures how fast it runs: JIT vs AOT, warm-up, and memory.</p>
+<p>Previous: Lecture 4: records, patterns and sealed classes · Next: Lecture 6: performance, JIT vs AOT and memory.</p>
+<p>Related: Swift lecture 5: concurrency, async and actors · Java virtual threads and concurrency · Python threads, processes, asyncio and the GIL · Flutter: what broke when migrating 16 apps.</p>
+<p id="sec-end-10020">Originally published at tlaboratory.net. Every output in this post was copied from a real terminal run.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-newly-introduced-tzrat-android-malware-silently-hijac-7299.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Newly introduced TZRat Android Malware Silently Hijacks Phones and Streams Victims&#x27; Screens</a></li><li><a href="tech-report-tokenizers-v1-encode-decode-and-scaling-measured-3200.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: tokenizers v1: encode, decode and scaling, measured</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/tlaboratory/dart-async-streams-and-isolates-measured-on-311-40pd" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-upgrading-encryption-is-y2k-without-a-deadline-but--10021.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #10021. Industry News: Upgrading encryption is Y2K without a de</a></div>
+        <div><a href="latest-update-two-intact-royal-tombs-discovered-in-guatemalan-jun-10019.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #10019. Latest Update: Two intact royal tombs discovered in Gua &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-newly-introduced-tzrat-android-malware-silently-hijac-7299.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7299. Tech Report: Newly introduced TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens
+        </a>
+        
+        <a href="tech-report-tokenizers-v1-encode-decode-and-scaling-measured-3200.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3200. Tech Report: tokenizers v1: encode, decode and scaling, measured
+        </a>
+        
+        <a href="tech-report-what-could-object-pascal-look-like-in-2030-10276.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10276. Tech Report: What Could Object Pascal Look Like in 2030?
+        </a>
+        
+        <a href="tech-report-best-gifts-for-remote-workers-10267.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10267. Tech Report: Best gifts for remote workers
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="faster-assisted-generation-support-for-intel-gaudi-10296.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10296. Faster assisted generation support for Intel Gaudi</a></li><li style="margin-bottom:5px;"><a href="introducing-npc-playground-a-3d-playground-to-interact-with-llm-p-10295.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10295. Introducing NPC-Playground, a 3D playground to interact with LLM-powered NPCs</a></li><li style="margin-bottom:5px;"><a href="launching-the-artificial-analysis-text-to-image-leaderboard-arena-10294.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10294. Launching the Artificial Analysis Text to Image Leaderboard &amp; Arena</a></li><li style="margin-bottom:5px;"><a href="behind-the-tools-that-made-thief-and-system-shock-10293.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10293. Behind the tools that made Thief and System Shock</a></li><li style="margin-bottom:5px;"><a href="introducing-the-hugging-face-embedding-container-for-amazon-sagem-10292.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10292. Introducing the Hugging Face Embedding Container for Amazon SageMaker</a></li><li style="margin-bottom:5px;"><a href="ephyra-a-new-agentic-property-based-testing-library-to-find-the-b-10291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10291. Ephyra: A new agentic property-based testing library to find the bugs you missed</a></li><li style="margin-bottom:5px;"><a href="your-phone-is-a-kubernetes-node-10290.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10290. Your phone is a Kubernetes node</a></li><li style="margin-bottom:5px;"><a href="making-sense-of-this-mess-10289.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10289. Making sense of this mess</a></li><li style="margin-bottom:5px;"><a href="latest-update-webgpu-futhark-on-your-gpu-in-your-browser-10288.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10288. Latest Update: WebGPU - Futhark on your GPU in your browser</a></li><li style="margin-bottom:5px;"><a href="industry-news-putting-rl-back-in-rlhf-10287.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10287. Industry News: Putting RL back in RLHF</a></li><li style="margin-bottom:5px;"><a href="diffusers-welcomes-stable-diffusion-3-10286.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10286. Diffusers welcomes Stable Diffusion 3</a></li><li style="margin-bottom:5px;"><a href="from-deepspeed-to-fsdp-and-back-again-with-hugging-face-accelerat-10285.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10285. From DeepSpeed to FSDP and Back Again with Hugging Face Accelerate</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>

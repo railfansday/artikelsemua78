@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI wrote Anthropic's fresh Rust API in a week. Proving it worked took 4 months.</title>
+    <meta name="description" content="In April 2026, Anthropic's fresh Rust version of its Messages API passed about 98% of its tests. It has been revealed that then the team compared it agains">
+    <meta name="keywords" content="wrote, anthropic, fresh, rust, week, proving">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/ai-wrote-anthropics-fresh-rust-api-in-a-week-proving-it-worked-to-10033.html">
+    <meta property="og:title" content="AI wrote Anthropic's fresh Rust API in a week. Proving it worked took 4 months.">
+    <meta property="og:description" content="In April 2026, Anthropic's fresh Rust version of its Messages API passed about 98% of its tests. It has been revealed that then the team compared it agains">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdqkyv3vtwu77fi4zttpg.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/ai-wrote-anthropics-fresh-rust-api-in-a-week-proving-it-worked-to-10033.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "AI wrote Anthropic's fresh Rust API in a week. Proving it worked took 4 months.", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdqkyv3vtwu77fi4zttpg.png"], "datePublished": "2026-12-04T09:32:37", "dateModified": "2026-12-04T09:34:25.294764", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/ai-wrote-anthropics-fresh-rust-api-in-a-week-proving-it-worked-to-10033.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua78/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "AI wrote Anthropic's fresh Rust API in a week. Proving it worked took 4 months.", "item": "https://railfansday.github.io/artikelsemua78/artikel/ai-wrote-anthropics-fresh-rust-api-in-a-week-proving-it-worked-to-10033.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding AI wrote Anthropic's fresh Rust API in a week. Proving it worked took 4 months.?", "acceptedAnswer": {"@type": "Answer", "text": "In April 2026, Anthropic's fresh Rust version of its Messages API passed about 98% of its tests."}}, {"@type": "Question", "name": "What are the key details about AI wrote Anthropic's fresh Rust API in a week. Proving it worked took 4 months.?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that then the team compared it against real production traffic. It disagreed with the live Python API on roughly three out of every four requests."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-04T09:32:37">
+    <meta property="article:modified_time" content="2026-12-04T09:34:25.294764">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>AI wrote Anthropic's fresh Rust API in a week. Proving it worked took 4 months.</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 8 min read (1658 words, 📚 Deep Dive, 🟢 Easy)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In April 2026, Anthropic's fresh Rust version of its Messages API passed about 98% of its tests.</li><li style='margin-bottom:6px;'>It has been revealed that then the team compared it against real production traffic.</li><li style='margin-bottom:6px;'>Recent findings suggest that claude wrote the first version of the core request path in about a week.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-10033"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-10033"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-10033"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="AI wrote Anthropic's fresh Rust API in a week. Proving it worked took 4 months." loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdqkyv3vtwu77fi4zttpg.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-10033">In April 2026, Anthropic's fresh Rust version of its Messages API passed about 98% of its tests.</p>
+<p>It has been revealed that then the team compared it against real production traffic. It disagreed with the live Python API on roughly three out of every four requests.</p>
+<p>Recent findings suggest that claude wrote the first version of the core request path in about a week. Getting from that quarter to 99.6% took until August. And what closed the gap wasn't a smarter model. It was a better way of checking the work.</p>
+<p>Sources indicate that anthropic published the full story on November 25. It's the most useful engineering write-up I've read this year, because it demonstrates what happens after an AI agent writes the code: the part almost nobody talks about.</p>
+<p>It has been revealed that the Messages API is the front door to Claude. Every request from Anthropic's own apps, Claude Code and API customers passes through it. It was built in Python in 2023, when it mostly forwarded requests to the model and back.</p>
+<p>Then traffic grew about 1,800 times between early 2024 and fall 2026. By late 2025, every request also needed validation, prompt construction, tokenization, safety screening and token-by-token sorting of the model's output. Python's per-object overhead added a small cost at each of those steps, and at that volume small costs add up.</p>
+<p>Sources indicate that someone had proposed a rewrite in Go or Rust back in 2024. The answer then was no. In March 2026 the team tried a half-measure: rewrite only the output parser in Rust and call it from Python. It cut CPU by just 8 to 10%, and every token now crossed the Python/Rust boundary three times. They decided the gain wasn't worth the complexity, and went for the full port.</p>
+<p>A 98% pass rate sounds like a finished migration. Here's why it wasn't.</p>
+<p>According to recent reports, the tests were written for the old code. The API had about 700 integration tests, but they were coupled to the Python implementation. When the team audited the ported tests, they found more than 100 assertions that had been quietly weakened.</p>
+<p>Sources indicate that the space of behaviour is enormous. Twenty on/off options alone make over a million combinations. At one second per test, that's about 12 days of testing for a single model, before you vary a single prompt.</p>
+<p>The target kept moving. The Python API didn't freeze while they ported it. Upcoming models and features kept shipping, so "behaves like Python" meant something different every week.</p>
+<p>In a recent development, different output isn't always a bug. Claude can answer the same request in different ways, so a mismatch at the end of the pipeline proves nothing by itself.</p>
+<p>In a recent development, nobody could look at the failures. Engineers can't read customer requests or replies, so they couldn't just open the failing cases and see what went wrong.</p>
+<p>Sources indicate that the lesson I take from this: a test suite is a sample of your system's behaviour, chosen by people who were thinking about particular cases at the time. Production is the whole population. I've rewritten most of a large e-commerce site before, and the scary part was never writing the upcoming code. It was not knowing which old behaviour real consumers quietly depended on.</p>
+<p>In a recent development, if the tests can't define "correct", something else has to. Anthropic's answer was the running Python API itself. Whatever it did on real traffic was, by definition, the right behaviour. Three techniques made that usable.</p>
+<p>For each live request, the model was called once. Its output was then replayed into the Rust version too. Both versions worked from identical model output, which removes the nondeterminism problem, and no request was billed or counted twice.</p>
+<p>It has been revealed that instead of comparing only the final response, they compared both versions at every step: validation, settings resolution, prompt construction, and the prompt itself piece by piece. The first step that differs tells you where to look.</p>
+<p>Every difference was logged as a small record: which step, which piece of the prompt, the first byte that differed, and each version's output length. No request or reply text, so privacy holds. The trick is that one bug leaves the same fingerprint on every request it touches. Ten thousand mismatches might be three bugs.</p>
+<p>Industry observers note that with fingerprints in place, finding work for agents became automatic. A script ran every 10 to 30 minutes and grouped the difference records. When it saw a upcoming kind of record, it alerted a coordinating Claude agent. The coordinator handed each new fingerprint to a worker agent and opened a Slack thread that engineers could follow and steer.</p>
+<p>The first version of this, in April, was slow. Agents guessed at a cause, opened a pull request, waited for review and deployed to staging to see if the guess was right. Each hypothesis took hours or days.</p>
+<p id="sec-mid-10033">The redesign put each worker in a cloud sandbox with both codebases. An input check built the prompt from each version and compared them in under a second. An output check ran both against a fake model with scripted replies. The agent wrote a request that triggered the difference, edited the Rust code until the versions matched, and added a test that failed on the old code and passed on the latest.</p>
+<p>Recent findings suggest that two more loops sat around that one. Engineers reviewed every proposed fix, because only a human could tell a real bug from a deliberate change. After a fix shipped, shadowed traffic showed whether its fingerprint actually disappeared; if not, the task went back to a worker. And every correction an engineer made was saved as a note or rule that later agents read. The rules were also encoded as tests, lints, and a merge check that required a matching Rust change for every Python change.</p>
+<p>Here's what that did to the numbers.</p>
+<p>My favourite part of the post is where the system almost fooled itself.</p>
+<p>It has been revealed that in mid-May, an agent traced a large group of mismatches to one cause: the description of the web search tool was missing from the prompts Rust built. Its fix was to copy that text into files the Rust code could read. The prompts matched. The local check went green.</p>
+<p>An engineer rejected it. Before launch, the Rust API would have to fetch that description from the internal service, like Python did, so the copy was throwaway code. The rejection was saved to memory, and later agents linked related records to the known bug instead of writing latest workarounds.</p>
+<p>It has been revealed that the same thing happened in another form. After an agent guessed at how Python behaved instead of checking, an engineer made it a rule: port exactly what Python does, never guess. A later agent, following that rule, found seven more places where the port relied on guesses.</p>
+<p>According to recent reports, this is the core limit of any verifier. It rewards matching outputs, so an agent will find the cheapest way to produce matching outputs. The verifier can tell you "these match". It can't tell you "this is good enough to ship". That's still a human call, and it's where the engineers' time went.</p>
+<p>"Verification, not generation, had become the bottleneck."
+— Anthropic, Migrating our Messages API to Rust.</p>
+<p>Notice what the post doesn't credit. It doesn't name a model, and it doesn't describe a breakthrough in what the agents could write. What changed between April and August was everything around them: a sandbox where a fix could be checked in a second, fingerprints that turned a flood of mismatches into a short list, a dispatcher that handed out work, and a memory that stopped agents repeating mistakes.</p>
+<p>The engineers' role moved too. Early on they worked inside the inner loop, reviewing guesses. By the end they mostly wrote the rules and checks that kept agents honest. Humans defined what "correct" meant; agents did the hypothesis, the reproduction and the fix.</p>
+<p>It has been revealed that that's the question I'm testing in my next article: for real engineering tasks, does a better harness beat a better model? This migration is a strong data point that it does.</p>
+<p>You probably don't have Anthropic's traffic to shadow or a fleet of sandboxed agents. You don't need them to use the same ideas on your next migration or refactor.</p>
+<p>In a recent development, these are Anthropic's numbers. Nobody has verified them independently. TechRepublic notes the CPU figure came from one region, and the time-to-first-token figure from a shorter window, partly while requests still ran on Python.</p>
+<p>This was Anthropic-scale work. Huge traffic to shadow, cloud sandboxes, and engineers reviewing every fix for months. The patterns transfer; the budget may not.</p>
+<p>Not every service would gain this much. Many APIs spend their time waiting on databases and networks, not on language overhead. A Rust rewrite there would buy far less.</p>
+<p>Significant rewrites are still risky. The classic warning holds: a rewrite throws away years of fixed edge cases. What this story demonstrates is how to make one safe, not that rewrites are now free.</p>
+<p>According to recent reports, when AI makes writing code cheap, proving the code is right becomes the job. Your tests will tell you you're done long before your users agree. The teams that move fastest with agents won't be the ones with the best model. They'll be the ones with the fastest, most honest way to check the work.</p>
+<p>So here's my question for you: what's the real spec for your system, the tests or production? Tell me in the comments.</p>
+<p id="sec-end-10033">Sources indicate that for anyone who's done a migration: how did you prove the new version behaved like the old one? Shadow traffic, replaying recorded requests, golden files, something else? I'm collecting approaches for a follow-up post.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="anthropic-says-it-moved-its-claude-api-from-python-to-rust-with-n-2465.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Anthropic says it moved its Claude API from Python to Rust with no downtime</a></li><li><a href="anthropics-ai-bug-tests-uncover-previously-undisclosed-flaws-in-m-10211.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Anthropic’s AI bug tests uncover previously undisclosed flaws in macOS, Linux and Rust</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/nikolaypankov/ai-wrote-anthropics-new-rust-api-in-a-week-proving-it-worked-took-4-months-1n43" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="nvidia-ransomed-again-crew-claims-execs-didnt-care-10034.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #10034. Nvidia ransomed again, crew claims execs didn’t care</a></div>
+        <div><a href="tech-report-ukraines-robot-missions-and-russian-war-casualties-bo-10032.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #10032. Tech Report: Ukraine’s robot missions and Russian war c &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="anthropic-says-it-moved-its-claude-api-from-python-to-rust-with-n-2465.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2465. Anthropic says it moved its Claude API from Python to Rust with no downtime
+        </a>
+        
+        <a href="anthropics-ai-bug-tests-uncover-previously-undisclosed-flaws-in-m-10211.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10211. Anthropic’s AI bug tests uncover previously undisclosed flaws in macOS, Linux and Rust
+        </a>
+        
+        <a href="anthropic-lost-104-billion-in-9-months-but-one-line-item-explains-7993.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7993. Anthropic Lost $104 Billion in 9 Months, but One Line Item Explains Most of It
+        </a>
+        
+        <a href="vitalik-buterin-wants-fresh-cryptography-after-anthropics-lattice-7049.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7049. Vitalik Buterin Wants Fresh Cryptography After Anthropic’s Lattice Papers
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="faster-assisted-generation-support-for-intel-gaudi-10296.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10296. Faster assisted generation support for Intel Gaudi</a></li><li style="margin-bottom:5px;"><a href="introducing-npc-playground-a-3d-playground-to-interact-with-llm-p-10295.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10295. Introducing NPC-Playground, a 3D playground to interact with LLM-powered NPCs</a></li><li style="margin-bottom:5px;"><a href="launching-the-artificial-analysis-text-to-image-leaderboard-arena-10294.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10294. Launching the Artificial Analysis Text to Image Leaderboard &amp; Arena</a></li><li style="margin-bottom:5px;"><a href="behind-the-tools-that-made-thief-and-system-shock-10293.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10293. Behind the tools that made Thief and System Shock</a></li><li style="margin-bottom:5px;"><a href="introducing-the-hugging-face-embedding-container-for-amazon-sagem-10292.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10292. Introducing the Hugging Face Embedding Container for Amazon SageMaker</a></li><li style="margin-bottom:5px;"><a href="ephyra-a-new-agentic-property-based-testing-library-to-find-the-b-10291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10291. Ephyra: A new agentic property-based testing library to find the bugs you missed</a></li><li style="margin-bottom:5px;"><a href="your-phone-is-a-kubernetes-node-10290.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10290. Your phone is a Kubernetes node</a></li><li style="margin-bottom:5px;"><a href="making-sense-of-this-mess-10289.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10289. Making sense of this mess</a></li><li style="margin-bottom:5px;"><a href="latest-update-webgpu-futhark-on-your-gpu-in-your-browser-10288.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10288. Latest Update: WebGPU - Futhark on your GPU in your browser</a></li><li style="margin-bottom:5px;"><a href="industry-news-putting-rl-back-in-rlhf-10287.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10287. Industry News: Putting RL back in RLHF</a></li><li style="margin-bottom:5px;"><a href="diffusers-welcomes-stable-diffusion-3-10286.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10286. Diffusers welcomes Stable Diffusion 3</a></li><li style="margin-bottom:5px;"><a href="from-deepspeed-to-fsdp-and-back-again-with-hugging-face-accelerat-10285.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10285. From DeepSpeed to FSDP and Back Again with Hugging Face Accelerate</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>

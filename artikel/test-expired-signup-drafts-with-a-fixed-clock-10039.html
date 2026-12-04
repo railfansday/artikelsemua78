@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Expired Signup Drafts With a Fixed Clock</title>
+    <meta name="description" content="When I proposal a rollout of xCaptcha on a form the team operates, I start with one behavior I can actually reproduce. Consider an old unsubmitted form sti">
+    <meta name="keywords" content="test, expired, signup, drafts, fixed, clock">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/test-expired-signup-drafts-with-a-fixed-clock-10039.html">
+    <meta property="og:title" content="Test Expired Signup Drafts With a Fixed Clock">
+    <meta property="og:description" content="When I proposal a rollout of xCaptcha on a form the team operates, I start with one behavior I can actually reproduce. Consider an old unsubmitted form sti">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Flqyktmqkzn8evmwhq5to.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/test-expired-signup-drafts-with-a-fixed-clock-10039.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Test Expired Signup Drafts With a Fixed Clock", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Flqyktmqkzn8evmwhq5to.png"], "datePublished": "2026-12-04T09:31:50", "dateModified": "2026-12-04T09:34:26.176404", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/test-expired-signup-drafts-with-a-fixed-clock-10039.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua78/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Test Expired Signup Drafts With a Fixed Clock", "item": "https://railfansday.github.io/artikelsemua78/artikel/test-expired-signup-drafts-with-a-fixed-clock-10039.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Test Expired Signup Drafts With a Fixed Clock?", "acceptedAnswer": {"@type": "Answer", "text": "When I proposal a rollout of xCaptcha on a form the team operates, I start with one behavior I can actually reproduce. Consider an old unsubmitted form still open when a person returns to their browser. This article walks through a local Python fixture, the first-party staging review I would pair wi"}}, {"@type": "Question", "name": "What are the key details about Test Expired Signup Drafts With a Fixed Clock?", "acceptedAnswer": {"@type": "Answer", "text": "The symptom I want the team to be able to reproduce is straightforward: a test suite passes quickly in CI, but a draft restored at the boundary gets the wrong message. A conversation usually starts with that observation, while the engineering ticket is written more broadly. I would put the exact sym"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T09:31:50">
+    <meta property="article:modified_time" content="2026-12-04T09:34:26.176404">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Test Expired Signup Drafts With a Fixed Clock</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 9 min read (1711 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>When I proposal a rollout of xCaptcha on a form the team operates, I start with one behavior I can actually reproduce.</li><li style='margin-bottom:6px;'>The symptom I want the team to be able to reproduce is straightforward: a test suite passes quickly in CI, but a draft restored at the boundary gets the wrong message.</li><li style='margin-bottom:6px;'>Industry observers note that the first boundary is one ordinary application draft, its expiry time and the application clock.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-10039"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-10039"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-10039"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Test Expired Signup Drafts With a Fixed Clock" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Flqyktmqkzn8evmwhq5to.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-10039">When I proposal a rollout of xCaptcha on a form the team operates, I start with one behavior I can actually reproduce. Consider an old unsubmitted form still open when a person returns to their browser. This article walks through a local Python fixture, the first-party staging review I would pair with it, and the evidence I would keep for the person who will make the next decision.</p>
+<p>The symptom I want the team to be able to reproduce is straightforward: a test suite passes quickly in CI, but a draft restored at the boundary gets the wrong message. A conversation usually starts with that observation, while the engineering ticket is written more broadly. I would put the exact symptom at the top of the test plan and describe which component owns the observable outcome. Then a person reading the test can tell whether they saw the same failure, a separate failure, or a missing prerequisite at an earlier step.</p>
+<p>Industry observers note that the first boundary is one ordinary application draft, its expiry time and the application clock. That definition belongs beside screenshots and exported results. A related capture taken in another form, time window or build can help someone investigate. It needs a label explaining why the capture belongs to a different scope. Put the tested form and build in the filename or test metadata when they can be shared, and use invented data in any material that leaves the team.</p>
+<p>According to recent reports, what would a regression look like if the only thing that changed was the application state? One weak proxy comes up promptly: browser wall time and a periodic refresh do not express the application’s policy at the exact boundary. Write the weaker claim separately and decide whether it is worth retaining as a diagnostic. When a dashboard combines health, timing and outcome into one color or word, ask which of those things a person is expected to rely on when they decide what to do next.</p>
+<p>Give the draft a strict expiry and keep draft lifetime distinct from verification. A local draft may retain permitted input for editing, while submission still follows normal server requirements.</p>
+<p>In a recent development, I start with draft creation time, expiry time and whether the application recognizes that it is still open. The fixture captures the smallest amount of information that changes the classification. Each record represents a specific claim at that scope. The application’s stable IDs and versions can make the real sample reproducible, but the toy test uses deliberately short invented values. That gives a reviewer room to explain which input they changed and what evidence would have to exist before making the same edit in a real investigation.</p>
+<p>Industry observers note that put the acceptance note in plain language. The expected explanatory message appears at expiry and the protected action remains subject to the normal server rules. Read that note to the person who owns the neighboring system and ask which facts they can verify independently. It is normal for a browser, test runner and server record to have different access to the evidence. The criterion should say where someone can find the decisive observation and who owns the next step if the sources disagree.</p>
+<p>Test two things through different interfaces. Use the local Python example as an executable description of the decision. In the real staging walk-through, verify the browser outcome from the same surface a person would use. A successful assertion can confirm the chosen rule for the supplied inputs. It takes direct observation to assess what a user encountered in their browser or what an application persisted in the ordinary workflow.</p>
+<p>In a recent development, this fixture uses invented values for draft creation time, expiry time and whether the application recognizes that it is still open. Save it as check_form.py and run python check_form.py. Its decision function has no network calls or credentials. It describes one application-owned decision around a verification step and keeps the protected operation outside the program.</p>
+<p>The four assertions below capture different observations at the same boundary: one ordinary application draft, its expiry time and the application clock. The output was produced by running the program locally. Use it as a compact expectation table when you inspect the corresponding behavior in your own staging application. The expected explanatory message appears at expiry and the protected action remains subject to the normal server rules.</p>
+<p>According to recent reports, one second left. Run the fixture with the input values (100, 160, 159, False). The expected result is 'show editable draft'. This provides a reference outcome to compare with the other controlled inputs.</p>
+<p>According to recent reports, at exact expiry. Run the fixture with the input values (100, 160, 160, False). The expected result is 'show draft expired'. Preserve this case when refactoring, since it changes a fact the rule deliberately checks.</p>
+<p>Reviewed submission is already recorded. Run the fixture with the input values (100, 160, 170, True). The expected result is 'show submitted view'. Record this outcome separately in review, where the underlying evidence can be checked.</p>
+<p id="sec-mid-10039">Clock disagrees with creation time. Run the fixture with the input values (100, 160, 99, False). The expected result is 'inspect clock evidence'. Keep this fixture with the rule so a later reviewer can reproduce the last comparison.</p>
+<p>Sources indicate that in a staging session, inject an application clock into the local verification-adjacent component and open fixtures one second before and at expiry. Start with a clean test session and record the version of the form before creating the failure. If a state must be delayed, inject that condition through the application’s own test double or use a built-in browser test setting. Keep the normal server-side verification in place. Review which evidence is about the visible form and which evidence is about the result the application has actually committed.</p>
+<p>Recent findings suggest that write a three-line observation log that names draft version and an observed render time. Capture what you expected to observe before you run the case. For the second line, preserve what actually happened even if you suspect it came from an unrelated defect. Use the third line to state which observation would change the interpretation. This gives another reviewer a precise place to begin and keeps the first explanation from becoming a fact by repetition.</p>
+<p>Run a known good version first when it is available. In the second run, vary the one input that represents the failure at the documented scope. Then try a case in which the evidence was unavailable to the observer. The output for that third case should remain useful. A person should be able to tell what remains unknown, whether another observation is expected, and how to ask for help without starting a duplicate workflow.</p>
+<p>Industry observers note that I would ask the form lifecycle owner to describe what they would do if a later observation disagrees with the first. An updated measurement may be valid at a new version or later cutoff. Keep the dated first judgment and consider the later record under its own scope before editing a report. Where readers might have used the old conclusion, leave a short note explaining which decision changed and what new evidence triggered the change.</p>
+<p>It has been revealed that check the transition from plausible to actionable. Suppose the team is still investigating an old unsubmitted form still open when a person returns to their browser. Write separate dispositions for the observed behavior, the evidence that is unavailable, and any decision the owner actually made. Combining those lines can make an incident appear resolved once someone finds a promising explanation. The reviewer needs a reason they can point to, and a tested action they can take under the ordinary form rules.</p>
+<p>Sources indicate that A real review often takes more than one session. Choose a durable home for the minimized input, expected result, observed result and relevant versions. Use date and scope together so a good test result is still interpretable after the rollout expands. A broadly visible summary can describe the outcome, while a restricted evidence reference can remain with the people authorized to review it.</p>
+<p>Keep one decision gate small enough to run on every meaningful form change. Give it an owner and an input contract. For this case the contract starts with draft creation time, expiry time and whether the application recognizes that it is still open. Review changes to that contract when the application starts accepting another source or new presentation state. Add a new reviewed example for the changed contract so a future reader can see which requirement produced the difference.</p>
+<p>A CI job can run the Python example with the standard library. Use a named test step and keep the reported cases short enough to read in a failed run. A staging review can then exercise the real application and capture a compact acceptance record. If the automated test passes and the staging observation fails, keep both pieces of evidence. The next engineer can see where the model and the observed application began to disagree.</p>
+<p>Recent findings suggest that when this becomes a recurring check, have somebody unfamiliar with the initial incident rerun it using only the written instructions. Ask them to point to the observation that would change their decision. If they need an undocumented data source, a hidden environment setting or a message from the original developer, add that prerequisite to the test plan or find a stable observable substitute.</p>
+<p>According to recent reports, review xCaptcha for the form you operate, then pick one change that the form lifecycle owner can exercise in staging. Agree on the observed evidence and the expected review outcome before shipping. The expected explanatory message appears at expiry and the protected action remains subject to the normal server rules.</p>
+<p>Recent findings suggest that prepared with AI assistance. The code was run on local synthetic data. The example illustrates the reporting method. It makes no claim about measured service performance.</p>
+<p>Keep Localized Verification Messages Out of the Durable Application Record applies the same distinction between a state and its presentation to localization.</p>
+<p id="sec-end-10039">Build a Verification Incident Timeline From Three Different Clocks highlights how to interpret evidence from different layers of an application.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-five-insurers-sue-to-void-900k-yacht-policy-over-ex-456.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Five insurers sue to void $900K yacht policy over expired tag</a></li><li><a href="tether-just-got-fixed-rate-loans-on-morpho-midnight-details-insid-9660.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tether just got fixed-rate loans on Morpho Midnight — Details inside!</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/gresiuseo/test-expired-signup-drafts-with-a-fixed-clock-54h8" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="aws-gives-ai-coding-agents-their-own-postgresql-playgrounds-10040.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #10040. AWS gives AI coding agents their own PostgreSQL playgro</a></div>
+        <div><a href="industry-news-the-home-office-boom-moved-from-the-desk-to-the-acc-10038.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #10038. Industry News: The home-office boom moved from the desk &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-xiaomi-18-pro-maxs-7050-mah-battery-sounds-impressive-bu-10221.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10221. Breaking: Xiaomi 18 Pro Max’s 7,050 mAh battery sounds impressive, but does that actually translate to more longevity? I did a simple battery test to find out
+        </a>
+        
+        <a href="grabbing-the-iphone-duo-for-the-holidays-test-these-features-out--10091.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10091. Grabbing the iPhone Duo for the Holidays? Test These Features Out First at the Apple Store.
+        </a>
+        
+        <a href="tether-just-got-fixed-rate-loans-on-morpho-midnight-details-insid-9660.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9660. Tether just got fixed-rate loans on Morpho Midnight — Details inside!
+        </a>
+        
+        <a href="latest-update-anthropic-puts-quantum-safe-encryption-to-test-as-s-9606.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9606. Latest Update: Anthropic puts quantum-safe encryption to test as Senetas makes case for agility
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="faster-assisted-generation-support-for-intel-gaudi-10296.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10296. Faster assisted generation support for Intel Gaudi</a></li><li style="margin-bottom:5px;"><a href="introducing-npc-playground-a-3d-playground-to-interact-with-llm-p-10295.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10295. Introducing NPC-Playground, a 3D playground to interact with LLM-powered NPCs</a></li><li style="margin-bottom:5px;"><a href="launching-the-artificial-analysis-text-to-image-leaderboard-arena-10294.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10294. Launching the Artificial Analysis Text to Image Leaderboard &amp; Arena</a></li><li style="margin-bottom:5px;"><a href="behind-the-tools-that-made-thief-and-system-shock-10293.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10293. Behind the tools that made Thief and System Shock</a></li><li style="margin-bottom:5px;"><a href="introducing-the-hugging-face-embedding-container-for-amazon-sagem-10292.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10292. Introducing the Hugging Face Embedding Container for Amazon SageMaker</a></li><li style="margin-bottom:5px;"><a href="ephyra-a-new-agentic-property-based-testing-library-to-find-the-b-10291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10291. Ephyra: A new agentic property-based testing library to find the bugs you missed</a></li><li style="margin-bottom:5px;"><a href="your-phone-is-a-kubernetes-node-10290.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10290. Your phone is a Kubernetes node</a></li><li style="margin-bottom:5px;"><a href="making-sense-of-this-mess-10289.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10289. Making sense of this mess</a></li><li style="margin-bottom:5px;"><a href="latest-update-webgpu-futhark-on-your-gpu-in-your-browser-10288.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10288. Latest Update: WebGPU - Futhark on your GPU in your browser</a></li><li style="margin-bottom:5px;"><a href="industry-news-putting-rl-back-in-rlhf-10287.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10287. Industry News: Putting RL back in RLHF</a></li><li style="margin-bottom:5px;"><a href="diffusers-welcomes-stable-diffusion-3-10286.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10286. Diffusers welcomes Stable Diffusion 3</a></li><li style="margin-bottom:5px;"><a href="from-deepspeed-to-fsdp-and-back-again-with-hugging-face-accelerat-10285.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10285. From DeepSpeed to FSDP and Back Again with Hugging Face Accelerate</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>

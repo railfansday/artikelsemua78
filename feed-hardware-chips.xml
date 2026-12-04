@@ -4,97 +4,101 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua78/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Thu, 03 Dec 2026 14:47:45 -0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 09:38:12 -0000</lastBuildDate>
     
             <item>
-                <title>Breaking: Controlling Language Model Generation with NVIDIA's LogitsProcessorZoo</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/breaking-controlling-language-model-generation-with-nvidias-logit-9177.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/breaking-controlling-language-model-generation-with-nvidias-logit-9177.html</guid>
-                <description>In a recent development, generating text with language models often involves selecting the next token based on a distribution of probabilities. A straightforward approach like greedy search selects the most probable token, but this can result in generic or repetitive outputs. To ...</description>
+                <title>Faster assisted generation support for Intel Gaudi</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/faster-assisted-generation-support-for-intel-gaudi-10296.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/faster-assisted-generation-support-for-intel-gaudi-10296.html</guid>
+                <description>It has been revealed that as model sizes grow, Generative AI implementations require significant inference resources. This not only increases the cost per generation, but also increases the power consumption used to serve such requests. It has been revealed that inference optimiz...</description>
             </item>
             <item>
-                <title>Latest Update: Visualize and understand GPU memory in PyTorch</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/latest-update-visualize-and-understand-gpu-memory-in-pytorch-9172.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/latest-update-visualize-and-understand-gpu-memory-in-pytorch-9172.html</guid>
-                <description>You must be familiar with this message 🤬:. Sources indicate that while it's easy to see that GPU memory is full, understanding why and how to fix it can be more challenging. In this tutorial, we'll go step by step on how to visualize and understand GPU memory usage in PyTorch dur...</description>
+                <title>Latest Update: WebGPU - Futhark on your GPU in your browser</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/latest-update-webgpu-futhark-on-your-gpu-in-your-browser-10288.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/latest-update-webgpu-futhark-on-your-gpu-in-your-browser-10288.html</guid>
+                <description>Sources indicate that part of the Futhark dream is the ability to run high-level array programs on any
+parallel machine. We are still pretty far from that dream entering the waking
+world, but after merging an experimental WebGPU
+backend, we can at least run
+Futhark code in browse...</description>
             </item>
             <item>
-                <title>Nvidia VP who had affair with Jensen Huang on leave, report claims</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/nvidia-vp-who-had-affair-with-jensen-huang-on-leave-report-claims-9171.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/nvidia-vp-who-had-affair-with-jensen-huang-on-leave-report-claims-9171.html</guid>
-                <description>Recent findings suggest that the revelation of Jensen Huang’s relationship with Nvidia Healthcare Vice President Kimberly Powell seemed like one of the reasons for his departure from the tech giant he founded, as he resigned shortly after it became widely reported. Now, it seems ...</description>
+                <title>Latest Update: Accelerating Protein Language Model ProtST on Intel Gaudi 2</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/latest-update-accelerating-protein-language-model-protst-on-intel-10273.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/latest-update-accelerating-protein-language-model-protst-on-intel-10273.html</guid>
+                <description>Sources indicate that protein Language Models (PLMs) have emerged as potent tools for predicting and designing protein structure and function. At the International Conference on Machine Learning 2023 (ICML), MILA and Intel Labs released ProtST, a pioneering multi-modal language m...</description>
             </item>
             <item>
-                <title>US lawmaker indicates Nvidia kept tech abroad to win China’s Mellanox approval</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/us-lawmaker-indicates-nvidia-kept-tech-abroad-to-win-chinas-mella-9168.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/us-lawmaker-indicates-nvidia-kept-tech-abroad-to-win-chinas-mella-9168.html</guid>
-                <description>Nvidia agreed to keep critical technology out of the US as a condition of China approving its 2020 purchase of Israeli networking firm Mellanox, according to a senior US lawmaker. John Moolenaar, who chairs the House Select Committee on China, made the claim on Wednesday, Reuters...</description>
+                <title>Serverless Inference with Hugging Face and NVIDIA NIM</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/serverless-inference-with-hugging-face-and-nvidia-nim-10238.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/serverless-inference-with-hugging-face-and-nvidia-nim-10238.html</guid>
+                <description>According to recent reports, enhancement: This service is deprecated and no longer available as of April 10th, 2025. For an alternative, you should consider Inference Providers. In a recent development, today, we are thrilled to announce the launch of Hugging Face NVIDIA NIM API ...</description>
             </item>
             <item>
-                <title>AMD CTO indicates high RAM prices ‘will free up more memory for servers’ as desktop PC market declines</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/amd-cto-indicates-high-ram-prices-will-free-up-more-memory-for-se-9160.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/amd-cto-indicates-high-ram-prices-will-free-up-more-memory-for-se-9160.html</guid>
-                <description>AMD's Chief Technology Officer Mark Papermaster says that a decline in the consumer market due to the memory crisis will "free up more memory for servers." Papermaster spoke alongside AMD's Jean Hu, Chief Financial Officer, at the UBS Global Technology and AI Conference about AMD...</description>
+                <title>GameStop’s 14,000-item eBay auction of gaming memorabilia reaches $100 million</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/gamestops-14000-item-ebay-auction-of-gaming-memorabilia-reaches-1-10190.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/gamestops-14000-item-ebay-auction-of-gaming-memorabilia-reaches-1-10190.html</guid>
+                <description>GameStop, the gaming retailer that owned and ran the Game Informer magazine from 2000 to 2024, has announced that it's auctioning off a huge collection of gaming memorabilia. The sale of what it's calling the Game Informer Vault is available as a single collection via eBay, with ...</description>
             </item>
             <item>
-                <title>Latest Update: Leaked AMD Zen 6 'Olympic Ridge' overclocking features reveal per-chiplet control and individual core clock floors — potentially significant features for stability and higher overclocking limits</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/latest-update-leaked-amd-zen-6-olympic-ridge-overclocking-feature-9153.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/latest-update-leaked-amd-zen-6-olympic-ridge-overclocking-feature-9153.html</guid>
-                <description>HYDRA AMD overclocking tool developer Yuri Bubliy has shared details on AMD Zen 6 overclocking features on his Patreon. The leak claims AMD's next consumer CPUs will ship with features to expand overclocking to control chiplets independently. Bubliy’s investigation into the Zen 6...</description>
+                <title>Latest Update: Save $90 on this 3-item gaming combo with Ryzen 7 5800X3D, 32GB RAM, and Asus TUF Gaming motherboard from Newegg</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/latest-update-save-90-on-this-3-item-gaming-combo-with-ryzen-7-58-10188.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/latest-update-save-90-on-this-3-item-gaming-combo-with-ryzen-7-58-10188.html</guid>
+                <description>Black Friday and Cyber Monday are squarely in the rearview mirror. If you didn’t have a chance to buy some of the great deals we found, there’s still hope. While there aren’t any DDR5-based combos available right now, there are a couple of solid AM4-based options that are still p...</description>
             </item>
             <item>
-                <title>New open-source Linux Nvidia GPU driver unlocks hidden performance and features</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/new-open-source-linux-nvidia-gpu-driver-unlocks-hidden-performanc-9137.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/new-open-source-linux-nvidia-gpu-driver-unlocks-hidden-performanc-9137.html</guid>
-                <description>In a recent development, it's the age of software reverse-engineering and AI-assisted reimplementations, and now the time has come for the Nvidia Linux driver. A new challenger appeared, in the form of the Nvdriver project, only a handful of days old. The project is meant to repl...</description>
+                <title>Optimize and deploy with Optimum-Intel and OpenVINO GenAI</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/optimize-and-deploy-with-optimum-intel-and-openvino-genai-10183.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/optimize-and-deploy-with-optimum-intel-and-openvino-genai-10183.html</guid>
+                <description>Deploying Transformers models at the edge or client-side requires careful consideration of performance and compatibility. Python, though powerful, is not always ideal for such deployments, especially in environments dominated by C++. This blog will guide you through optimizing an...</description>
             </item>
             <item>
-                <title>Save $730 on a 4K-ready RTX 5070 Ti gaming PC right now, only $2,479</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/save-730-on-a-4k-ready-rtx-5070-ti-gaming-pc-right-now-only-2479-9132.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/save-730-on-a-4k-ready-rtx-5070-ti-gaming-pc-right-now-only-2479-9132.html</guid>
-                <description>There's a serious deal to be had right now on a 4K-capable gaming rig from CyberPowerPC. You can pick up this CyberPowerPC Gamer Supreme gaming PC for $2,479.99. This rig ships with the powerhouse Nvidia GeForce RTX 5070 Ti GPU, along with 32GB of DDR5 RAM and 2TB of SSD storage,...</description>
+                <title>Industry News: Congressman accuses Nvidia, Trump of violating constitutional restrictions on GPU export fees to China — ‘They were trying to do something illegal,’ notes Gregory Meeks</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/industry-news-congressman-accuses-nvidia-trump-of-violating-const-10182.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/industry-news-congressman-accuses-nvidia-trump-of-violating-const-10182.html</guid>
+                <description>Industry observers note that gregory Meeks, a high-ranking member of the United States House Committee on Foreign Affairs, is accusing the Trump administration of evading constitutional restrictions and Nvidia of a questionable contribution to Trump's White House ballroom project...</description>
             </item>
             <item>
-                <title>Canadian Mounties raid home of unwitting occupant hosting North Korean laptop farm</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/canadian-mounties-raid-home-of-unwitting-occupant-hosting-north-k-9103.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/canadian-mounties-raid-home-of-unwitting-occupant-hosting-north-k-9103.html</guid>
-                <description>A British Columbia homeowner was thrown in jail for a day after a dozen Canadian Mounties tore through their apartment earlier this year, reports CBC. The seemingly unwitting townhouse owner was earning a fifth of the income stream from what turned out to be a North Korean (NK) l...</description>
+                <title>Tech Report: M7 chip release date: Here’s the rumored timing and first products</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-m7-chip-release-date-heres-the-rumored-timing-and-fir-10168.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-m7-chip-release-date-heres-the-rumored-timing-and-fir-10168.html</guid>
+                <description>According to recent reports, apple just debuted its first M6 products this fall, but reporting indicates the next-generation M7 chip will launch on an accelerated timeline. Here’s the expected M7 launch timing and first products. Apple’s M6 chip has only been available for a few ...</description>
             </item>
             <item>
-                <title>Nvidia made a secret agreement with the Chinese Communist Party, House Select claims</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/nvidia-made-a-secret-agreement-with-the-chinese-communist-party-h-9096.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/nvidia-made-a-secret-agreement-with-the-chinese-communist-party-h-9096.html</guid>
-                <description>Congressional interviews with Nvidia chief executive Jensen Huang and general counsel Tim Teter this week raised many questions about the firm's export control compliance, specifically, as well as its general attitude towards U.S. national security. Not only did Huang take his pe...</description>
+                <title>Introducing the AMD 5th Gen EPYC™ CPU</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/introducing-the-amd-5th-gen-epyc-cpu-10146.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/introducing-the-amd-5th-gen-epyc-cpu-10146.html</guid>
+                <description>Industry observers note that AMD has just unveiled its 5th generation of server-grade EPYC CPU based on Zen5 architecture - also known as Turin. It provides a significant boost in performance, especially with a higher number of core count reaching up to 192 and 384 threads. From ...</description>
             </item>
             <item>
-                <title>Level up your PC setup with $30 off the Logitech G Pro X2 Superstrike gaming mouse</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/level-up-your-pc-setup-with-30-off-the-logitech-g-pro-x2-superstr-9059.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/level-up-your-pc-setup-with-30-off-the-logitech-g-pro-x2-superstr-9059.html</guid>
-                <description>Sources indicate that SAVE $30: As of Dec. 2, get the Logitech G Pro X2 Superstrike Wireless Gaming Mouse for $149.99 at Amazon, down from its usual price of $179.99. That's a discount of 17%. It has been revealed that your favorite PC games are best played with a mouse that can ...</description>
+                <title>Senators Grill Nvidia CEO Jensen Huang on Chip Smuggling, Affairs and Trump</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/senators-grill-nvidia-ceo-jensen-huang-on-chip-smuggling-affairs--10085.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/senators-grill-nvidia-ceo-jensen-huang-on-chip-smuggling-affairs--10085.html</guid>
+                <description>In a recent development, newly reinstated Nvidia CEO Jensen Huang struggled to answer questions while testifying on Thursday before the US Senate’s Banking, Housing and Urban Affairs Committee. Senators asked about Nvidia’s security practices, including how it does (or doesn’t) p...</description>
             </item>
             <item>
-                <title>Apples most affordable laptop is back in stock and $100 off</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/apples-most-affordable-laptop-is-back-in-stock-and-100-off-9043.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/apples-most-affordable-laptop-is-back-in-stock-and-100-off-9043.html</guid>
-                <description>It has been revealed that TL;DR: The Apple 2026 MacBook Neo (256GB) is back in stock at Amazon for $599 (down from $699). That's a 14% discount, or $100 in savings, on Mashable's pick for the best budget MacBook. I've had my eye on the MacBook Neo, mostly because my poor impulse ...</description>
+                <title>Nvidia ransomed again, crew claims execs didn’t care</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/nvidia-ransomed-again-crew-claims-execs-didnt-care-10034.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/nvidia-ransomed-again-crew-claims-execs-didnt-care-10034.html</guid>
+                <description>Proprietary chip-related software, Meta and other customer projects, and Vera Rubin platform details purportedly swiped. Nvidia is facing fresh data theft claims from another ransomware crew, which states most of the executives and employees it purportedly contacted indicated lit...</description>
             </item>
             <item>
-                <title>Congress Isn’t Going to Be Done With Jensen Huang and Nvidia Anytime Soon</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/congress-isnt-going-to-be-done-with-jensen-huang-and-nvidia-anyti-9038.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/congress-isnt-going-to-be-done-with-jensen-huang-and-nvidia-anyti-9038.html</guid>
-                <description>Following Nvidia CEO Jensen Huang’s Tuesday deposition, Democrats are already planning to ramp up investigations into the organization’s dealings with Singaporean tech firm Megaspeed next year. During the closed-door questioning, Huang reportedly claimed ignorance about how many ...</description>
+                <title>Twitch’s new CEO notes gaming prepared him to become an executive</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/twitchs-new-ceo-notes-gaming-prepared-him-to-become-an-executive-10009.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/twitchs-new-ceo-notes-gaming-prepared-him-to-become-an-executive-10009.html</guid>
+                <description>Stephen Gillett, who is taking over the top job at Twitch, once published a blog post titled ‘How Gaming Prepared Me for the Business World.’﻿. Stephen Gillett, who is taking over the top job at Twitch, once published a blog post titled ‘How Gaming Prepared Me for the Business Wo...</description>
             </item>
             <item>
-                <title>Explore Grand Theft Auto VI in private with $40 off the Sony Inzone H9 gaming headset</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/explore-grand-theft-auto-vi-in-private-with-40-off-the-sony-inzon-9030.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/explore-grand-theft-auto-vi-in-private-with-40-off-the-sony-inzon-9030.html</guid>
-                <description>Industry observers note that SAVE $40: As of Dec. 2, get the Sony Inzone H9 Wireless Gaming Headset for $138 at Amazon, down from its usual price of $178. That's a discount of 22%. In a recent development, if you've been spending most of your time in Grand Theft Auto VI's neon-so...</description>
+                <title>Tech Report: Nasdaq leads mixed US stock close as Nvidia slips</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/tech-report-nasdaq-leads-mixed-us-stock-close-as-nvidia-slips-9840.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/tech-report-nasdaq-leads-mixed-us-stock-close-as-nvidia-slips-9840.html</guid>
+                <description>In a recent development, the major US stock indices closed mixed on Thursday after all five traded lower on the day. The Dow was down 521.28 points at the low and recovered 420.42 points from there, but sellers kept it in negative territory all session. The Nasdaq 100 went from d...</description>
             </item>
             <item>
-                <title>Asus ROG Xbox Ally X20 Anniversary Bundle Review: Gaming Handheld Luxury</title>
-                <link>https://railfansday.github.io/artikelsemua78/artikel/asus-rog-xbox-ally-x20-anniversary-bundle-review-gaming-handheld--8946.html</link>
-                <guid>https://railfansday.github.io/artikelsemua78/artikel/asus-rog-xbox-ally-x20-anniversary-bundle-review-gaming-handheld--8946.html</guid>
-                <description>The first-ever Xbox handheld gaming PC arrived last year—the ROG Xbox Ally and ROG Xbox Ally X—as a collaboration between Asus and Microsoft, with a familiar control layout and the Xbox app front-loaded as the default interface. Recent findings suggest that they were solid handhe...</description>
+                <title>Stocks decline on Nvidia drop, encryption security concerns</title>
+                <link>https://railfansday.github.io/artikelsemua78/artikel/stocks-decline-on-nvidia-drop-encryption-security-concerns-9835.html</link>
+                <guid>https://railfansday.github.io/artikelsemua78/artikel/stocks-decline-on-nvidia-drop-encryption-security-concerns-9835.html</guid>
+                <description>The S&amp;P 500 eked out a narrow gain on Thursday as investors tried to look past selling pressure in Nvidia shares and concerns that artificial intelligence could threaten current cybersecurity infrastructure. The broad market index added 0.06% to end at 7,405.97, while the Nasdaq ...</description>
             </item>
 </channel>
 </rss>

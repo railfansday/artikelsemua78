@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launching the Artificial Analysis Text to Image Leaderboard & Arena</title>
+    <meta name="description" content="In two short years since the advent of diffusion-based image generators, AI image models have achieved near-photographic quality. How do these models compa">
+    <meta name="keywords" content="launching, artificial, analysis, text, image, leaderboard">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua78/artikel/launching-the-artificial-analysis-text-to-image-leaderboard-arena-10294.html">
+    <meta property="og:title" content="Launching the Artificial Analysis Text to Image Leaderboard & Arena">
+    <meta property="og:description" content="In two short years since the advent of diffusion-based image generators, AI image models have achieved near-photographic quality. How do these models compa">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/leaderboards-on-the-hub/thumbnail_artificialanalysis.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua78/artikel/launching-the-artificial-analysis-text-to-image-leaderboard-arena-10294.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Launching the Artificial Analysis Text to Image Leaderboard & Arena", "image": ["https://huggingface.co/blog/assets/leaderboards-on-the-hub/thumbnail_artificialanalysis.png"], "datePublished": "2024-06-06T00:00:00", "dateModified": "2026-12-04T09:35:27.602797", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua78/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua78/artikel/launching-the-artificial-analysis-text-to-image-leaderboard-arena-10294.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua78/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua78/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Launching the Artificial Analysis Text to Image Leaderboard & Arena", "item": "https://railfansday.github.io/artikelsemua78/artikel/launching-the-artificial-analysis-text-to-image-leaderboard-arena-10294.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Launching the Artificial Analysis Text to Image Leaderboard & Arena?", "acceptedAnswer": {"@type": "Answer", "text": "In two short years since the advent of diffusion-based image generators, AI image models have achieved near-photographic quality. How do these models compare? Are the open-source alternatives on par with their proprietary counterparts?"}}, {"@type": "Question", "name": "What are the key details about Launching the Artificial Analysis Text to Image Leaderboard & Arena?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that the Artificial Analysis Text to Image Leaderboard aims to answer these questions with human preference based rankings. The ELO score is informed by over 45,000 human image preferences collected in the Artificial Analysis Image Arena. The leaderboard features the leading "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2024-06-06T00:00:00">
+    <meta property="article:modified_time" content="2026-12-04T09:35:27.602797">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Launching the Artificial Analysis Text to Image Leaderboard & Arena</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 06 Jun 2024 &bull; ⏱️ 2 min read (449 words, 📖 Standard, 🟡 Moderate)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In two short years since the advent of diffusion-based image generators, AI image models have achieved near-photographic quality.</li><li style='margin-bottom:6px;'>Industry observers note that the Artificial Analysis Text to Image Leaderboard aims to answer these questions with human preference based rankings.</li><li style='margin-bottom:6px;'>Check-out the leaderboard here: https://huggingface.co/spaces/ArtificialAnalysis/Text-to-Image-Leaderboard.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-10294"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-10294"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-10294"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Launching the Artificial Analysis Text to Image Leaderboard &amp; Arena" loading="lazy" src="https://huggingface.co/blog/assets/leaderboards-on-the-hub/thumbnail_artificialanalysis.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-10294">In two short years since the advent of diffusion-based image generators, AI image models have achieved near-photographic quality. How do these models compare? Are the open-source alternatives on par with their proprietary counterparts?</p>
+<p>Industry observers note that the Artificial Analysis Text to Image Leaderboard aims to answer these questions with human preference based rankings. The ELO score is informed by over 45,000 human image preferences collected in the Artificial Analysis Image Arena. The leaderboard features the leading open-source and proprietary image models : the latest versions of Midjourney, OpenAI's DALL·E, Stable Diffusion, Playground and more.</p>
+<p>Check-out the leaderboard here: https://huggingface.co/spaces/ArtificialAnalysis/Text-to-Image-Leaderboard.</p>
+<p>You can also take part in the Text to Image Arena, and get your personalized model ranking after 30 votes!</p>
+<p>Sources indicate that comparing the quality of image models has traditionally been even more challenging than evaluations in other AI modalities such as language models, in large part due to the inherent variability in people’s preferences for how images should look. Early objective metrics have given way to expensive human preference studies as image models approach very high accuracy. Our Image Arena represents a crowdsourcing approach to gathering human preference data at scale, enabling comparison between key models for the first time.</p>
+<p>Industry observers note that we calculate an ELO score for each model via a regression of all preferences, similar to Chatbot Arena. Participants are presented with a prompt and two images, and are asked select the image that best reflects the prompt. To ensure the evaluation reflects a wide-range of use-cases we generate &gt;700 images for each model. Prompts span diverse styles and categories including human portraits, groups of people, animals, nature, art and more.</p>
+<p id="sec-mid-10294">To see the leaderboard, check out the space on Hugging Face here: https://huggingface.co/spaces/ArtificialAnalysis/Text-to-Image-Leaderboard.</p>
+<p>Recent findings suggest that to participate in the ranking and contribute your preferences, select the ‘Image Arena’ tab and choose the image which you believe best represents the prompt. After 30 images, select the ‘Personal Leaderboard’ tab to see your own personalized ranking of image models based on your selections.</p>
+<p>Recent findings suggest that for updates, please follow us on Twitter and LinkedIn. (We also compare the speed and pricing of Text to Image model API endpoints on our website at https://artificialanalysis.ai/text-to-image).</p>
+<p>We welcome all feedback! We're available via message on Twitter, as well as on **our website** via our contact form.</p>
+<p>The Artificial Analysis Text to Image leaderboard is not the only quality image ranking or crowdsourced preference initiative. We built our leaderboard to focus on covering both proprietary and open source models to give a full picture of how leading Text to Image models compare.</p>
+<p id="sec-end-10294">Check out the following for other great initiatives:.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-open-preference-dataset-for-text-to-image-generation--10075.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Open Preference Dataset for Text-to-Image Generation by the 🤗 Community</a></li><li><a href="training-design-for-text-to-image-models-lessons-from-ablations-6126.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Training Design for Text-to-Image Models: Lessons from Ablations</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/leaderboard-artificial-analysis2" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="introducing-npc-playground-a-3d-playground-to-interact-with-llm-p-10295.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #10295. Introducing NPC-Playground, a 3D playground to interact</a></div>
+        <div><a href="behind-the-tools-that-made-thief-and-system-shock-10293.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #10293. Behind the tools that made Thief and System Shock &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-open-preference-dataset-for-text-to-image-generation--10075.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10075. Tech Report: Open Preference Dataset for Text-to-Image Generation by the 🤗 Community
+        </a>
+        
+        <a href="training-design-for-text-to-image-models-lessons-from-ablations-6126.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6126. Training Design for Text-to-Image Models: Lessons from Ablations
+        </a>
+        
+        <a href="latest-update-prx-part-3-training-a-text-to-image-model-in-24h-6095.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6095. Latest Update: PRX Part 3 — Training a Text-to-Image Model in 24h!
+        </a>
+        
+        <a href="industry-news-how-text-to-image-ai-generators-work-and-5-tools-th-4011.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4011. Industry News: How Text-to-Image AI Generators Work, and 5 Tools That Deliver Good Results
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="faster-assisted-generation-support-for-intel-gaudi-10296.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10296. Faster assisted generation support for Intel Gaudi</a></li><li style="margin-bottom:5px;"><a href="introducing-npc-playground-a-3d-playground-to-interact-with-llm-p-10295.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10295. Introducing NPC-Playground, a 3D playground to interact with LLM-powered NPCs</a></li><li style="margin-bottom:5px;"><a href="launching-the-artificial-analysis-text-to-image-leaderboard-arena-10294.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10294. Launching the Artificial Analysis Text to Image Leaderboard &amp; Arena</a></li><li style="margin-bottom:5px;"><a href="behind-the-tools-that-made-thief-and-system-shock-10293.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10293. Behind the tools that made Thief and System Shock</a></li><li style="margin-bottom:5px;"><a href="introducing-the-hugging-face-embedding-container-for-amazon-sagem-10292.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10292. Introducing the Hugging Face Embedding Container for Amazon SageMaker</a></li><li style="margin-bottom:5px;"><a href="ephyra-a-new-agentic-property-based-testing-library-to-find-the-b-10291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10291. Ephyra: A new agentic property-based testing library to find the bugs you missed</a></li><li style="margin-bottom:5px;"><a href="your-phone-is-a-kubernetes-node-10290.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10290. Your phone is a Kubernetes node</a></li><li style="margin-bottom:5px;"><a href="making-sense-of-this-mess-10289.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10289. Making sense of this mess</a></li><li style="margin-bottom:5px;"><a href="latest-update-webgpu-futhark-on-your-gpu-in-your-browser-10288.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10288. Latest Update: WebGPU - Futhark on your GPU in your browser</a></li><li style="margin-bottom:5px;"><a href="industry-news-putting-rl-back-in-rlhf-10287.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10287. Industry News: Putting RL back in RLHF</a></li><li style="margin-bottom:5px;"><a href="diffusers-welcomes-stable-diffusion-3-10286.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10286. Diffusers welcomes Stable Diffusion 3</a></li><li style="margin-bottom:5px;"><a href="from-deepspeed-to-fsdp-and-back-again-with-hugging-face-accelerat-10285.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10285. From DeepSpeed to FSDP and Back Again with Hugging Face Accelerate</a></li></ul>
+    </div>
+    
+    </div>
+</body>
+</html>
